@@ -1,0 +1,1308 @@
+% The author line, the statement on the use of AI tools and the link to the data are set here.
+\newcommand{\PaperAuthor}{Arhan Canli}
+\newcommand{\PaperAIStatement}{The proofs, programs and internal checks in this paper were produced by AI systems under the author's direction.}
+\newcommand{\PaperDataLink}{\url{https://github.com/arhancanli/moore-read-gap}}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,xcolor,microtype,enumitem,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Lft}{\mathsf L}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\kb}[2]{|#1\rangle\langle #2|}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dg}{\,dg}
+\newcommand{\vp}{\varpi}
+\newcommand{\Gm}{\Gamma}
+\newcommand{\hv}{\mathfrak h}
+\newcommand{\Ta}{\mathsf a}
+\newcommand{\Tb}{\mathsf b}
+\newcommand{\WVV}{W_{VV}}
+\newcommand{\placeholder}[1]{\fcolorbox{red!70!black}{yellow!15}{\small #1}}
+
+\title{A uniform spectral gap for the bosonic\\ Moore--Read parent Hamiltonian}
+\author{\PaperAuthor}
+\date{Version of 22 December 2026}
+\hypersetup{pdftitle={A uniform spectral gap for the bosonic Moore-Read parent Hamiltonian}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study bosons in the lowest Landau level on the sphere with a three-body contact interaction, with coefficient one for each triple projector.
+We prove that the Hamiltonian has no spectrum strictly between $0$ and $1/20$, for every particle number, once the magnetic flux exceeds a threshold independent of the particle number.
+The threshold is not computed. Below it, the gap is still bounded from below by a positive constant that depends neither on the flux nor on the particle number; the value of this constant is not computed either.
+At flux $N-2$, which is filling one on the sphere, and for an even number $N$ of particles, the zero-energy state is unique: it is the bosonic Moore--Read state.
+The proof carries the recent sum-of-squares method for the Laughlin gap over from two-body to three-body interactions: the square of the Hamiltonian is bounded from below by a positive multiple of the Hamiltonian plus a rotation average of explicit squares.
+This bound follows from $63$ inequalities between small matrices and two numerical inequalities, none of which contains the particle number or the flux.
+They are certified by two computer programs that share no code. One tests the matrices in exact rational arithmetic, the other in ball arithmetic.
+Fermions (filling $1/2$ or $5/2$), the Coulomb interaction and braiding are not covered.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+
+Moore and Read \cite{MR91} proposed a trial state for a fractional quantum Hall fluid whose quasiparticles would obey non-Abelian statistics.
+Greiter, Wen and Wilczek \cite{GWW91,GWW92} described the state as a paired state and gave a local Hamiltonian for which it is an exact zero-energy ground state.
+That Hamiltonian acts on three particles at a time.
+Read and Rezayi studied its zero-energy states with quasiholes \cite{RR96} and placed it in a sequence of $(k+1)$-body models \cite{RR99}.
+For bosons the Hamiltonian is as simple as possible: it is the three-body contact interaction in the lowest Landau level, and the Moore--Read state sits at filling one.
+This bosonic state has been studied numerically as a candidate ground state of rapidly rotating atomic gases \cite{CWG01,RJ04,Co08}.
+
+A state describes an incompressible phase only if the other states cost a finite energy.
+So one asks whether the positive spectrum of the parent Hamiltonian stays away from zero when the system grows.
+This is the \emph{gap question}.
+Zero-energy states can be found by algebra.
+A lower bound on all other states cannot: one must exclude every competing many-particle state.
+
+\subsection{What was known}
+
+\emph{The Laughlin case, fermions.}
+Haldane \cite{Ha83} and Trugman and Kivelson \cite{TK85} gave parent Hamiltonians for the Laughlin state \cite{La83}. These act on pairs.
+Haldane and Rezayi \cite{HR85} gave numerical evidence for a gap; Rougerie's survey \cite{Ro19} records it as a conjecture.
+The conjecture for fermions at filling $1/3$ was proved by OpenAI in the preprint \cite{OA26}, dated 24 September 2026 and released on 6 October 2026: with coefficient one per pair projector, the gap is at least $1/25$ on all sufficiently large spheres.
+According to \cite{Gao26}, that proof has also been formalised in Lean.
+Gao \cite{Gao26} kept the architecture of that proof and raised the constant to $1/5$, by choosing the squares with a semidefinite programme.
+Scheer and Khalaf \cite{SK26} independently developed a hierarchy of semidefinite programmes for the same Hamiltonian, which gives lower bounds at arbitrary flux and a certified gap larger than $1/100$ in the limit.
+They call the extension of their method to other states, such as Moore--Read, conceptually straightforward. Their Section IV.A lists what they expect to make it computationally harder: a slower decay of the error terms, a smaller gap and a larger set of operators. It adds that the extension to bosons also appears straightforward.
+We meet the slower decay and the larger set of operators below. We do not use their results; for bosons, the present paper carries out an extension of this kind.
+Seidel and Tang \cite{ST26} state, for the same fermionic Hamiltonian, the constant $0.2416$ in the plane and every smaller constant on all sufficiently large spheres. They also state uniform gaps, in units of the two-particle gap, for the full fermionic and bosonic two-body interactions on a cylinder of any circumference.
+Further works extend the Laughlin result.
+Liu and Zhu \cite{LZ26} derive a lower bound, independent of the particle number, for the gap of Laughlin parent Hamiltonians in bands whose wave functions are lowest-Landau-level functions times a spatially varying envelope.
+Lemm, Nachtergaele, Schraven, Warzel and Young \cite{LNSWY26} prove, by a stability argument, that the full pseudopotential at filling $1/3$ has a neutral gap on a sufficiently thin torus, uniformly in its length.
+Three recent preprints start from the gap on the sphere. We have not checked them.
+Goel announces the gap $1/25$ for the same interaction on closed surfaces of every fixed genus \cite{Go26b}, and in the plane a bulk gap that survives weak scalar disorder \cite{Go26a}. Peng \cite{Pe26} announces a uniform gap along the exchange of two pinned quasiholes on the sphere.
+
+\emph{The Laughlin case, bosons.}
+For bosons with the two-body contact interaction (filling $1/2$), a candidate proof of $H^2\ge\frac13H$ for all $N$ and all $Q\ge3088$ was made public by Shen \cite{Sh26} on 7 October 2026. By its own statement it was generated by AI and still awaits independent review.
+It adapts \cite{OA26}. The bound $\norm{c_j}\le1$, which fails for bosons, is replaced there by bounds on the number operator of a coherent state.
+Seidel and Tang \cite{ST26} made public, in December 2026, a different proof for the same Hamiltonian. They state the constant $0.5347$ in the plane and for $Q\ge10^8$, a constant above $1/2$ for $Q\ge10^4$, and a very small positive constant for every $Q$ and $N$. They describe their materials as drafts prepared with AI assistance, for which independent human review is not complete.
+We have not checked these two works, and our proof does not depend on them. But the idea that a coherent-state density replaces the bound on $\norm{c_j}$ was public in \cite{Sh26} before our work, and we use it throughout.
+
+\emph{Truncated models.}
+Nachtergaele, Warzel and Young \cite{NWY21} proved uniform gaps for a truncated fermionic pseudopotential on a cylinder.
+Warzel and Young treated the thin torus \cite{WY22} and a truncated bosonic pseudopotential \cite{WY23}.
+In these works the interaction is cut to the orbital terms that dominate on a thin cylinder, so the model becomes a one-dimensional lattice model.
+Lemm, Nachtergaele, Warzel and Young \cite{LNWY26} relate spectra at different particle numbers.
+
+\emph{Moore--Read.}
+We found no proof of a uniform gap for the three-body Hamiltonian, or for any other quantum Hall parent Hamiltonian that acts on more than two particles at a time.
+(Our search, on 22 December 2026, included lists of the works that cite \cite{OA26,Gao26,SK26}.)
+Two recent works are close in subject but prove something else.
+Gao and Wang \cite{GW26} compute rigorous lower bounds for the ground-state \emph{energy} in the thermodynamic limit, with the Moore--Read parent Hamiltonian as one of their tests; such bounds say nothing about a gap.
+Herzog-Arbeitman, Liu, Hu and Fang \cite{HLHF26} construct lattice models with on-site interactions whose exact zero-energy states include the Read--Rezayi series, and report numerical evidence for a gap in the Moore--Read case.
+The documentation of \cite{ST26} mentions unpublished work on exact zero modes of the Moore--Read Hamiltonian and unpublished ``Moore--Read searches''. It says that its proof for the cylinder inherits no Moore--Read gap theorem.
+
+\subsection{What is added here}
+
+We prove a uniform gap for the untruncated three-body contact interaction for bosons in the lowest Landau level.
+To our knowledge this is the first uniform gap proved for the parent Hamiltonian of a non-Abelian quantum Hall state.
+The precise statement is Theorem~\ref{thm:main}.
+
+\emph{The method is not ours.}
+A gap at least $g$ is the operator inequality $H^2\ge gH$, an observation of Knabe \cite{Kn88}. The scheme for proving it here is that of \cite{OA26}: the square is normal ordered; a rotation average of explicit squares is subtracted; what remains is a finite list of few-body matrix inequalities and a small remainder; a diagonal change of variables carries the inequalities from infinite to finite flux.
+The search for the squares is a semidefinite programme, as in \cite{Gao26}; a semidefinite hierarchy for the same purpose was found independently in \cite{SK26}.
+For bosons, the use of coherent-state densities and the rule that all errors are controlled on few-body coefficients, before the lift to $N$ particles, are in \cite{Sh26}.
+Table~\ref{tab:origin} compares statement by statement.
+
+\emph{What a three-body interaction needs beyond this.} We had to add the following.
+\nopagebreak[4]
+\begin{enumerate}[label=(\roman*),nosep,beginpenalty=10000]
+\item \emph{A middle term.} The square of a pair Hamiltonian has a three-body part without a sign and a positive four-body part. The square of a three-body Hamiltonian has four-, five- and six-body parts. The six-body part is positive. The five-body part, in the middle, is \emph{indefinite} as well, and its negative blocks decay only like $(2/3)^D$, against $2^{-D}$ for bosonic pairs.
+\item \emph{Other squares.} The squares of the operators used for pairs, $T$ and $c^\dagger cT$, have no six-body part, so they cannot make use of the positive six-body term. We add $cT$, $c^\dagger ccT$, $c^\dagger T$ and $c^\dagger c^\dagger cT$, which change the particle number by one relative to $T$. (For pairs, short operators of this kind occur in the operator set of \cite[eq.~(58)]{SK26}.) Without them we found no certificate.
+\item \emph{A cubic density.} The interaction energy at a point is $n(n-1)(n-2)/6$ instead of $n(n-1)/2$, where $n$ is the number operator of the coherent state there. It has to pay for one, two and three further particles at different points. For three this needs new operator inequalities between non-commuting number operators, Lemma~\ref{lem:points}(ii) and (iii).
+\item \emph{Explicit prices.} The margin in our final inequality is $0.05$. So the cost of an error in one block, with up to three further particles, is needed with an explicit constant (Lemma~\ref{lem:block}).
+\item \emph{The certificate}: $3673$ squares and $63$ positive matrices, checked by two programs (Section~\ref{sec:cert}).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}p{0.27\linewidth}p{0.345\linewidth}p{0.325\linewidth}@{}}
+\toprule
+this paper & two-body counterpart & relation\\
+\midrule
+Lemma~\ref{lem:square}, the square & \cite[Lemma 2.1]{OA26}, \cite[eq.~(25)]{SK26}, \cite[eq.~(4)]{Sh26} & same idea; there one term without a sign, here two\\[2pt]
+Lemma~\ref{lem:C45}, $C_4$ and $C_5$ & \cite[eq.~(6)]{Sh26}, \cite[bosonic manuscript, Lemma 8]{ST26}, with $(-1)^D(Q)_D/(2Q)_D$ & same computation for $C_4$; $C_5$ has no counterpart\\[2pt]
+Section~\ref{sec:squares}, averaged squares & \cite{OA26}; \cite[Section 5]{Sh26} & same for shape (A); for (B), (C) see (ii) above\\[2pt]
+\eqref{eq:TT}, \eqref{eq:HTT}, density at a point & \cite[eqs.~(16), (17)]{Sh26}, with $n(n-1)/2$ & same idea\\[2pt]
+Lemma~\ref{lem:points}(i), first inequality & \cite[eq.~(34)]{Sh26} & \emph{same statement, same proof}\\[2pt]
+Lemma~\ref{lem:points}, one point & \cite[eq.~(16)]{Sh26}: $n\le H+1$ & same idea\\[2pt]
+Lemma~\ref{lem:points}(ii), (iii) & none found & new, to our knowledge\\[2pt]
+Lemma~\ref{lem:two}, two triples & \cite[eq.~(17)]{Sh26}, without the factor $\mu_Q$; a factor of this kind in \cite[bosonic manuscript, Lemma 6]{ST26} & same idea\\[2pt]
+Lemma~\ref{lem:tau}, weight of a coherent product in a block & \cite[eq.~(22)]{Sh26}; \cite[bosonic manuscript, Lemma 10]{ST26} & same computation of the constant, other form\\[2pt]
+Lemma~\ref{lem:odd}, odd blocks & \cite[Lemma 3.1]{Gao26}, \cite[Theorem 2]{Sh26} & same idea; $n=5$ is new\\[2pt]
+Lemmas \ref{lem:spect}, \ref{lem:block}, prices & \cite[Lemma 1]{Sh26} & same idea for one and two further particles; here also three, and a constant for each block\\[2pt]
+Section~\ref{sec:transfer}, finite flux & \cite[Section 5]{OA26} on Fock space; \cite[Appendix A.3]{Sh26} on few-body coefficients & same device\\[2pt]
+Theorem~\ref{thm:main}(d), every flux & \cite[bosonic manuscript, Lemma 15 and Corollary 16]{ST26}, with an explicit constant & same division into cases; our argument for many particles is different and gives no number\\[2pt]
+Theorem~\ref{thm:zero}, zero modes & \cite{GWW91,GWW92,RR96,FJMM02} & known; we give a direct proof\\
+\bottomrule
+\end{tabular}
+\caption{Where the statements of this paper have a counterpart for two-body interactions. The numbers of equations and lemmas refer to the versions listed in the references.}
+\label{tab:origin}
+\end{table}
+
+\subsection{What is not covered}
+
+\begin{itemize}[nosep]
+\item Fermions. The fermionic Moore--Read state (filling $1/2$, or $5/2$ with two filled spin levels) has a three-body parent Hamiltonian of the same kind. We have no certificate for it. Section~\ref{sec:fermions} says what is missing.
+\item The Coulomb interaction, or any perturbation of the contact interaction.
+\item An explicit flux threshold. The constant $1/20$ is proved for all sufficiently large flux; how large is not computed, so the theorem gives no number for any particular finite system.
+\item Topological order. Ground-state degeneracy on the torus, and braiding of quasiholes, are not discussed. For the Laughlin state, Peng \cite{Pe26} and Goel \cite{Go26b} announce derivations of the fractional charge and of the Abelian exchange phase from a uniform gap, first without and then with point pins that hold the quasiholes. For the Moore--Read state our theorem supplies only a gap without pins. With pins, a gap would have to be proved. Moreover, for four or more quasiholes at fixed positions the space of zero-energy states is degenerate \cite{RR96}, so that matrices and not only phases would have to be computed.
+\end{itemize}
+
+\subsection{Organisation}
+
+Section~\ref{sec:setting} fixes the model and states the theorem.
+Section~\ref{sec:strategy} explains the idea of the proof.
+Sections~\ref{sec:algebra} to \ref{sec:finite} contain the proof that a finite list of inequalities implies the gap.
+Section~\ref{sec:zero} determines the zero-energy states and completes the theorem.
+Section~\ref{sec:cert} describes the certificate and its verification, Section~\ref{sec:numerics} compares with exact diagonalisation, and Section~\ref{sec:fermions} discusses limits of the method.
+Appendix~\ref{app:matrix} lists matrix elements so that a reader can recompute every number.
+
+\section{Setting and main result}\label{sec:setting}
+
+Inner products are linear in the second argument.
+We write $(x)_D=x(x-1)\cdots(x-D+1)$, $(x)_0=1$.
+
+\subsection{The sphere}
+
+For an integer $A\ge0$ let $\Sym^A\C^2$ be the spin-$A/2$ representation of $SU(2)$.
+Let $\varepsilon_0,\varepsilon_1$ be the standard basis of $\C^2$ and
+\[
+ f^A_p=\tbinom Ap^{1/2}\Sym(\varepsilon_0^{\otimes(A-p)}\otimes\varepsilon_1^{\otimes p}),\qquad 0\le p\le A,
+\]
+where $\Sym$ also denotes the symmetrising projector.
+This is the normalised lowering basis: with $S_\pm$ the spin raising and lowering operators,
+\begin{equation}\label{eq:lower}
+ S_-f^A_p=\sqrt{(p+1)(A-p)}\,f^A_{p+1},\qquad S_+f^A_p=\sqrt{p(A-p+1)}\,f^A_{p-1}.
+\end{equation}
+The label $p$ is called the \emph{degree}. For $z\in\C^2$ we write $z^A=z^{\otimes A}\in\Sym^A\C^2$. For a unit vector $z$ this is a \emph{coherent vector}, and
+\begin{equation}\label{eq:coh}
+ (x\varepsilon_0+y\varepsilon_1)^A=\sum_{p=0}^A\tbinom Ap^{1/2}x^{A-p}y^p\,f^A_p .
+\end{equation}
+
+Fix the flux $Q\ge1$. The lowest Landau level on the sphere with $Q$ flux quanta is $U=U_Q=\Sym^Q\C^2$, with basis $e_j=f^Q_j$, $0\le j\le Q$.
+The state space of $N$ bosons is $\Sym^NU_Q$. The degree of a product of basis vectors is the sum of the degrees.
+
+The largest spin of three particles is $3Q/2$, and it occurs once in $U^{\otimes3}$. Let $V=V_Q\subset\Sym^3U_Q$ be this subspace.
+It is spanned by the cubes $z^Q\otimes z^Q\otimes z^Q=z^{3Q}$, and $V\cong\Sym^{3Q}\C^2$. Its lowering basis is $v_p=f^{3Q}_p$, $0\le p\le 3Q$.
+Comparing \eqref{eq:coh} for $A=Q$ and $A=3Q$ gives
+\begin{equation}\label{eq:vp}
+ \ip{e_i\otimes e_j\otimes e_k}{v_p}=\left[\frac{\binom Qi\binom Qj\binom Qk}{\binom{3Q}p}\right]^{1/2}\delta_{i+j+k,p}.
+\end{equation}
+
+\begin{definition}\label{def:H}
+For $N\ge3$ let $P_{ijk}$ be the orthogonal projector onto total spin $3Q/2$ of the particles $i,j,k$, and
+\[
+ H_{N,Q}=\sum_{1\le i<j<k\le N}P_{ijk}\quad\text{on }\Sym^NU_Q .
+\]
+Put $H_{N,Q}=0$ for $N\le2$, and let $H=H_Q$ be the direct sum over $N\ge0$ on the Fock space $\mathcal F_Q=\bigoplus_N\Sym^NU_Q$.
+\end{definition}
+
+Every operator below maps some $\Sym^NU_Q$ to some $\Sym^{N'}U_Q$, and these spaces are finite dimensional.
+An operator inequality on $\mathcal F_Q$ always means an inequality on each $\Sym^NU_Q$ separately. So unbounded operators cause no domain question.
+
+\subsection{Why this is the three-body contact interaction}\label{sec:contact}
+
+Let the sphere have radius $R$ and area $4\pi R^2=2\pi\ell^2Q$, where $\ell$ is the magnetic length.
+By covariance, the density of a one-particle state $\psi\in U$ at the point reached by $g\in SU(2)$ is $\frac{Q+1}{4\pi R^2}\abs{\ip{ge_0}{\psi}}^2$; the factor is fixed by $(Q+1)\int\kb{ge_0}{ge_0}\dg=\one$.
+Integrating the product of three densities at one point over the sphere, and using Schur's lemma on the irreducible space $V$,
+\begin{equation}\label{eq:contact}
+ \Pi_{\rm LLL}\,\delta(r_1-r_2)\delta(r_2-r_3)\,\Pi_{\rm LLL}=\frac{(Q+1)^3}{(3Q+1)(4\pi R^2)^2}\,P_{123}\ \longrightarrow\ \frac1{12\pi^2\ell^4}P_{123}\quad(Q\to\infty).
+\end{equation}
+Here the delta functions are taken with respect to area on the sphere.
+So the interaction $\lambda\sum_{i<j<k}\delta(r_i-r_j)\delta(r_j-r_k)$, that is $\frac\lambda6\int(\psi^\dagger)^3\psi^3$, projected to the lowest Landau level, equals $\frac{\lambda}{12\pi^2\ell^4}(1+o(1))\,H$. In these units the gap $1/20$ is $\lambda/(240\pi^2\ell^4)$.
+In particular $P_{123}\Psi=0$ if and only if $\Psi$ vanishes whenever the three positions coincide.
+
+\subsection{The plane}\label{sec:plane}
+
+In the plane the one-particle space is the Bargmann space of entire functions with $\norm f^2=\pi^{-1}\int\abs{f(z)}^2e^{-\abs z^2}d^2z$ and orthonormal basis $e^*_j=z^j/\sqrt{j!}$, $j\ge0$.
+Here $z$ is the position divided by $\sqrt2\,\ell$.
+Now $P_{ijk}$ is the projector onto functions that depend on $z_i,z_j,z_k$ only through the sum $z_i+z_j+z_k$, and $H^{\rm pl}_N=\sum_{i<j<k}P_{ijk}$ on symmetric functions.
+The range of $P_{123}$ on three particles has the orthonormal basis
+\begin{equation}\label{eq:vstar}
+ v^*_p=\frac{(z_1+z_2+z_3)^p}{\sqrt{3^p\,p!}},\qquad p\ge0 .
+\end{equation}
+A star always marks planar objects.
+
+\subsection{Main result}
+
+\begin{theorem}\label{thm:main}
+There is a constant $g_*>0.05205$, given by a finite certificate (Section~\ref{sec:cert}), such that the following hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $0<g<g_*$ there is $Q_g$ such that for all $Q\ge Q_g$ and all $N$
+\[
+ H_{N,Q}^2\ge g\,H_{N,Q},\qquad\text{so}\qquad \spec H_{N,Q}\subset\{0\}\cup[g,\infty).
+\]
+The threshold $Q_g$ does not depend on $N$. Its value is not computed. The choice $g=1/20$ is allowed.
+\item If $N\ge4$ is even and $Q=N-2\ge Q_g$, the zero-energy space is one-dimensional and is spanned by the Moore--Read state
+\begin{equation}\label{eq:MR}
+ \Psi_{\rm MR}=\Pf\Bigl(\frac1{z_i-z_j}\Bigr)\prod_{1\le i<j\le N}(z_i-z_j),
+\end{equation}
+written with polynomials of degree at most $Q$ in each variable. Hence $H_{N,N-2}\ge g\,(1-P_{\rm MR})$, with $P_{\rm MR}$ the projector onto $\Psi_{\rm MR}$.
+\item If $N\ge3$ is odd and $Q=N-2\ge Q_g$, there is no zero-energy state and $H_{N,N-2}\ge g$. If $N$ is even and $Q=N-2\ge Q_g$, one added particle costs at least $g$: $\min\spec H_{N+1,N-2}\ge g$.
+\item There is $g'>0$ with $H_{N,Q}^2\ge g'H_{N,Q}$ for all $Q\ge1$ and all $N$. The value of $g'$ is not computed, and we do not claim $g'=1/20$. In particular the gap in \textup{(b)} is bounded below uniformly over all even $N\ge4$.
+\item In the plane, for every $N$ and without any restriction on the angular momentum, $(H^{\rm pl}_N)^2\ge g_*H^{\rm pl}_N$.
+\end{enumerate}
+\end{theorem}
+
+At $Q=N-2$ the filling $N/Q$ tends to one. At other fluxes (a) says that every state has energy zero or at least $g$, whatever the dimension of the zero-energy space. This includes all states with quasiholes.
+In (b), removing a particle costs nothing, since by Theorem~\ref{thm:zero} there are zero-energy states with $N-1$ particles at the same flux. So, for even $N$ with $N-2\ge Q_g$, (b) and (c) also give $E_0(N+1)+E_0(N-1)-2E_0(N)\ge g$ at flux $N-2$, where $E_0$ is the lowest energy. This quantity is called the charge gap; see \cite{LNWY26}.
+
+\section{The strategy}\label{sec:strategy}
+
+This section explains the idea. Nothing in it is used later.
+
+\paragraph{1. From a gap to an operator inequality.}
+$H\ge0$, so $H^2\ge gH$ says exactly that $H$ has no spectrum in $(0,g)$ \cite{Kn88}.
+The inequality is needed for every particle number at once, so we look for a proof in which $N$ does not appear.
+
+\paragraph{2. The square.}
+$H$ is a sum of projectors over triples. In $H^2$ the two triples can share three, two, one or no particles (Figure~\ref{fig:overlap}). Hence
+\begin{equation}\label{eq:sq-intro}
+ H^2=H+\Lft_4(C_4)+\Lft_5(C_5)+\Lft_6(C_6),
+\end{equation}
+where $\Lft_n(M)$ means: apply the $n$-body matrix $M$ to every $n$-subset of the particles.
+The term $C_6$ is positive. In the planar limit $C_4$ and $C_5$ are, on $n$-particle states of relative degree $D$, rank-one matrices with coefficients $3(-1/3)^D$ and $3(-2/3)^D$.
+So they are negative for odd $D$. This is the whole difficulty. The factor $2/3$ is the overlap between the relative motion of one triple and that of a second triple that shares one particle with it.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.92,every node/.style={font=\small}]
+\tikzset{pt/.style={circle,fill=black,inner sep=1.7pt},tA/.style={draw=blue!60!black,thick,fill=blue!12,fill opacity=.55},tB/.style={draw=red!60!black,thick,fill=red!12,fill opacity=.55}}
+\begin{scope}
+\draw[tA] (0.55,0) ellipse (1.05 and 0.42); \draw[tB] (1.2,0) ellipse (1.05 and 0.62);
+\foreach \x/\l in {-0.2/3,0.55/1,1.2/2,1.95/4} {\node[pt] at (\x,0) {};}
+\node at (0.88,-1.05) {share two particles};
+\node[align=center] at (0.88,-1.75) {four-body, $3\bigl(-\tfrac13\bigr)^{D}$\\ negative for odd $D$};
+\end{scope}
+\begin{scope}[xshift=5.3cm]
+\draw[tA] (0.4,0) ellipse (1.15 and 0.42); \draw[tB] (1.9,0) ellipse (1.15 and 0.42);
+\foreach \x in {-0.45,0.35,1.15,1.95,2.75} {\node[pt] at (\x,0) {};}
+\node at (1.15,-1.05) {share one particle};
+\node[align=center] at (1.15,-1.75) {five-body, $3\bigl(-\tfrac23\bigr)^{D}$\\ negative for odd $D$, slow decay};
+\end{scope}
+\begin{scope}[xshift=11.2cm]
+\draw[tA] (0.25,0) ellipse (1.0 and 0.42); \draw[tB] (2.55,0) ellipse (1.0 and 0.42);
+\foreach \x in {-0.4,0.25,0.9,1.9,2.55,3.2} {\node[pt] at (\x,0) {};}
+\node at (1.4,-1.05) {disjoint};
+\node[align=center] at (1.4,-1.75) {six-body\\ $\ge0$};
+\end{scope}
+\end{tikzpicture}
+\caption{The few-body blocks of $H^2$. The two triples come from the two factors of $H$. $D$ is the relative degree of the $n$ particles, and the coefficients are the planar limits of Lemma~\ref{lem:C45}.}
+\label{fig:overlap}
+\end{figure}
+
+\paragraph{3. Explicit squares.}
+Write $H=\sum_pT_p^\dagger T_p$, where $T_p$ annihilates three particles in the state $v_p$.
+Take finitely many operators $F$, each a linear combination of terms $c_I^\dagger c_JT_p$ with few modes, and let $K$ be the average of $\sum F^\dagger F$ over all rotations. Then $K\ge0$ for a trivial reason.
+Since every term ends with some $T_p$, $K$ vanishes on zero-energy states, as $H^2$ does.
+Normal ordering gives
+\[
+ K=\eta H+\Lft_4(K_4)+\Lft_5(K_5)+\Lft_6(K_6),
+\]
+with a number $\eta$ and few-body matrices $K_n$.
+The matrices $K_n$ are \emph{not} positive: normal ordering exchanges creation operators of one factor with annihilation operators of the other. This is what makes the squares useful. They can be negative where $C_4$ and $C_5$ are negative.
+
+\paragraph{4. The finite problem.}
+Suppose that $C_n-K_n\ge0$ for $n=4,5,6$. Then $H^2\ge K+(1-\eta)H\ge(1-\eta)H$, for all $N$.
+By rotation symmetry $C_n-K_n$ splits into blocks labelled by $(n,D)$. For finitely many $F$ only finitely many blocks contain a $K_n$. Their sizes are at most $1$, $11$ and $23$ for $n=4,5,6$ in our certificate.
+Finding the coefficients of $F$ is a semidefinite programme: minimise $\eta$. Checking a solution is a finite computation in exact arithmetic.
+
+\paragraph{5. What is left over.}
+Three things remain, and all are paid for with a small multiple of $H$ and of the positive term $\Lft_6(C_6)$.
+The first is the infinite family of blocks that the squares do not reach. The second is a small allowance in some blocks. The third is the difference between finite and infinite flux.
+For this one needs upper bounds of the form (few-body operator)$\,\le{\rm const}\cdot H+{\rm const}\cdot\Lft_6(C_6)$ with explicit constants free of $N$. We call the constants \emph{prices}.
+They come from one fact, used for pairs in \cite{Sh26}. If $n$ is the number operator of a coherent state at some point, then the interaction energy density at that point is $\binom n3$, and $n\le2+\binom n3$, $\binom n2\le1+2\binom n3$ for integers $n\ge0$.
+So a large density is paid for by the interaction, and a small density costs a constant.
+
+Figure~\ref{fig:flow} shows how the parts fit together.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=5mm and 7mm,every node/.style={font=\footnotesize},box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,text width=4.05cm},fin/.style={box,fill=green!8},ana/.style={box,fill=blue!6},thm/.style={box,very thick,text width=5.6cm},ar/.style={-{Latex[length=2mm]}}]
+\node[ana] (sq) {Square of $H$ in few-body blocks\\ (Lemmas \ref{lem:square}, \ref{lem:C45})};
+\node[ana,right=of sq] (K) {Rotation-averaged squares $K\ge0$, normal ordered\\ (Lemmas \ref{lem:normal}, \ref{lem:Kblocks})};
+\node[ana,right=of K] (dens) {Density bounds: $T^\dagger T=\binom n3$\\ (Lemma \ref{lem:points})};
+\node[fin,below=of sq] (F1) {(F1): $63$ planar matrices are $\ge0$, two programs\\ (Section \ref{sec:cert})};
+\node[ana,below=of K] (tr) {Transfer to finite flux on at most six particles\\ (Lemma \ref{lem:ideal}, Prop.\ \ref{prop:transfer})};
+\node[ana,below=of dens] (pr) {Prices of tail and allowances\\ (Lemmas \ref{lem:odd}--\ref{lem:block})};
+\node[fin,below=of F1] (F2) {(F2), (F3): total price $<1$ and $<\theta$};
+\node[thm] (A) at ($(F2)+(5.55,-1.9)$) {$H_Q^2\ge gH_Q$ for all $Q\ge Q_g$, all $N$\\ (Theorem \ref{thm:reduction})};
+\node[ana,right=of F2,xshift=5.1cm] (Z) {Zero modes at $Q=N-2$: one for $N$ even, none for $N$ odd\\ (Theorem \ref{thm:zero})};
+\node[thm] (B) at ($(A)+(0,-1.55)$) {Theorem \ref{thm:main}};
+\draw[ar] (sq)--(F1); \draw[ar] (K)--(tr); \draw[ar] (K.south west)--(F1.north east); \draw[ar] (dens)--(pr); \draw[ar] (pr)--(tr);
+\draw[ar] (F1)--(tr); \draw[ar] (F2)--(A); \draw[ar] (tr)--(A); \draw[ar] (A)--(B); \draw[ar] (Z)|-(B);
+\end{tikzpicture}
+\caption{Structure of the proof. Green: finite computations, checked by machine. Blue: arguments on paper.}
+\label{fig:flow}
+\end{figure}
+
+\section{Fock-space algebra}\label{sec:algebra}
+
+\subsection{Lifts}
+
+Let $c_j$ annihilate a boson in the mode $e_j$, and for $w=\sum_jw_je_j\in U$ put $c(w)=\sum_j\overline{w_j}c_j$. Then $[c(w),c(w')^\dagger]=\ip w{w'}$.
+For $\varphi\in\Sym^nU$ let $B(\varphi)^\dagger$ be the homogeneous polynomial of degree $n$ in the $c_j^\dagger$ with $B(\varphi)^\dagger\ket{0}=\varphi$.
+For $u_1,\dots,u_k\in U$,
+\begin{equation}\label{eq:creation}
+ c(u_1)^\dagger\cdots c(u_k)^\dagger\ket0=\sqrt{k!}\,\Sym(u_1\otimes\cdots\otimes u_k).
+\end{equation}
+All $B(\varphi)$ commute with each other. For a matrix $M$ on $\Sym^nU$ let $\Lft_n(M)$ be the operator on $\mathcal F_Q$ that is linear in $M$ and satisfies $\Lft_n(\kb\varphi\chi)=B(\varphi)^\dagger B(\chi)$.
+
+\begin{lemma}\label{lem:lift}
+On $N$ particles $\Lft_n(M)=\sum_SM_S$, the sum over all $n$-subsets $S\subset\{1,\dots,N\}$, where $M_S$ is $M$ acting on the particles in $S$.
+Hence $\Lft_n$ preserves order ($M\ge0$ implies $\Lft_n(M)\ge0$), commutes with rotations, satisfies $\Lft_n(M)=M$ on $n$ particles, and vanishes on fewer.
+\end{lemma}
+\begin{proof}
+By polarisation it is enough to take $M=\kb{w^{\otimes n}}{w'^{\otimes n}}$ with $w,w'\in U$. By \eqref{eq:creation}, $B(w^{\otimes n})=c(w)^n/\sqrt{n!}$.
+On $\Sym^NU\subset U^{\otimes N}$ the operator $c(w)$ is $\sqrt N$ times contraction of the last factor with $w$. So $c(w)^n$ is $\sqrt{N!/(N-n)!}$ times contraction of the last $n$ factors with $w^{\otimes n}$, and
+\[
+ \ip{\psi'}{B(w^{\otimes n})^\dagger B(w'^{\otimes n})\psi}=\frac1{n!}\frac{N!}{(N-n)!}\ip{\psi'}{M_{\{N-n+1,\dots,N\}}\psi}=\sum_S\ip{\psi'}{M_S\psi},
+\]
+because all $\binom Nn$ subsets give the same value on symmetric vectors. The other statements follow.
+\end{proof}
+
+Put $T_p=B(v_p)$. By Lemma~\ref{lem:lift},
+\begin{equation}\label{eq:H2q}
+ H=\Lft_3(\Pi_V)=\sum_{p=0}^{3Q}T_p^\dagger T_p ,
+\end{equation}
+with $\Pi_V$ the projector onto $V$. For $n=3+k$ define
+\begin{equation}\label{eq:W}
+ W_n:V\otimes\Sym^kU\to\Sym^nU,\qquad W_n(v\otimes u)=B(v)^\dagger u .
+\end{equation}
+We write $H_n$ for the restriction of $H$ to $n$ particles.
+
+\begin{lemma}\label{lem:W}
+\textup{(i)} $H_n=W_nW_n^\dagger$; hence $\ran H_n=\ran W_n$.
+\textup{(ii)} $B(W_n(v\otimes u))=B(u)B(v)$.
+\textup{(iii)} $W_n=\binom n3^{1/2}\Sym J$, where $J:V\otimes\Sym^kU\to U^{\otimes n}$ is the inclusion.
+\end{lemma}
+\begin{proof}
+(i) Let $u$ run through an orthonormal basis of $\Sym^kU$. Then $W_nW_n^\dagger=\sum_{p,u}\kb{T_p^\dagger u}{T_p^\dagger u}=\sum_pT_p^\dagger T_p$ on $n$ particles.
+(ii) $B(v)^\dagger u=B(v)^\dagger B(u)^\dagger\ket0$.
+(iii) For $v=w^{\otimes3}$ and $u=w'^{\otimes k}$ this is \eqref{eq:creation}: $B(v)^\dagger B(u)^\dagger\ket0=(3!\,k!)^{-1/2}(n!)^{1/2}\Sym(w^{\otimes3}\otimes w'^{\otimes k})$. Such vectors span.
+\end{proof}
+
+\subsection{The square}
+
+\begin{lemma}\label{lem:square}
+For $n=4,5,6$ let $C_n=\sum P_SP_{S'}$ on $\Sym^nU$, the sum over ordered pairs of triples with $S\cup S'=\{1,\dots,n\}$. Then
+\begin{equation}\label{eq:square}
+ H^2=H+\Lft_4(C_4)+\Lft_5(C_5)+\Lft_6(C_6).
+\end{equation}
+With $\WVV:V\otimes V\to\Sym^6U$, $\WVV(v\otimes v')=B(v)^\dagger B(v')^\dagger\ket0$, one has $C_6=\WVV\WVV^\dagger\ge0$ and
+\begin{equation}\label{eq:L6}
+ \Lft_6(C_6)=\sum_{p,q}T_p^\dagger T_q^\dagger T_qT_p=\sum_pT_p^\dagger HT_p .
+\end{equation}
+Each $C_n$ is self-adjoint and vanishes on $\ker H_n$.
+\end{lemma}
+For pair interactions the corresponding identity has a three- and a four-body term \cite[Lemma 2.1]{OA26}, \cite[eq.~(25)]{SK26}, \cite[eq.~(4)]{Sh26}.
+\begin{proof}
+On $N$ particles $H^2=\sum_{S,S'}P_SP_{S'}$ over all ordered pairs of triples. Group the pairs by $S\cup S'$ and use Lemma~\ref{lem:lift}. The pairs with $S=S'$ give $\sum_SP_S^2=H$.
+For $n=6$ the triples are disjoint. The part of $\bigl(\sum_SP_S\bigr)\bigl(\sum_{S'}P_{S'}\bigr)$ with $S\cap S'=\emptyset$ is the normal-ordered product $\sum_{p,q}T_p^\dagger T_q^\dagger T_qT_p$, which is $\Lft_6(\WVV\WVV^\dagger)$.
+The set of pairs is symmetric, so $C_n$ is self-adjoint. If $H_n\varphi=0$ then $\sum_S\norm{P_S\varphi}^2=0$, so every $P_S\varphi=0$ and $C_n\varphi=0$.
+\end{proof}
+
+The maps $W_6$ (from $V\otimes\Sym^3U$) and $\WVV$ (from $V\otimes V$) are different. $H_6=W_6W_6^\dagger$, while $C_6=\WVV\WVV^\dagger$.
+
+\subsection{Rotation averages and blocks}\label{sec:blocks}
+
+Let $\mathcal H$ be a finite-dimensional unitary representation of $SU(2)$ whose spins are $J_0,J_0-1,J_0-2,\dots$, graded by the degree $m=J_0-(\text{eigenvalue of }S_z)$.
+\emph{Block $D$} is the isotypic part of spin $J_0-D$. It is a sum of irreducible spaces of dimension $2J_0+1-2D$. Let $R_D$ be its projector.
+Let $\hv_D=\{\varphi:\deg\varphi=D,\ S_+\varphi=0\}$ be the space of highest vectors of block $D$, and $P_D$ the projector onto $\hv_D$.
+For $m\ge D$ let $\Lambda_{m,D}$ be the map from degree $m$ to $\hv_D$ (zero on other degrees)
+\begin{equation}\label{eq:Lam}
+ \Lambda_{m,D}=\Bigl[\prod_{i=1}^{m-D}i\,(2J_0-2D-i+1)\Bigr]^{-1/2}P_DS_+^{m-D}.
+\end{equation}
+Its adjoint is normalised lowering from degree $D$ to degree $m$, an isometry on $\hv_D$ if $m\le2J_0-D$. (For larger $m$ put $\Lambda_{m,D}=0$.)
+For an operator $X$ on $\mathcal H$ put
+\begin{equation}\label{eq:XD}
+ X^{(D)}=\sum_{m\ge D}\Lambda_{m,D}\,X\,\Lambda_{m,D}^\dagger\quad\text{on }\hv_D .
+\end{equation}
+Let $dg$ be the Haar probability measure on $SU(2)$, and write $X(g)$ for $X$ conjugated by the rotation $g$.
+
+\begin{lemma}\label{lem:schur}
+\textup{(i)} $\int X(g)\dg=\sum_D\int X^{(D)}(g)\dg$. In particular $\int P_D(g)\dg=R_D/(2J_0+1-2D)$.\\
+\textup{(ii)} If $M$ commutes with rotations, then $M=\sum_D(2J_0+1-2D)\int(P_DMP_D)(g)\dg$.\\
+\textup{(iii)} If $X\ge0$, then for every $D$: $\int X(g)\dg\ge\int(P_DXP_D)(g)\dg$.
+\end{lemma}
+\begin{proof}
+Write block $D$ as $\mathcal S_D\otimes\hv_D$, with $\mathcal S_D$ irreducible of spin $J_0-D$ and lowering basis $\ket i$, $i\ge0$, so that $\ket i\otimes\varphi=\Lambda_{D+i,D}^\dagger\varphi$.
+By Schur's lemma the average of $X$ has no entries between different blocks, and on block $D$ it is $(2J_0+1-2D)^{-1}\one\otimes\tr_{\mathcal S_D}X$. The partial trace is $\sum_i\bra iX\ket i=X^{(D)}$.
+The operator $X^{(D)}$ on $\hv_D$, viewed as $\kb00\otimes X^{(D)}$, has the same average. This proves (i). Taking $X=P_D$ gives $R_D$.
+In (ii), $M=\sum_D\one\otimes M_D$ with $M_D=P_DMP_D$.
+In (iii), all terms in (i) and in \eqref{eq:XD} are positive; keep only block $D$ and $m=D$.
+\end{proof}
+
+We use this for $\Sym^nU$, where $2J_0=nQ$ and block $D$ has dimension factor $nQ+1-2D$. There we write $\hv_{n,D}$ and $P_{n,D}$, and call $D$ the \emph{relative degree}.
+We also use it for $V\otimes\Sym^kU$ and $V\otimes U^{\otimes k}$, again with $2J_0=nQ$, $n=3+k$.
+If $\Phi$ is a linear map that commutes with rotations, then $\int\Phi(X)(g)\dg=\Phi\bigl(\int X(g)\dg\bigr)$. The maps $X\mapsto\Lft_n(W_nXW_n^\dagger)$ are of this kind, and they preserve order.
+
+\subsection{The four- and five-body terms}
+
+Put $U^{(1)}=U$ and let $U^{(2)}\subset\Sym^2U$ be the subspace of spin $Q$, spanned by the squares $z^{2Q}$. Then $U^{(k)}\cong\Sym^{kQ}\C^2$ has the lowering basis $f_q=f^{kQ}_q$ for $k=1,2$.
+The representation $V\otimes U^{(k)}$ contains each spin $\frac{(3+k)Q}2-D$, $0\le D\le kQ$, exactly once. Let $R^{(k)}_D$ be the block projectors.
+
+\begin{lemma}\label{lem:C45}
+For $k=1,2$ and every $Q\ge1$,
+\begin{equation}\label{eq:C45}
+ C_{3+k}=3\,W_{3+k}\Bigl[\sum_{D=0}^{kQ}(-1)^D\frac{(kQ)_D}{(3Q)_D}\,R^{(k)}_D\Bigr]W_{3+k}^\dagger .
+\end{equation}
+Here $0\le(kQ)_D/(3Q)_D\le(k/3)^D$, and the ratio tends to $(k/3)^D$ as $Q\to\infty$.
+\end{lemma}
+For bosonic pairs the same computation gives the factor $2(-1)^D(Q)_D/(2Q)_D$ \cite[eq.~(6)]{Sh26}. The case $k=2$ has no counterpart there.
+\begin{proof}
+\emph{Counting.} Let $n=4$. For each of the four triples $S$ there are three triples $S'\ne S$, and each has $S\cup S'=\{1,2,3,4\}$. All $12$ ordered pairs are related by permutations, so on $\Sym^4U$ we have $C_4=12\,\Sym P_{123}P_{124}\Sym$.
+Let $\pi$ be the transposition $(34)$. Then $P_{124}\Sym=\pi P_{123}\pi^{-1}\Sym=\pi P_{123}\Sym$. With $JJ^\dagger=P_{123}$ and Lemma~\ref{lem:W}(iii), $C_4=12\,\Sym JJ^\dagger\pi JJ^\dagger\Sym=3\,W_4(J^\dagger\pi J)W_4^\dagger$.
+
+Let $n=5$. For each of the ten triples $S$, $S'$ contains the two particles outside $S$ and one of the three inside. This gives $30$ ordered pairs, and $C_5=30\,\Sym P_{123}P_{345}\Sym$.
+Take $\pi=(14)(25)$, which maps $\{1,2,3\}$ to $\{4,5,3\}$. Here $JJ^\dagger=P_{123}\Sym_{45}$. The projector $\Sym_{45}$ commutes with $P_{123}$ and is absorbed by $\Sym$. So $C_5=30\,\Sym P_{123}\pi P_{123}\Sym=3\,W_5(J^\dagger\pi J)W_5^\dagger$.
+
+\emph{Diagonal form.} $J^\dagger\pi J$ commutes with rotations. For $k=1$ the space $V\otimes U$ is multiplicity free, so $J^\dagger\pi J=\sum_Db_DR^{(1)}_D$ with numbers $b_D$.
+For $k=2$ take coherent vectors $z^Q,z'^Q\in U$ and $u,u'\in\Sym^2U$. Since $\pi$ exchanges the pair $(4,5)$ with $(1,2)$,
+\[
+ \ip{z^{3Q}\otimes u}{\pi(z'^{3Q}\otimes u')}=\ip{z^{2Q}}{u'}\,\ip{z^Q}{z'^Q}\,\ip u{z'^{2Q}} .
+\]
+Only the components of $u,u'$ in $U^{(2)}$ enter. So $J^\dagger\pi J$ lives on $V\otimes U^{(2)}$, which is multiplicity free, and $J^\dagger\pi J=\sum_Db_DR^{(2)}_D$.
+
+\emph{Highest vectors.} Put $A=3Q$, $B=kQ$, and let $\xi_D=\sum_{p=0}^Ds_p\,v_p\otimes f_{D-p}$ be the normalised highest vector of block $D$. By \eqref{eq:lower}, $S_+\xi_D=0$ is equivalent to
+\[
+ \frac{s_{p+1}}{s_p}=-\left[\frac{(D-p)(B-D+p+1)}{(p+1)(A-p)}\right]^{1/2},\qquad 0\le p<D .
+\]
+Multiplying these ratios gives
+\begin{equation}\label{eq:sp}
+ \frac{s_p^2}{s_0^2}=\binom Dp\frac{(B-D+p)_p}{(A)_p},\qquad \frac{s_D}{s_0}=(-1)^D\left[\frac{(B)_D}{(A)_D}\right]^{1/2}.
+\end{equation}
+
+\emph{The numbers $b_D$.} Take the inner product of $\pi\xi_D$ with $v_0\otimes f_D$; it equals $b_Ds_0$. On the other hand $\pi$ is a self-adjoint permutation and $v_0=e_0^{\otimes3}$. So $\pi(v_0\otimes f_D)=(f_D\otimes e_0^{\otimes(3-k)})\otimes f_0$: the vector $f_D$ moves into the triple, and the order of the factors inside the triple does not matter, because $v_D$ is symmetric. Its inner product with $\xi_D$ only sees the term $p=D$. Hence
+\[
+ b_Ds_0=s_D\,\ip{f_D\otimes e_0^{\otimes(3-k)}}{v_D}=s_D\left[\binom BD\Big/\binom AD\right]^{1/2}=s_D\left[\frac{(B)_D}{(A)_D}\right]^{1/2} .
+\]
+The middle step compares \eqref{eq:coh} for $z^A=z^B\otimes z^{A-B}$ and for $z^A$. With \eqref{eq:sp}, $b_D=(-1)^D(B)_D/(A)_D$.
+Finally $(B-i)/(A-i)\le B/A$ for $0\le i<A$.
+\end{proof}
+
+\begin{remark}[Four particles]\label{rem:four}
+Lemma~\ref{lem:C45} contains the exact spectrum for $N=4$ at every flux.
+By Lemma~\ref{lem:W}(iii), $W_4^\dagger W_4=4J^\dagger\Sym J=1+3J^\dagger\pi J$ on $V\otimes U$, with $\pi$ the transposition $(34)$. This is a function of the blocks of $V\otimes U$, each of which is irreducible. So the positive eigenvalues of $H_4=W_4W_4^\dagger$ are
+\[
+ E_D=1+3(-1)^D\frac{(Q)_D}{(3Q)_D},\qquad D=0,2,3,\dots,Q,
+\]
+and $E_D$ has multiplicity $4Q+1-2D$. For $D=1$ the formula gives $0$: $W_4$ maps this block of $V\otimes U$ to zero.
+Here $(x)_D$ is the falling factorial of Section~\ref{sec:setting}.
+For $Q=2$ the values are $4,0,6/5$ for $D=0,1,2$. At $Q=3$, $D=3$ gives $1-\frac{18}{504}=0.9643$. In the plane $D=3$ gives $8/9$. These numbers agree with exact diagonalisation (Section~\ref{sec:numerics}), which is a simple check of all factors.
+\end{remark}
+
+\section{Explicit squares}\label{sec:squares}
+
+For multisets $I,J$ of modes, $c_J=\prod_{j\in J}c_j$. Fix finitely many real numbers $\alpha_\rho(I,J,p)$ and put
+\begin{equation}\label{eq:F}
+ F_\rho=\sum_{(I,J,p)}\alpha_\rho(I,J,p)\,c_I^\dagger c_JT_p .
+\end{equation}
+Each $F_\rho$ uses one of three shapes:
+\begin{equation}\label{eq:shapes}
+ \text{(A)}\ \ T,\ c^\dagger cT;\qquad\text{(B)}\ \ cT,\ c^\dagger ccT;\qquad\text{(C)}\ \ c^\dagger T,\ c^\dagger c^\dagger cT .
+\end{equation}
+Within one $F_\rho$ the numbers $\abs I-\abs J$ and $t_\rho=p+\sum J-\sum I$ are constant. ($\sum J$ is the sum of the modes in $J$.) So $F_\rho$ changes particle number and degree by fixed amounts.
+The numbers $\alpha_\rho$ are fixed once and for all; they depend neither on $Q$ nor on $N$. We assume $Q$ is at least every mode that occurs. Define
+\begin{equation}\label{eq:K}
+ K=K_Q=(3Q+1)\int\sum_\rho F_\rho(g)^\dagger F_\rho(g)\dg\ \ge0 .
+\end{equation}
+
+Shape (A) is the one used for pairs in \cite{OA26,Gao26,Sh26}. Shapes (B) and (C) change the particle number by $\mp1$ relative to $T$. Their squares contain six-body terms. With $Q_M$ an annihilation operator of a pair, the operators $c_M^\dagger Q_M$, $c_MQ_M$ and $c_mc_nQ_M$ are in the operator set of \cite[eq.~(58)]{SK26}.
+
+\begin{lemma}\label{lem:normal}
+There are matrices $X_n$ on $\Sym^nU$, $n=3,\dots,6$, with $\sum_\rho F_\rho^\dagger F_\rho=\sum_{n=3}^6\Lft_n(X_n)$, such that:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $X_n$ preserves the degree and is a finite real combination of matrices
+\[
+ \kb{W_n(v_p\otimes e_A)}{W_n(v_{p'}\otimes e_{A'})},\qquad e_A=c_A^\dagger\ket0,\quad \abs A=\abs{A'}=n-3,
+\]
+whose coefficients do not depend on $Q$;
+\item $K=\eta H+\Lft_4(K_4)+\Lft_5(K_5)+\Lft_6(K_6)$ with $K_n=(3Q+1)\int X_n(g)\dg$ and $\eta=\sum_p\ip{v_p}{X_3v_p}$, which does not depend on $Q$;
+\item $X_n$ and $K_n$ are self-adjoint and vanish on $\ker H_n$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By Wick's rule, $c_Ic_{I'}^\dagger=\sum_\mu\delta_\mu\,c_{I'\setminus\mu}^\dagger c_{I\setminus\mu}$. The sum is over all partial matchings $\mu$ of the list $I$ with the list $I'$, and $\delta_\mu=1$ if all matched modes are equal, else $0$. Hence
+\begin{equation}\label{eq:wick}
+ T_p^\dagger c_J^\dagger c_I\,c_{I'}^\dagger c_{J'}T_{p'}=\sum_\mu\delta_\mu\,T_p^\dagger c_A^\dagger c_{A'}T_{p'},\qquad A=J\cup(I'\setminus\mu),\quad A'=J'\cup(I\setminus\mu).
+\end{equation}
+By Lemma~\ref{lem:W}(ii), $T_p^\dagger c_A^\dagger c_{A'}T_{p'}=\Lft_n(\kb{W_n(v_p\otimes e_A)}{W_n(v_{p'}\otimes e_{A'})})$ with $n=3+\abs A$.
+Since $\abs I-\abs J=\abs{I'}-\abs{J'}$, we have $\abs A=\abs{A'}$. Since $t_\rho$ is constant, $p+\sum A=p'+\sum A'$. For the shapes \eqref{eq:shapes}, $\abs A=\abs J+\abs{I'}-\abs\mu\le3$. This is (i).
+
+For $n=3$ the matrix $X_3$ acts on $V$ and is diagonal in the $v_p$ by (i). Since $V$ is irreducible, $(3Q+1)\int X_3(g)\dg=(\tr X_3)\Pi_V=\eta\,\Pi_V$. This gives (ii).
+
+The left side is self-adjoint. The $n$-body parts are determined one after the other by the restrictions to $n=3,4,5,6$ particles, so each $X_n$ is self-adjoint. Its range is in $\ran W_n=\ran H_n$, which is invariant under rotations. So $X_n$ and $K_n$ vanish on $(\ran H_n)^\perp=\ker H_n$.
+\end{proof}
+
+Property (iii) is the reason for putting $T_p$ on the right in \eqref{eq:F}. Every coefficient matrix lives on $\ran H_n$, so nothing ever has to be compared on zero-energy states.
+
+Let $D_*$ be the largest degree $p+\sum A$ that occurs in any $X_n$.
+
+\begin{lemma}\label{lem:Kblocks}
+$K_n=\sum_{D\le D_*}(nQ+1-2D)\int K_n^{(D)}(g)\dg$, where $K_n^{(D)}=P_{n,D}K_nP_{n,D}$ is given by
+\begin{equation}\label{eq:KD}
+ K_n^{(D)}=\frac{3Q+1}{nQ+1-2D}\sum_{m=D}^{D_*}\Lambda_{m,D}X_n\Lambda_{m,D}^\dagger .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first formula is Lemma~\ref{lem:schur}(ii). By Lemma~\ref{lem:schur}(i), block $D$ of $\int X_n(g)\dg$ is $(nQ+1-2D)^{-1}X_n^{(D)}$. In \eqref{eq:XD} the degree $m$ runs only up to $D_*$.
+\end{proof}
+
+Similarly we write $C_n^{(D)}=P_{n,D}C_nP_{n,D}$ and $H_n^{(D)}=P_{n,D}H_nP_{n,D}$. Since $W_n$ commutes with rotations, Lemma~\ref{lem:C45} gives
+\begin{equation}\label{eq:Cblock}
+ C_{3+k}^{(D)}=3(-1)^D\frac{(kQ)_D}{(3Q)_D}\kb{w_{3+k,D}}{w_{3+k,D}},\quad w_{3+k,D}=W_{3+k}\,\xi_D\quad(k=1,2),
+\end{equation}
+and $C_6^{(D)}=\kb{w_{6,D}}{w_{6,D}}$, $w_{6,D}=\WVV\xi_{VV,D}$, with $\xi_{VV,D}$ the normalised highest vector of block $D$ of $V\otimes V$.
+For odd $D$, $\xi_{VV,D}$ is antisymmetric under exchange of the two factors, and $w_{6,D}=0$.
+
+\section{Prices}\label{sec:prices}
+
+We bound few-body operators by $H$ and $\Lft_6(C_6)$. All bounds hold for every $N$.
+Except for the limits stated in Lemmas~\ref{lem:odd}(ii), \ref{lem:tail} and \ref{lem:block}, they hold for every flux.
+
+\subsection{Density bounds}
+
+For a unit vector $w\in U$ let $\psi=c(w)$ and $n=\psi^\dagger\psi$. Then $[\psi,\psi^\dagger]=1$, and $n$ has spectrum in $\{0,1,2,\dots\}$.
+If $w=z^Q$ is coherent, then $B(z^{3Q})=\psi^3/\sqrt6$ and
+\begin{equation}\label{eq:TT}
+ B(z^{3Q})^\dagger B(z^{3Q})=\tfrac16n(n-1)(n-2)=:\tbinom n3 .
+\end{equation}
+Since $V$ is irreducible, Schur's lemma gives for $T=B(z^{3Q})$
+\begin{equation}\label{eq:HTT}
+ (3Q+1)\int T(g)^\dagger T(g)\dg=H .
+\end{equation}
+
+\begin{lemma}\label{lem:points}
+Let $w_1,w_2,w_3\in U$ be unit vectors, not necessarily orthogonal or distinct, $\psi_i=c(w_i)$, $n_i=\psi_i^\dagger\psi_i$. Then
+\begin{align*}
+ \text{\textup{(i)}}\quad&\psi_1^\dagger\psi_2^\dagger\psi_2\psi_1\le\tfrac12\bigl(n_1^2+n_1+n_2^2+n_2\bigr)\le6+3\tbinom{n_1}3+3\tbinom{n_2}3;\\
+ \text{\textup{(ii)}}\quad&3\,n_2n_1n_2\le n_1^3+2n_2^3+5n_1+7n_2;\\
+ \text{\textup{(iii)}}\quad&\psi_1^\dagger\psi_2^\dagger\psi_3^\dagger\psi_3\psi_2\psi_1\le42+19\tbinom{n_1}3+\tfrac{35}2\tbinom{n_2}3+\tfrac{35}2\tbinom{n_3}3 .
+\end{align*}
+Moreover $n\le2+\binom n3$ and $\frac12n(n-1)\le1+2\binom n3$ for one unit vector.
+\end{lemma}
+The first inequality in (i) is \cite[eq.~(34)]{Sh26}, with the same proof, which we repeat. The bounds for one unit vector are the analogues for triples of the bound $n\le H+1$ for pairs in \cite[eq.~(16)]{Sh26}. We have not found (ii) and (iii) elsewhere.
+\begin{proof}
+The last two bounds are inequalities between functions of one integer: they hold with equality at $n=2,3$ and are clear otherwise.
+
+(i) Let $s=\ip{w_1}{w_2}$, $\abs s\le1$. From $[\psi_1,\psi_2^\dagger]=s$ we get $n_1n_2+n_2n_1=2\psi_1^\dagger\psi_2^\dagger\psi_2\psi_1+(s\psi_1^\dagger\psi_2+{\rm h.c.})$.
+Now $n_1n_2+n_2n_1\le n_1^2+n_2^2$ from $(n_1-n_2)^2\ge0$, and $-(s\psi_1^\dagger\psi_2+{\rm h.c.})\le\abs s(n_1+n_2)$ by Cauchy--Schwarz. This is the first inequality.
+For the second, $n^2+n\le6+6\binom n3$ on integers: equality at $n=2,3$, and both sides are easily compared at $n=0,1$ and $n\ge4$.
+
+(ii) Since $n_1+2n_2\ge0$, $0\le(n_1-n_2)(n_1+2n_2)(n_1-n_2)$. Expand, using
+\[
+ n_1^2n_2+n_2n_1^2=2n_1n_2n_1+[n_1,[n_1,n_2]],\qquad n_1n_2^2+n_2^2n_1=2n_2n_1n_2+[[n_1,n_2],n_2].
+\]
+The terms $n_1n_2n_1$ cancel and
+\begin{equation}\label{eq:expand}
+ 0\le n_1^3+2n_2^3-3n_2n_1n_2-[n_1,[n_1,n_2]]-2[[n_1,n_2],n_2].
+\end{equation}
+The operator $n_i$ is the second quantisation $d\Gamma(P_i)=\Lft_1(P_i)$ of the projector $P_i=\kb{w_i}{w_i}$. Second quantisation respects commutators: $[d\Gamma(X),d\Gamma(Y)]=d\Gamma([X,Y])$. So the double commutators are second quantisations of
+\[
+ [P_1,[P_1,P_2]]=P_1P_2+P_2P_1-2P_1P_2P_1,\qquad[[P_1,P_2],P_2]=P_1P_2+P_2P_1-2P_2P_1P_2 .
+\]
+From $(P_1+P_2)^2\ge0$ we get $-(P_1P_2+P_2P_1)\le P_1+P_2$; also $P_1P_2P_1\le P_1$ and $P_2P_1P_2\le P_2$. Hence
+\[
+ -[P_1,[P_1,P_2]]-2[[P_1,P_2],P_2]\le(3P_1+P_2)+(2P_1+6P_2)=5P_1+7P_2 .
+\]
+As $d\Gamma$ preserves order, \eqref{eq:expand} gives (ii).
+
+(iii) Apply (i) to $\psi_2,\psi_3$ between $\psi_1^\dagger$ and $\psi_1$: the left side is at most $\frac12\sum_{j=2,3}\psi_1^\dagger(n_j^2+n_j)\psi_1$.
+From $n_j\psi_1=\psi_1n_j-\ip{w_1}{w_j}\psi_j$ and $\norm{a+b}^2\le2\norm a^2+2\norm b^2$ we get $\psi_1^\dagger n_j^2\psi_1\le2n_jn_1n_j+2n_j$.
+By (i), $\psi_1^\dagger n_j\psi_1=\psi_1^\dagger\psi_j^\dagger\psi_j\psi_1\le\frac12(n_1^2+n_1+n_j^2+n_j)$. Insert (ii) for $n_jn_1n_j$ and collect terms. The left side of (iii) is at most $q_1(n_1)+q_2(n_2)+q_2(n_3)$ with
+\[
+ q_1(n)=\tfrac23n^3+\tfrac12n^2+\tfrac{23}6n,\qquad q_2(n)=\tfrac23n^3+\tfrac14n^2+\tfrac{43}{12}n .
+\]
+On integers $q_1(n)\le15+19\binom n3$ and $q_2(n)\le\frac{27}2+\frac{35}2\binom n3$. Indeed $q_1$ takes the values $0,5,15,34$ and $q_2$ the values $0,\frac92,\frac{27}2,31$ at $n=0,1,2,3$. For $n\ge3$ the increments from $n$ to $n+1$ are $2n^2+3n+5<\frac{19}2n(n-1)$ and $2n^2+\frac52n+\frac92<\frac{35}4n(n-1)$.
+The constants add up to $15+\frac{27}2+\frac{27}2=42$.
+\end{proof}
+
+We use the lemma as follows. Put
+\begin{equation}\label{eq:ab}
+ (\Ta_1,\Tb_1)=(2,1),\qquad(\Ta_2,\Tb_2)=(6,6),\qquad(\Ta_3,\Tb_3)=(42,54).
+\end{equation}
+Then for $k=1,2,3$ unit vectors
+\begin{equation}\label{eq:abuse}
+ \psi_1^\dagger\cdots\psi_k^\dagger\psi_k\cdots\psi_1\le\Ta_k+\sum_{i=1}^k\beta_i\tbinom{n_i}3,\qquad\beta_i\ge0,\quad\sum_i\beta_i=\Tb_k .
+\end{equation}
+
+\subsection{Two triples}
+
+Let $\Bin(A,t)(q)=\binom Aqt^q(1-t)^{A-q}$ and, for unit vectors $z,z'\in\C^2$, $t=1-\abs{\ip z{z'}}^2$. By \eqref{eq:coh}, if $z'$ is averaged over the rotations about the axis of $z$, then
+\begin{equation}\label{eq:phase}
+ \text{average of }\kb{z'^A}{z'^A}=\sum_{q=0}^A\Bin(A,t)(q)\,\kb{f_q}{f_q},
+\end{equation}
+with $f_q$ the lowering basis for the axis of $z$. We call this a \emph{phase average}. For $0\le p\le A$ choose $t=p/A$ and keep one term:
+\begin{equation}\label{eq:phase2}
+ \kb{f_p}{f_p}\le\Bin(A,p/A)(p)^{-1}\cdot\text{phase average of }\kb{z'^A}{z'^A} .
+\end{equation}
+
+\begin{lemma}\label{lem:two}
+Let $T=B(z^{3Q})$ and $T'=B(z'^{3Q})$, and $\mu_Q(t)=\max_q\Bin(3Q,t)(q)\le1$. Then
+\[
+ (3Q+1)\int[T^\dagger T'^\dagger T'T](g)\dg\le\mu_Q(t)\,\Lft_6(C_6).
+\]
+\end{lemma}
+For pairs, and with $1$ in place of $\mu_Q(t)$, this is contained in \cite[eq.~(17)]{Sh26}. A gain of the same kind, by the largest weight of a binomial distribution, is in \cite[bosonic manuscript, Lemma 6]{ST26}.
+\begin{proof}
+Haar measure is invariant under $g\mapsto gh$. Average over the rotations $h$ about the axis of $z$. They change $T$ by a phase only. By \eqref{eq:phase}, $T'^\dagger T'=\Lft_3(\kb{z'^{3Q}}{z'^{3Q}})$ is replaced by an operator that is at most $\mu_Q(t)\Lft_3(\Pi_V)=\mu_Q(t)H$.
+So the left side is at most $\mu_Q(t)(3Q+1)\int T(g)^\dagger HT(g)\dg$, as $H$ is rotation invariant. The map $\kb v{v'}\mapsto B(v)^\dagger HB(v')$ commutes with rotations, and $(3Q+1)\int\kb{z^{3Q}}{z^{3Q}}(g)\dg=\Pi_V$. So the integral is $\sum_pT_p^\dagger HT_p=\Lft_6(C_6)$ by \eqref{eq:L6}.
+\end{proof}
+
+\subsection{The odd four- and five-body blocks}
+
+\begin{lemma}\label{lem:tau}
+Let $1\le D\le B\le A$, $a=A-D$, $b=B-D$, and let $z,y\in\C^2$ be unit vectors with $t=1-\abs{\ip zy}^2$. The component of $z^A\otimes y^B$ in spin $\frac{A+B}2-D$ has squared norm
+\begin{align*}
+ \tau_D(t)&=\binom BD\frac{(A)_D}{(A+B-D+1)_D}\,t^D\sum_k\frac{\binom ak\binom bk}{\binom{a+b}a}(1-t)^k\\
+ &\ge\binom BD\frac{(A)_D}{(A+B-D+1)_D}\,t^D(1-t)^{ab/(a+b)} .
+\end{align*}
+\textup{(}For $a+b=0$ the exponent is read as $0$.\textup{)}
+\end{lemma}
+\begin{proof}
+Let $\epsilon(z,y)=z_0y_1-z_1y_0$, so $\abs{\epsilon(z,y)}^2=t$. The map $z^A\otimes y^B\mapsto\epsilon(z,y)^D\Sym(z^{\otimes a}\otimes y^{\otimes b})$ extends linearly to a non-zero map $\Sym^A\C^2\otimes\Sym^B\C^2\to\Sym^{a+b}\C^2$ that commutes with $SU(2)$. The target spin occurs once in the source. So for some constant $\kappa$, $\tau_D=\kappa\,t^D\norm{\Sym(z^{\otimes a}\otimes y^{\otimes b})}^2$.
+
+The norm is the average of $\ip{z^{\otimes a}\otimes y^{\otimes b}}{\sigma(z^{\otimes a}\otimes y^{\otimes b})}$ over permutations $\sigma$. If $k$ of the first $a$ places receive a $y$, then $k$ of the last $b$ receive a $z$, and the value is $\abs{\ip zy}^{2k}=(1-t)^k$. This has probability $\binom ak\binom bk/\binom{a+b}a$, the hypergeometric distribution, with mean $ab/(a+b)$.
+
+To find $\kappa$ take $z=\varepsilon_0$. By \eqref{eq:coh} the degree-$D$ part of $z^A\otimes y^B$ has squared norm $\binom BDt^D(1-t)^{B-D}$ and is a multiple of $f^A_0\otimes f^B_D$. The degree-$D$ part of the block is spanned by the highest vector $\xi_D$, so the squared component on $\xi_D$ is $s_0^2\binom BDt^D(1-t)^{b}$ with $s_0$ from \eqref{eq:sp}. On the other side the component of $\Sym(z^{\otimes a}\otimes y^{\otimes b})$ on the highest vector $z^{\otimes(a+b)}$ has square $(1-t)^b$. So $\kappa=\binom BDs_0^2$.
+By \eqref{eq:sp} and $\sum_ps_p^2=1$,
+\[
+ \frac1{s_0^2}=\sum_{p=0}^D\binom Dp\frac{(B-D+p)_p}{(A)_p}=\frac1{(A)_D}\sum_{p=0}^D\binom Dp(B-D+p)_p(A-p)_{D-p}=\frac{(A+B-D+1)_D}{(A)_D}.
+\]
+The last step is Vandermonde's identity for rising factorials, with $(B-D+p)_p$ the rising factorial of length $p$ from $B-D+1$, and $(A-p)_{D-p}$ the one of length $D-p$ from $A-D+1$.
+The lower bound is Jensen's inequality for the convex function $k\mapsto(1-t)^k$.
+\end{proof}
+
+Let $\vp_x=e^{-x}x^x/x!$ be the Poisson weight at its mean ($\vp_0=1$), and $m(\lambda)=\max_qe^{-\lambda}\lambda^q/q!$. The function $m$ is continuous and non-increasing.
+
+\begin{lemma}\label{lem:binom}
+For integers $0\le x\le A$, $A\ge1$: $\Bin(A,x/A)(x)\ge\vp_x$. For $x\ge1$: $1/\vp_x\le e\sqrt x$.
+\end{lemma}
+\begin{proof}
+Let $G(m)=m!\,e^m/m^m$, $G(0)=1$. Then $G(m+1)/G(m)=e(1+1/m)^{-m}\ge1$. The first claim is $G(A)\ge G(A-x)$. The second is $x!\le e\sqrt x\,(x/e)^x$.
+\end{proof}
+
+\begin{lemma}\label{lem:odd}
+Let $k\in\{1,2\}$, $n=3+k$, $1\le D\le kQ$, and $(\Ta'_1,\Tb'_1)=(2,1)$, $(\Ta'_2,\Tb'_2)=(1,2)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $0<t<1$ let $\bar\tau_{n,D}(t)$ be the lower bound of Lemma~\ref{lem:tau} for $A=3Q$, $B=kQ$. Then
+\begin{equation}\label{eq:odd}
+ \Lft_n(W_nR^{(k)}_DW_n^\dagger)\le\pi\,\bigl[\Ta'_kH+\Tb'_k\,\mu_Q(t)\,\Lft_6(C_6)\bigr],\qquad\pi=\frac{nQ+1-2D}{(3Q+1)\,\bar\tau_{n,D}(t)} .
+\end{equation}
+\item For fixed $D$ put $t=x_D/Q$, $x_D=\frac{(3+k)D}{3k}$. As $Q\to\infty$, $\pi\to\frac n3\frac1{\vp_D}$ and $\mu_Q(t)\to\mu_{n,D}:=m(3x_D)$, that is, $\mu_{4,D}=m(4D)$, $\mu_{5,D}=m(\frac52D)$.
+\item For every $Q$ and $1\le D\le kQ$, \eqref{eq:odd} also holds with $\pi$ replaced by $\frac n6e^2(D+1)^2$ and $\mu_Q(t)$ by $1$.
+\end{enumerate}
+\end{lemma}
+The comparison of a block with the rotation average of one product vector is due to \cite[Lemma 3.1]{Gao26}. Its combination with a coherent-state density is in \cite[Theorem 2]{Sh26}, for pairs and one further particle.
+\begin{proof}
+(i) Let $x=z^{3Q}\otimes y^{kQ}\in V\otimes U^{(k)}$. This space is multiplicity free, so by Schur's lemma
+\[
+ \int\kb xx(g)\dg=\sum_{D'}\frac{\tau_{D'}(t)}{nQ+1-2D'}R^{(k)}_{D'}\ \ge\ \frac{\tau_D(t)}{nQ+1-2D}R^{(k)}_D .
+\]
+Apply the order-preserving map $X\mapsto\Lft_n(W_nXW_n^\dagger)$. By Lemma~\ref{lem:W}(ii) the left side becomes $\int[T^\dagger OT](g)\dg$ with $T=B(z^{3Q})$ and $O=B(y^{kQ})^\dagger B(y^{kQ})$. With $n_y$ the number operator of $y^Q$, $O=n_y$ for $k=1$ and $O=\frac12n_y(n_y-1)$ for $k=2$. By Lemma~\ref{lem:points}, $O\le\Ta'_k+\Tb'_k\binom{n_y}3$. Now use \eqref{eq:TT}, \eqref{eq:HTT} and Lemma~\ref{lem:two}.
+
+(ii) $\binom{kQ}D\frac{(3Q)_D}{((3+k)Q-D+1)_D}\bigl(\frac{x_D}Q\bigr)^D\to\frac1{D!}\bigl(\frac{3k\,x_D}{3+k}\bigr)^D=\frac{D^D}{D!}$, and $ab/(a+b)=\frac{3k}{3+k}Q+O(1)$, so $(1-t)^{ab/(a+b)}\to e^{-D}$. Hence $\bar\tau_{n,D}\to\vp_D$. The binomial weights with mean $3x_D$ converge uniformly to Poisson weights.
+
+(iii) Choose $p$ with $\abs{\ip{v_p\otimes f_{D-p}}{\xi_D}}^2\ge1/(D+1)$ and put $q=D-p$. As in (i), $R^{(k)}_D\le(nQ+1-2D)(D+1)\int\kb{v_p\otimes f_q}{v_p\otimes f_q}(g)\dg$.
+Apply \eqref{eq:phase2} to $\kb{v_p}{v_p}$ and to $\kb{f_q}{f_q}$, with independent phases. The tensor product of operator inequalities between positive operators holds. By Lemma~\ref{lem:binom} the two factors are at most $1/(\vp_p\vp_q)$. If $p,q\ge1$ this is at most $e^2\sqrt{pq}\le e^2D/2$; if one of them is $0$ it is at most $e\sqrt D$. In both cases it is at most $e^2(D+1)/2$.
+Every vector in the phase average is a coherent product, for which we argue as in (i) with $\mu_Q\le1$. Finally $(nQ+1-2D)/(3Q+1)\le n/3$.
+\end{proof}
+
+\begin{lemma}[Tail]\label{lem:tail}
+Let $D_0\ge1$ be odd, and let $C_4^>,C_5^>$ be the parts of \eqref{eq:C45} with $D>D_0$. For every $\epsilon>0$ there is $Q(\epsilon)$ such that for all $Q\ge Q(\epsilon)$ and all $N$
+\begin{gather}
+ \Lft_4(C_4^>)+\Lft_5(C_5^>)\ge-(\sigma_H(D_0)+\epsilon)H-(\sigma_6(D_0)+\epsilon)\Lft_6(C_6),\label{eq:tail}\\
+ \sigma_H(D_0)=\sum_{\substack{D>D_0\\D\ \rm odd}}\frac{5(2/3)^D+8\cdot3^{-D}}{\vp_D},\qquad
+ \sigma_6(D_0)=\sum_{\substack{D>D_0\\D\ \rm odd}}\frac{10(2/3)^Dm(\frac52D)+4\cdot3^{-D}m(4D)}{\vp_D}.\label{eq:sigma}
+\end{gather}
+\end{lemma}
+\begin{proof}
+Terms with even $D$ are positive and are dropped. For odd $D$ the coefficient is at least $-3(k/3)^D$. For each $D$ and $Q\ge D/k$ we use one of the two bounds of Lemma~\ref{lem:odd}: bound (ii), i.e.\ \eqref{eq:odd} with $t=x_D/Q$, if $x_D<Q$ and its $\pi$ is at most $\frac n6e^2(D+1)^2$, and bound (iii) otherwise.
+So the block $(n,D)$ costs at most $A_{n,D}(Q)H+B_{n,D}(Q)\Lft_6(C_6)$ with $A,B\le3(k/3)^D\cdot\frac n3e^2(D+1)^2$ for \emph{all} $Q$. This is summable over $D$.
+For fixed $D$, bound (ii) is used for all large $Q$, because $\frac n3\frac1{\vp_D}\le\frac n3e\sqrt D<\frac n6e^2(D+1)^2$. So $A_{n,D}(Q)$ and $B_{n,D}(Q)$ converge to the terms in \eqref{eq:sigma}: for $n=5$, $3(\frac23)^D\cdot\frac53\cdot(1,2m(\frac52D))/\vp_D$; for $n=4$, $3\cdot3^{-D}\cdot\frac43\cdot(2,m(4D))/\vp_D$. By dominated convergence the sums converge.
+\end{proof}
+
+For $D\ge25$ consecutive odd terms in \eqref{eq:sigma} decrease by a factor less than $1/2$. (The factor $(2/3)^2$ is multiplied by $\vp_D/\vp_{D+2}<1.05$, and $m$ is non-increasing.) So a finite sum plus its last term is an upper bound.
+
+\subsection{Spectators}
+
+\begin{lemma}\label{lem:spect}
+For every multiset $J$ of $k\in\{1,2,3\}$ modes, every $p\ge0$, and every $Q\ge\max(\{p\}\cup J)$,
+\[
+ (3Q+1)\int[T_p^\dagger c_J^\dagger c_JT_p](g)\dg\le\Bigl(\vp_p\prod_{j\in J}\vp_j\Bigr)^{-1}\bigl[\Ta_kH+\Tb_k\Lft_6(C_6)\bigr].
+\]
+\end{lemma}
+\begin{proof}
+Let $\Phi$ be the linear map from operators on $V\otimes U^{\otimes k}$ to operators on $\mathcal F_Q$ with
+\begin{equation}\label{eq:Phi}
+ \Phi\bigl(\kb{v\otimes u_1\otimes\cdots\otimes u_k}{v'\otimes u'_1\otimes\cdots\otimes u'_k}\bigr)=B(v)^\dagger c(u_1)^\dagger\cdots c(u_k)^\dagger c(u'_k)\cdots c(u'_1)B(v').
+\end{equation}
+It commutes with rotations. It preserves order, since $\Phi(\kb\xi\xi)$ has the form $Y^\dagger Y$.
+By \eqref{eq:phase2} and Lemma~\ref{lem:binom}, $\kb{v_p}{v_p}\otimes\bigotimes_j\kb{e_j}{e_j}$ is at most $(\vp_p\prod\vp_j)^{-1}$ times an average of projectors onto coherent products $z_0^{3Q}\otimes z_1^Q\otimes\cdots\otimes z_k^Q$. Apply $\Phi$.
+For a coherent product the result is $T^\dagger\psi_1^\dagger\cdots\psi_k^\dagger\psi_k\cdots\psi_1T$, which is at most $T^\dagger[\Ta_k+\sum\beta_i\binom{n_i}3]T$ by \eqref{eq:abuse}. Use \eqref{eq:HTT} and Lemma~\ref{lem:two} with $\mu_Q\le1$.
+\end{proof}
+
+\begin{lemma}[Price of one block]\label{lem:block}
+Let $n=3+k$, $k\in\{1,2,3\}$, $D\ge0$, and let $\one_D$ be the projector onto block $D$ of $\Sym^nU$. Put
+\begin{equation}\label{eq:price}
+ p_n(D)=\frac n3\cdot\frac{\binom{D+k-1}{k-1}}{k!\,\vp_D},\qquad
+ \bar\mu_{n,D}=\begin{cases}m(4D),&k=1,\\ \int_0^1(k-1)(1-u)^{k-2}m(4Du)\,du,&k=2,3.\end{cases}
+\end{equation}
+For every $\epsilon>0$ there is $Q(\epsilon,n,D)$ such that for all $Q\ge Q(\epsilon,n,D)$ and all $N$
+\[
+ \Lft_n(H_n\one_D)\le(1+\epsilon)\,p_n(D)\bigl[\Ta_kH+\Tb_k(\bar\mu_{n,D}+\epsilon)\Lft_6(C_6)\bigr].
+\]
+\end{lemma}
+For pairs, a bound of this type for $k=1,2$, with one constant for all $D$ up to a cut-off, is Lemma 1 of \cite{Sh26}.
+\begin{proof}
+The limit $Q\to\infty$ is taken for $1+k$ objects (one triple and $k$ particles) at fixed degree $D$. The number $N$ enters only afterwards, through an order-preserving map.
+
+\emph{Step 1: averages.} Work on $V\otimes U^{\otimes k}$, where the $k$ particles are distinguishable. Let $R_D$ be the projector onto its block $D$ and $P^Q_D$ the projector onto the highest vectors of that block. By Lemma~\ref{lem:schur}(i) and (iii), for every vector $x$
+\begin{equation}\label{eq:step1}
+ R_D=(nQ+1-2D)\int P^Q_D(g)\dg,\qquad\int\kb xx(g)\dg\ge\int\bigl(P^Q_D\kb xxP^Q_D\bigr)(g)\dg .
+\end{equation}
+
+\emph{Step 2: coherent products and their limit.} For all $Q\ge D$ we identify the basis vectors $v_{m_0}\otimes e_{m_1}\otimes\cdots\otimes e_{m_k}$ of degree $D$ with each other. So all operators on the part of degree $D$ act on one fixed finite-dimensional space.
+For $w_0,\dots,w_k\in\C$ let $z_i$ be the unit vector proportional to $\varepsilon_0+\frac{w_i}{\sqrt Q}\varepsilon_1$, and
+\[
+ x^Q(\zeta)=z_0^{3Q}\otimes z_1^Q\otimes\cdots\otimes z_k^Q,\qquad\zeta=(\sqrt3\,w_0,w_1,\dots,w_k)\in\C^{k+1}.
+\]
+By \eqref{eq:coh} its coordinate on $v_{m_0}\otimes e_{m_1}\otimes\cdots\otimes e_{m_k}$ converges to $e^{-\abs\zeta^2/2}\prod_i\zeta_i^{m_i}/\sqrt{m_i!}$, uniformly for $\zeta$ in a compact set.
+Identify $v_{m_0}\otimes e_{m_1}\otimes\cdots$ with the monomial $\prod_iZ_i^{m_i}/\sqrt{m_i!}$ in variables $Z_0,\dots,Z_k$. ($Z_0$ stands for the sum of the triple divided by $\sqrt3$.) The limit is the coherent state $x^*(\zeta)=e^{-\abs\zeta^2/2}e^{\zeta\cdot Z}$.
+By \eqref{eq:lower}, $S_+/\sqrt{nQ}$ converges on fixed degrees to $a=\frac1{\sqrt n}\bigl(\sqrt3\,\partial_{Z_0}+\sum_{i\ge1}\partial_{Z_i}\bigr)=\kappa\cdot\nabla$, with the unit vector $\kappa=(\sqrt3,1,\dots,1)/\sqrt n$.
+Its kernel in degree $D$ consists of the polynomials of degree $D$ in the $k$ variables orthogonal to $\kappa$, of dimension $\binom{D+k-1}{k-1}$.
+Both $S_+$ (for $D\le nQ/2$) and $a$ map degree $D$ onto degree $D-1$. So the kernels have the same dimension, and $P^Q_D\to P^*_D$ in norm.
+
+\emph{Step 3: a sphere of coherent states.} Let $\nu$ be the uniform probability measure on $\{\zeta\in\C^{k+1}:\zeta\cdot\kappa=0,\ \abs\zeta^2=D\}$, a sphere $S^{2k-1}$ (a point if $D=0$).
+For such $\zeta$, $a\,x^*(\zeta)=0$. So $P^*_Dx^*(\zeta)$ is the degree-$D$ part of $x^*(\zeta)$, with squared norm $e^{-D}D^D/D!=\vp_D$.
+The group $U(k)$ of the space orthogonal to $\kappa$ acts irreducibly on $\ran P^*_D$. By Schur's lemma
+\[
+ \int P^*_D\kb{x^*(\zeta)}{x^*(\zeta)}P^*_D\,d\nu(\zeta)=\gamma\,P^*_D,\qquad\gamma=\vp_D\Big/\tbinom{D+k-1}{k-1}.
+\]
+By Step 2, and since $\nu$ has compact support, $\int P^Q_D\kb{x^Q(\zeta)}{x^Q(\zeta)}P^Q_Dd\nu\ge(1+\epsilon')^{-1}\gamma P^Q_D$ for all large $Q$, with any given $\epsilon'>0$. With \eqref{eq:step1},
+\begin{equation}\label{eq:RDbound}
+ R_D\le(1+\epsilon')\frac{nQ+1-2D}\gamma\int d\nu(\zeta)\int\kb{x^Q(\zeta)}{x^Q(\zeta)}(g)\dg .
+\end{equation}
+
+\emph{Step 4: lift to $N$ particles.} Apply the map $\Phi$ of \eqref{eq:Phi}. The $c$'s commute, so $\Phi$ only sees the part symmetric in the $k$ particles. By \eqref{eq:creation}, $B(\Sym(u_1\otimes\cdots\otimes u_k))=(k!)^{-1/2}c(u_1)\cdots c(u_k)$. Hence $\Phi(X)=k!\,\Lft_n(W_nX^{\rm s}W_n^\dagger)$, with $X^{\rm s}$ the compression of $X$ to $V\otimes\Sym^kU$. For $X=R_D$ this compression is the projector onto block $D$ of $V\otimes\Sym^kU$. As $W_n$ commutes with rotations,
+\[
+ \Phi(R_D)=k!\,\Lft_n(W_nW_n^\dagger\one_D)=k!\,\Lft_n(H_n\one_D).
+\]
+On the right of \eqref{eq:RDbound} the integrand becomes $T^\dagger\psi_1^\dagger\cdots\psi_k^\dagger\psi_k\cdots\psi_1T\le T^\dagger[\Ta_k+\sum_i\beta_i\binom{n_i}3]T$. By \eqref{eq:HTT} and Lemma~\ref{lem:two}, $(3Q+1)$ times its integral over $g$ is at most $\Ta_kH+\sum_i\beta_i\,\mu_Q(t_{0i})\Lft_6(C_6)$ with $t_{0i}=1-\abs{\ip{z_0}{z_i}}^2$.
+
+\emph{Step 5: the average of $\mu_Q$.} $Q\,t_{0i}\to\abs{w_0-w_i}^2$, so $\mu_Q(t_{0i})\to m(3\abs{w_0-w_i}^2)$, uniformly on the support of $\nu$.
+Write $w_0-w_i=l\cdot\zeta$ with $l=(\frac1{\sqrt3},0,\dots,-1,\dots,0)$. Then $l\cdot\kappa=0$ and $\abs l^2=\frac43$. For $\zeta$ uniform on the sphere of radius $\sqrt D$ in $\C^k$, $3\abs{w_0-w_i}^2=4Du$, where $u=1$ if $k=1$, and $u$ has density $(k-1)(1-u)^{k-2}$ on $[0,1]$ if $k\ge2$. So the $\nu$-average of $\mu_Q(t_{0i})$ tends to $\bar\mu_{n,D}$.
+
+Divide by $k!$ and use $(nQ+1-2D)/(3Q+1)\to n/3$.
+\end{proof}
+
+\section{From infinite to finite flux}\label{sec:transfer}
+
+\subsection{The planar limit of coefficients}
+
+Fix $n\le6$ and a degree $D$. For $Q\ge D$ the degree-$D$ part $\mathcal S_{n,D}$ of $\Sym^nU_Q$ is spanned by the occupation states of $n$ bosons in the modes $0,\dots,D$ with mode sum $D$. So it is the \emph{same} finite-dimensional space for all $Q\ge D$, and also for the plane (with $e_j$ replaced by $e^*_j$). Put
+\[
+ d(x)=\left[\frac{(Q)_x}{Q^x}\right]^{1/2}\in(0,1],\qquad r_p=\left[\frac{(3Q)^p}{(3Q)_p}\right]^{1/2}\ge1 ,
+\]
+and let $\Gm$ be the diagonal operator on $\mathcal S_{n,D}$ that multiplies an occupation state by $\prod d(x)$ over its $n$ modes $x$. All three tend to $1$ as $Q\to\infty$.
+By \eqref{eq:vp}, \eqref{eq:vstar} and $\binom Qi=Q^id(i)^2/i!$,
+\begin{equation}\label{eq:gam}
+ v_p=r_p\,\Gm v^*_p,\qquad W_n(v_p\otimes e_J)=\frac{r_p}{d(J)}\,\Gm\,W^*_n(v^*_p\otimes e_J),\qquad d(J)=\prod_{j\in J}d(j).
+\end{equation}
+The second formula follows from the first by Lemma~\ref{lem:W}(iii), because $\Gm$ is a product over the particles and commutes with $\Sym$.
+
+A diagonal change of variables of this kind is the central device of \cite{OA26}. There it acts on the Fock space of finitely many fermionic modes, which is finite dimensional. For bosons the same operator on Fock space does not tend to $1$, since occupation numbers are unbounded. As in \cite[Appendix A.3]{Sh26}, we therefore use \eqref{eq:gam} only for coefficient vectors, here of at most six particles. All dependence on $N$ is left to Lemma~\ref{lem:spect}.
+
+Let $\hat e_J=e_J/\norm{e_J}$, and let $I_{n,D}=\spn\{W^*_n(v^*_p\otimes e_J):p+\sum J=D\}=\ran H^*_n\cap\mathcal S_{n,D}$.
+Let $a=n^{-1/2}\sum_i\partial_{z_i}$, $\hv^*_{n,D}=\{\varphi\in\mathcal S_{n,D}:a\varphi=0\}$ with projector $P^*_{n,D}$, and
+\begin{equation}\label{eq:E}
+ E_{n,D}=\hv^*_{n,D}\cap I_{n,D}.
+\end{equation}
+
+\begin{lemma}\label{lem:ideal}
+For $Q\ge D$ let $M^Q$ be one of
+\[
+ C_n^{(D)},\qquad K_n^{(D)},\qquad H_n^{(D)},\qquad (W_nR^{(n-3)}_DW_n^\dagger)^{(D)}\ (n=4,5),
+\]
+or a fixed linear combination of them, as an operator on $\mathcal S_{n,D}$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item $Y^Q:=\Gm^{-1}M^Q\Gm^{-1}$ is self-adjoint with range in $I_{n,D}$, for every $Q$;
+\item as $Q\to\infty$, $M^Q$ and $Y^Q$ converge in norm to the same operator $M^*$, with error $O(1/Q)$. $M^*$ is given by the planar formulas of Section~\ref{sec:finite}, and $M^*=P_EM^*P_E$ with $P_E$ the projector onto $E_{n,D}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Each $M^Q$ is $P_{n,D}MP_{n,D}$ with $M$ rotation invariant and $\ran M\subset\ran H_n$ (Lemmas~\ref{lem:square}, \ref{lem:normal}(iii), \ref{lem:W}). $M$ maps highest vectors of degree $D$ to highest vectors of degree $D$. So $\ran M^Q\subset\ran H_n\cap\mathcal S_{n,D}$, which is spanned by the $W_n(v_p\otimes e_J)$ with $p+\sum J=D$. By \eqref{eq:gam} this space is $\Gm I_{n,D}$.
+
+(ii) On fixed degrees everything is built from finitely many finite matrices.
+The vectors $W_n(v_p\otimes e_J)$ converge by \eqref{eq:gam}. Hence $H_n=\sum_{p,J}\kb{W_n(v_p\otimes\hat e_J)}{W_n(v_p\otimes\hat e_J)}$ converges on $\mathcal S_{n,D}$, and $X_n$ converges, because its coefficients do not depend on $Q$ (Lemma~\ref{lem:normal}(i)).
+$C_4=H_4^2-H_4$, then $C_5=H_5^2-H_5-\Lft_4(C_4)$ on five particles, and $C_6$ on six particles, converge as well.
+By \eqref{eq:lower}, $S_+/\sqrt{nQ}$ has matrix elements $[j(Q-j+1)/(nQ)]^{1/2}$ per particle and converges to $a$. Both map degree $D$ onto degree $D-1$ for $D\le nQ/2$, so the kernel projectors converge: $P_{n,D}\to P^*_{n,D}$. In \eqref{eq:Lam} the normalisation divided by $(nQ)^{(m-D)/2}$ tends to $\sqrt{(m-D)!}$, so
+\begin{equation}\label{eq:Lamstar}
+ \Lambda_{m,D}\to\Lambda^*_{m,D}=\frac{P^*_{n,D}\,a^{m-D}}{\sqrt{(m-D)!}},\qquad\frac{3Q+1}{nQ+1-2D}\to\frac3n .
+\end{equation}
+The coefficients $s_p$ of $\xi_D$ converge by \eqref{eq:sp}, and the basis vectors $f_q$ of $U^{(2)}$ by the analogue of \eqref{eq:vp} for two particles. This covers $w_{n,D}=W_n\xi_D$ and all operators in the list. All entries are analytic functions of $1/Q$ near $0$, so the errors are $O(1/Q)$. Since $\Gm\to1$, $Y^Q$ has the same limit.
+The range of $M^*$ lies in $I_{n,D}$ by (i), and in $\hv^*_{n,D}$ since $P_{n,D}\to P^*_{n,D}$. As $M^*$ is self-adjoint, $M^*=P_EM^*P_E$.
+\end{proof}
+
+\subsection{Transfer}
+
+\begin{proposition}\label{prop:transfer}
+Let $M^Q\to M^*$ be as in Lemma~\ref{lem:ideal}, and suppose $M^*\ge0$ on $E_{n,D}$. Then there are numbers $\rho_Q=O(1/Q)$, independent of $N$, such that on every $\Sym^NU_Q$
+\[
+ (nQ+1-2D)\int\Lft_n(M^Q)(g)\dg\ge-\rho_Q\bigl[H+\Lft_6(C_6)\bigr].
+\]
+\end{proposition}
+\begin{proof}
+$M^*\ge0$ on all of $\mathcal S_{n,D}$, since $M^*=P_EM^*P_E$. Let $\delta_Q=\norm{Y^Q-M^*}=O(1/Q)$ and let $\Pi_I$ be the projector onto $I_{n,D}$. Both $Y^Q$ and $M^*$ have range in $I_{n,D}$, so $Y^Q\ge-\delta_Q\Pi_I$.
+
+Let $\lambda>0$ be the smallest positive eigenvalue of $H^*_n$ on $\mathcal S_{n,D}$. Its range there is $I_{n,D}$. So
+\[
+ \Pi_I\le\frac1\lambda H^*_n\big|_{\mathcal S_{n,D}}=\frac1\lambda\sum_{p+\sum J=D}\kb{W^*_n(v^*_p\otimes\hat e_J)}{W^*_n(v^*_p\otimes\hat e_J)} .
+\]
+Multiply by $\Gm$ from both sides. By \eqref{eq:gam}, $\Gm W^*_n(v^*_p\otimes\hat e_J)=\frac{d(J)}{r_p}W_n(v_p\otimes\hat e_J)$ and $0<d(J)/r_p\le1$. Therefore
+\begin{equation}\label{eq:error}
+ M^Q=\Gm Y^Q\Gm\ge-\frac{\delta_Q}\lambda\sum_{p+\sum J=D}\kb{W_n(v_p\otimes\hat e_J)}{W_n(v_p\otimes\hat e_J)} .
+\end{equation}
+Apply $\Lft_n$. By Lemma~\ref{lem:W}(ii) the term $(p,J)$ becomes $\norm{e_J}^{-2}T_p^\dagger c_J^\dagger c_JT_p\le T_p^\dagger c_J^\dagger c_JT_p$. Average over rotations and use Lemma~\ref{lem:spect} for the finitely many $(p,J)$, and $(nQ+1-2D)/(3Q+1)\le n/3$.
+\end{proof}
+
+No strict positivity of $M^*$ is needed, and nothing is assumed about its kernel. The error vanishes on zero-energy states because it is written with the $W_n(v_p\otimes\hat e_J)$.
+
+\section{The finite inequalities}\label{sec:finite}
+
+\subsection{Data}\label{sec:data}
+
+The finite problem lives in the plane. The plane enters only through limits of coefficient matrices of at most six particles. No statement about $N$ particles in the plane is used; Theorem~\ref{thm:main}\textup{(e)} is a consequence and not an input.
+The data are:
+\begin{itemize}[nosep]
+\item a number $\theta\in(0,1)$, the fraction of the six-body term that is kept in reserve;
+\item finitely many operators $F_\rho$ as in \eqref{eq:F}, \eqref{eq:shapes};
+\item cut-offs $D_4=D_5=:D_0$ (odd) and $D_6$, such that $X_n$ has no entry of degree larger than $D_n$;
+\item allowances $a_{4,D},a_{5,D}\ge0$ for odd $D\le D_0$, and $\delta_{n,D}\ge0$ for $n=4,5,6$, $D\le D_n$.
+\end{itemize}
+The planar matrices are as follows. For $k=1,2$ and $n=3+k$ let $w^*_{n,D}=W^*_n\xi^*_D$ with
+\begin{equation}\label{eq:wstar}
+ \xi^*_D=\sum_{p=0}^D(-1)^{D-p}\binom Dp^{1/2}\Bigl(\frac kn\Bigr)^{p/2}\Bigl(\frac3n\Bigr)^{(D-p)/2}v^*_p\otimes f^*_{D-p},
+\end{equation}
+where $f^*_q=e^*_q$ for $k=1$ and $f^*_q=(z_4+z_5)^q/\sqrt{2^qq!}$ for $k=2$. This is the limit of \eqref{eq:sp} up to an overall sign. Further
+\begin{gather}
+ w^*_{6,D}=\sum_{p=0}^D(-1)^{D-p}\binom Dp^{1/2}2^{-D/2}\,\WVV^*(v^*_p\otimes v^*_{D-p}),\label{eq:w6}\\
+ K^*_{n,D}=\frac3n\sum_{m=D}^{D_n}\Lambda^*_{m,D}X^*_n\Lambda^{*\dagger}_{m,D},\qquad\eta=\sum_p\ip{v^*_p}{X^*_3v^*_p} .\label{eq:Kstar}
+\end{gather}
+
+\subsection{The list}
+
+\begin{align}
+\textup{(F1)}\quad
+ &\bigl(3(-\tfrac13)^D+a_{4,D}\bigr)\kb{w^*_{4,D}}{w^*_{4,D}}+\delta_{4,D}H^*_4-K^*_{4,D}\ge0&&\text{on }E_{4,D},\ D\le D_4,\notag\\
+ &\bigl(3(-\tfrac23)^D+a_{5,D}\bigr)\kb{w^*_{5,D}}{w^*_{5,D}}+\delta_{5,D}H^*_5-K^*_{5,D}\ge0&&\text{on }E_{5,D},\ D\le D_5,\label{eq:F1}\\
+ &(1-\theta)\kb{w^*_{6,D}}{w^*_{6,D}}+\delta_{6,D}H^*_6-K^*_{6,D}\ge0&&\text{on }E_{6,D},\ D\le D_6;\notag
+\end{align}
+\begin{align}
+\textup{(F2)}\quad&\eta+\sum_D\frac{8a_{4,D}}{3\vp_D}+\sum_D\frac{5a_{5,D}}{3\vp_D}+\sigma_H(D_0)+\sum_{n,D}\Ta_{n-3}\,p_n(D)\,\delta_{n,D}<1;\label{eq:F2}\\
+\textup{(F3)}\quad&\sum_D\frac{4a_{4,D}\,m(4D)}{3\vp_D}+\sum_D\frac{10a_{5,D}\,m(\frac52D)}{3\vp_D}+\sigma_6(D_0)+\sum_{n,D}\Tb_{n-3}\,\bar\mu_{n,D}\,p_n(D)\,\delta_{n,D}<\theta.\label{eq:F3}
+\end{align}
+
+The operators in (F1) are understood as quadratic forms on $E_{n,D}$. Neither $N$ nor $Q$ occurs in (F1)--(F3).
+For $D=1$ there is nothing to check at any flux: the degree-one part of $\Sym^nU$ has dimension one and $S_+$ is injective on it, so $\hv_{n,1}=0$.
+
+\begin{theorem}\label{thm:reduction}
+Suppose \textup{(F1)}, \textup{(F2)} and \textup{(F3)} hold, and let $g_*=1-(\text{left side of \textup{(F2)}})>0$. Then for every $0<g<g_*$ there is $Q_g$ such that $H_{N,Q}^2\ge g\,H_{N,Q}$ for all $Q\ge Q_g$ and all $N$.
+\end{theorem}
+\begin{proof}
+By Lemmas~\ref{lem:square} and \ref{lem:normal}, with $C'_4=C_4$, $C'_5=C_5$, $C'_6=(1-\theta)C_6$,
+\begin{equation}\label{eq:split}
+ H^2-K=(1-\eta)H+\theta\,\Lft_6(C_6)+\sum_{n=4}^6\Lft_n(C'_n-K_n),
+\end{equation}
+and by Lemma~\ref{lem:schur}(ii) each lift is a sum over blocks:
+\[
+ \Lft_n(C'_n-K_n)=\sum_D(nQ+1-2D)\int\Lft_n\bigl(C'^{(D)}_n-K_n^{(D)}\bigr)(g)\dg .
+\]
+
+\emph{Blocks beyond the cut-offs.} There $K_n^{(D)}=0$. For $n=6$ the term is positive. For $n=4,5$ use Lemma~\ref{lem:tail}.
+
+\emph{Blocks within the cut-offs.} Write $C'^{(D)}_n-K_n^{(D)}=M^Q_{n,D}-a_{n,D}(W_nR^{(n-3)}_DW_n^\dagger)^{(D)}-\delta_{n,D}H_n^{(D)}$, where the second term is absent for $n=6$ and for even $D$.
+By Lemma~\ref{lem:ideal}, $M^Q_{n,D}$ converges to the matrix in (F1), which is non-negative on $E_{n,D}$. By Proposition~\ref{prop:transfer} it contributes at least $-\rho_Q[H+\Lft_6(C_6)]$.
+The subtracted terms sum up over rotations to $a_{n,D}\Lft_n(W_nR^{(n-3)}_DW_n^\dagger)$ and $\delta_{n,D}\Lft_n(H_n\one_D)$. The first is priced by Lemma~\ref{lem:odd}(i),(ii): per unit of $a_{4,D}$, $\frac43\frac1{\vp_D}(2,\mu_{4,D})$; per unit of $a_{5,D}$, $\frac53\frac1{\vp_D}(1,2\mu_{5,D})$. The second is priced by Lemma~\ref{lem:block}.
+
+\emph{Order of the limits.} Let $\theta_*$ be the left side of (F3) and $\sigma=\min(g_*-g,\ \theta-\theta_*)>0$.
+\begin{enumerate}[nosep]
+\item The data are fixed first. They determine a finite set of blocks and finitely many numbers.
+\item Then $g$ is given, and with it $\sigma$.
+\item There are finitely many error terms: one $\rho_Q$ per block, one per allowance, and the tail. Each tends to $0$ as $Q\to\infty$ and none depends on $N$. So there is $Q_g$ such that for all $Q\ge Q_g$ their sum is at most $\sigma$, in the coefficient of $H$ and in that of $\Lft_6(C_6)$.
+\item Only now is $N$ chosen, and it is arbitrary.
+\end{enumerate}
+Collecting the terms, for $Q\ge Q_g$ and all $N$
+\[
+ H^2\ge K+(g_*-\sigma)H+(\theta-\theta_*-\sigma)\Lft_6(C_6)\ge g\,H,
+\]
+since $K\ge0$, $\Lft_6(C_6)\ge0$ and $H\ge0$.
+\end{proof}
+
+\begin{remark}
+$Q_g$ is obtained from a finite number of limits, so in principle it can be computed: all matrices are explicit functions of $1/Q$ on fixed finite-dimensional spaces. We have not done this. The prices of errors are of order $10^3$ to $10^5$ and the margin in (F2) is about $0.05$, so the threshold produced by this proof would be very large.
+\end{remark}
+
+\section{Zero-energy states and end of the proof}\label{sec:zero}
+
+We write $U_Q$ as the polynomials of degree at most $Q$ in one complex variable, $\Sym^NU_Q$ as symmetric polynomials $\Psi(z_1,\dots,z_N)$ of degree at most $Q$ in each variable. Coherent vectors represent evaluation at a point, up to a non-zero factor.
+
+\begin{theorem}\label{thm:zero}
+Let $N\ge3$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item If $Q\le N-3$, or if $N$ is odd and $Q=N-2$, then $\ker H_{N,Q}=0$.
+\item If $N$ is even and $Q=N-2$, then $\ker H_{N,Q}$ is the line spanned by $\Psi_{\rm MR}$ of \eqref{eq:MR}.
+\item If $Q\ge N-1$, then $\ker H_{N,Q}\ne0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{The kernel.} $H\Psi=0$ if and only if $P_{ijk}\Psi=0$ for all triples. $V$ is spanned by the cubes of coherent vectors. So $P_{123}\Psi=0$ if and only if $\Psi(x,x,x,z_4,\dots,z_N)=0$ identically. Hence $\ker H_{N,Q}$ is the space of symmetric polynomials of degree at most $Q$ in each variable that vanish when three arguments coincide.
+
+\emph{Double zeros.} Let $\Psi$ be such a polynomial and $h(y)=\Psi(x,x,y,\dots)$. Then $h(x)=0$. By symmetry the three partial derivatives of $\Psi$ at $(x,x,x,\dots)$ agree. So $h'(x)=\frac13\frac d{dx}\Psi(x,x,x,\dots)=0$, and $(x-y)^2$ divides $\Psi(x,x,y,\dots)$. For two further variables, $(x-y)^2(x-y')^2$ divides $\Psi(x,x,y,y',\dots)$.
+
+\emph{Pairs.} For $0\le s\le N/2$ let
+\[
+ \varphi_s(x_1,\dots,x_s;y_1,\dots,y_{N-2s})=\Psi(x_1,x_1,\dots,x_s,x_s,y_1,\dots,y_{N-2s}).
+\]
+By the previous step $(x_a-y_i)^2$ divides $\varphi_s$. Setting $y=y'=x_b$ there, $(x_a-x_b)^4$ divides $\varphi_s$. These are powers of distinct irreducible polynomials, so
+\begin{equation}\label{eq:div}
+ \prod_{a<b}(x_a-x_b)^4\prod_{a,i}(x_a-y_i)^2\quad\text{divides}\quad\varphi_s .
+\end{equation}
+
+\emph{Descent.} Let $Q\le N-2$ and $s<N/2$. We claim that $\varphi_{s+1}=0$ implies $\varphi_s=0$ (for $N-2s=1$ there is no $\varphi_{s+1}$, and we claim $\varphi_s=0$).
+If $\varphi_{s+1}=0$, then $\varphi_s$ vanishes at $y_i=y_j$. It is symmetric in the $y$'s, so $(y_i-y_j)^2$ divides it. With \eqref{eq:div}, if $\varphi_s\ne0$, its degree in $y_1$ is at least $2s+2(N-2s-1)=2N-2s-2\ge N-1$, because $s\le(N-1)/2$. But the degree is at most $Q\le N-2$. So $\varphi_s=0$. For $N-2s=1$ the count is the same without the factors $(y_i-y_j)^2$.
+
+\emph{$N$ odd, $Q\le N-2$.} Start with $s=(N-1)/2$, where $N-2s=1$, and descend to $\varphi_0=\Psi=0$.
+
+\emph{$N$ even, $Q\le N-2$.} Put $M=N/2$. By \eqref{eq:div}, $\prod_{a<b}(x_a-x_b)^4$ divides $\varphi_M$. It has degree $4(M-1)=2N-4$ in each $x_a$, while $\varphi_M$ has degree at most $2Q$.
+If $Q\le N-3$ then $\varphi_M=0$, and by descent $\Psi=0$. If $Q=N-2$ then $\varphi_M=c\prod_{a<b}(x_a-x_b)^4$ with a constant $c$, and $c=0$ implies $\Psi=0$. So $\Psi\mapsto c$ is injective and the kernel is at most one-dimensional.
+
+\emph{$\Psi_{\rm MR}$ is in the kernel.} Pfaffian and Vandermonde product are both antisymmetric, so $\Psi_{\rm MR}$ is symmetric. Each term of the Pfaffian has simple poles that the product cancels, so it is a polynomial, of degree $(N-1)-1=N-2$ in each variable.
+Let three variables coincide. The product vanishes to third order, while each term of the Pfaffian has at most one pole among the three. So $\Psi_{\rm MR}$ vanishes there.
+At $z_{2a-1}=z_{2a}=x_a$ only the term $\prod_a(z_{2a-1}-z_{2a})^{-1}$ survives and gives $\pm\prod_{a<b}(x_a-x_b)^4\ne0$. This proves (i) and (ii).
+
+(iii) For $N$ even, multiply $\Psi_{\rm MR}$ by $\prod_i(z_i-w)^{Q-N+2}$. For $N$ odd, take the state just constructed for $N+1$ particles at flux $Q\ge(N+1)-2$, call it $\Psi$. Each $c_j$ commutes with all $T_p$, so $H c_j\Psi=0$, and some $c_j\Psi\ne0$ since $\sum_j\norm{c_j\Psi}^2=(N+1)\norm\Psi^2$.
+\end{proof}
+
+The results of this section are not new. The state and its Hamiltonian are in \cite{GWW91,GWW92}, and zero-energy states with quasiholes were counted in \cite{RR96}. The polynomials that vanish when $k+1$ variables coincide were described in \cite{FJMM02}; for $k=2$ their number is the number of occupation patterns with $n_j+n_{j+1}\le2$. We gave a direct proof of what we need.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Section~\ref{sec:cert} supplies data for which (F1)--(F3) hold with $g_*>0.05205$.
+
+(a) is Theorem~\ref{thm:reduction}. If $H\varphi=E\varphi$ with $E>0$, then $E^2\ge gE$ gives $E\ge g$.
+
+(b), (c) follow from (a) and Theorem~\ref{thm:zero}. For the last claim in (c), $N+1$ particles at flux $Q=N-2=(N+1)-3$ have no zero-energy state.
+
+(d) By (a) only finitely many fluxes $Q<Q_g$ remain. Fix one. For $N\le Q+2$ there are finitely many finite matrices, each with a smallest positive eigenvalue (if it is not zero).
+Let $N\ge Q+3$. Then $\ker H_{N,Q}=0$ by Theorem~\ref{thm:zero}(i), so the lowest energy $E_0(N)$ is positive and $H_{N,Q}^2\ge E_0(N)H_{N,Q}$. Each triple is contained in $N-3$ of the $N$ sets obtained by removing one particle, so $H_{N,Q}=\frac1{N-3}\sum_iH^{(i)}$, where $H^{(i)}$ is the Hamiltonian of the particles other than $i$. For $N\ge Q+4$ this gives $E_0(N)\ge\frac N{N-3}E_0(N-1)$. Hence $E_0(N)\ge E_0(Q+3)>0$ for all $N\ge Q+3$. The minimum of finitely many positive numbers is positive.
+
+(e) Fix $N$ and a total degree $L$. For $Q\ge L$ the degree-$L$ part of $\Sym^NU_Q$ is one fixed finite-dimensional space, invariant under $H_{N,Q}$, and $H_{N,Q}\to H^{\rm pl}_N$ there by \eqref{eq:gam}. (Here \eqref{eq:gam} is used for three-particle coefficients on $N$ particles, with $N$ and $L$ fixed.) Let first $Q\to\infty$ in (a), then $g\to g_*$. $H^{\rm pl}_N$ is bounded and preserves $L$, so the inequality holds on the whole space.
+\end{proof}
+
+\section{The certificate}\label{sec:cert}
+
+\subsection{Contents and format}
+
+The certificate is one file, \texttt{cert\_mr.json.gz} ($1.7$ MB), with SHA-256 checksum
+\begin{center}\footnotesize\texttt{13fddc85b84a1d50a5e6f610f9b4ec663de7ba6a15665ace54c5de9a28ba0fc1}\,.\end{center}
+It is plain JSON and contains only integers and rational numbers; apart from $\theta=1/50$ all are dyadic:
+\begin{itemize}[nosep]
+\item $\theta=1/50$ and the cut-offs $D_4=D_5=23$, $D_6=17$;
+\item $3673$ operators $F_\rho$ in $75$ families, listed by shape and by $t_\rho$ (Table~\ref{tab:families}). For each family there is a list of terms $(I,J,p,e)$ and an integer matrix. A row $(r_1,r_2,\dots)$ stands for
+\begin{equation}\label{eq:row}
+ F=2^{-40}\sum_kr_k\,2^{-e_k}\,a^\dagger_{I_k}a_{J_k}\widetilde T_{p_k},\qquad a_m=\sqrt{m!}\,c_m,\quad\widetilde T_p=\sqrt{6\cdot3^pp!}\;T_p ;
+\end{equation}
+\item allowances $a_{4,D}$ (odd $D$ from $9$ to $23$), $a_{5,D}$ (odd $D$ from $13$ to $23$), and numbers $\varepsilon_{5,D}$ ($20\le D\le23$), $\varepsilon_{6,D}$ ($15\le D\le17$). The programs use $\delta_{5,D}=\varepsilon_{5,D}/0.66$ and $\delta_{6,D}=\varepsilon_{6,D}/0.61$. The divisors only fix the units of $\varepsilon$ and need no proof, since (F1) is tested with $\delta_{n,D}H^*_n$ itself. All values are in Table~\ref{tab:allow}.
+\end{itemize}
+The names of the fields are as follows. Top level: \texttt{theta}, \texttt{cap5} ($D_4=D_5$), \texttt{cap6} ($D_6$), \texttt{q} (the exponent $40$), \texttt{a4}, \texttt{a5}, \texttt{e5}, \texttt{e6} (the allowances, indexed by $D$), \texttt{families}. A family has \texttt{charge} ($\abs I-\abs J$), \texttt{t} ($t_\rho$), \texttt{ops} (the list of the $[I,J,p,e]$) and \texttt{rows}.
+The factors $\sqrt{m!}$ and $\sqrt{6\cdot3^pp!}$ in \eqref{eq:row} are fixed numbers. So \eqref{eq:row} defines numbers $\alpha_\rho$ that do not depend on $Q$. On the sphere the same numbers multiply $c_m$ and $T_p=B(v_p)$ of that sphere.
+Since the $F_\rho$ are listed explicitly, $K\ge0$ holds by construction and needs no check. How the $F_\rho$ were found does not matter for the proof. They come from a numerical solution of the semidefinite programme ``minimise the left side of (F2) subject to (F1)'', rounded to integers.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+shape & families & operators & terms & largest family (terms)\\
+\midrule
+(A) $T$, $c^\dagger cT$ & 28 & 1369 & 1555 & 106\\
+(B) $cT$, $c^\dagger ccT$ & 19 & 984 & 1479 & 158\\
+(C) $c^\dagger T$, $c^\dagger c^\dagger cT$ & 28 & 1320 & 1520 & 181\\
+\midrule
+total & 75 & 3673 & 4554 & \\
+\bottomrule
+\end{tabular}
+\caption{The auxiliary operators. Highest label $p$ of $T_p$: $14$. Highest total $p+\sum I+\sum J$: $23$, and $17$ for the terms $c^\dagger ccT$ and $c^\dagger c^\dagger cT$.}
+\label{tab:families}
+\end{table}
+
+\subsection{The numbers}
+
+(F1) consists of $63$ matrices: those pairs $(n,D)$ with $D\le D_n$ and $E_{n,D}\ne0$. (Only $D=1$ gives $E_{n,D}=0$.) Table~\ref{tab:blocks} gives their sizes. All $63$ are positive definite.
+Table~\ref{tab:F23} gives (F2) and (F3). The result is
+\[
+ g_*=1-0.947949601926\ldots=0.0520503\ldots>\tfrac1{20}.
+\]
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccc}
+\toprule
+$n$ & degrees $D$ & $\dim E_{n,D}$ & sum of dimensions\\
+\midrule
+4 & $0,2,3,\dots,23$ & $1$ for each $D$ & 23\\
+5 & $0,2,3,\dots,23$ & $1,1,1,2,2,3,3,4,4,\dots,10,10,11,11$ & 133\\
+6 & $0,2,3,\dots,17$ & $1,1,1,2,2,4,3,6,6,9,9,13,13,17,18,22,23$ & 150\\
+\bottomrule
+\end{tabular}
+\caption{Sizes of the $63$ matrices in (F1).}
+\label{tab:blocks}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccccccc}
+\toprule
+ & $\eta$ & $a_4$ & $a_5$ & tail, $D\ge25$ & $\delta_5$ & $\delta_6$ & sum\\
+\midrule
+(F2) & 0.9107726 & 0.0001887 & 0.0230899 & 0.0046180 & 0.0005990 & 0.0086814 & 0.9479496\\
+(F3) & & 0.00000431 & 0.00259864 & 0.00045255 & 0.00004882 & 0.00138784 & 0.00449215\\
+\bottomrule
+\end{tabular}
+\caption{The terms of (F2) (needed: sum $<1$) and of (F3) (needed: sum $<\theta=0.02$), as found by program A, each rounded separately. In (F3) the program computes upper bounds.}
+\label{tab:F23}
+\end{table}
+
+The allowances $\delta_{n,D}$ rest on Lemma~\ref{lem:block}. Together they contribute $0.0093$ to (F2) and $0.0014$ to (F3), and almost all of this comes from two of them: per unit of $\varepsilon$ they cost $2193.64$ for $(n,D)=(5,23)$, which is $\Ta_2\,p_5(23)/0.66$, and $40760.3$ for $(6,17)$, which is $\Ta_3\,p_6(17)/0.61$.
+If all $\delta_{n,D}$ are set to zero, (F1) fails for this certificate in exactly these two blocks, for two different reasons.
+
+\emph{Block $(5,23)$.} Our operators satisfy $p+\sum I+\sum J\le23$, and $\le17$ for the longer shapes $c^\dagger ccT$ and $c^\dagger c^\dagger cT$. In degree $23$ this leaves in $X_5$ only products of two terms $c_i^\dagger c_jT_p$ and $c_i^\dagger c_{j'}T_{p'}$ with the same creation operator $c_i^\dagger$. So $X_5$ is a sum of squares there and $K^*_{5,23}\ge0$. Hence $-K^*_{5,23}$ cannot be positive on the ten-dimensional complement of $w^*_{5,23}$: an allowance is needed there for any certificate whose operators obey the same cut-offs and for which $K^*_{5,23}$ does not vanish on that complement. For our certificate $K^*_{5,23}$ is positive definite, in exact arithmetic.
+
+\emph{Block $(6,17)$.} Here $D$ is odd, so $w^*_{6,17}=0$ and (F1) asks for $\delta_{6,17}H^*_6\ge K^*_{6,17}$. This matrix $K^*_{6,17}$ is indefinite: relative to $H^*_6$ its eigenvalues lie between $-1.23\cdot10^{-6}$ and $2.91\cdot10^{-7}$ (rounded). The allowance $\delta_{6,17}=3.49\cdot10^{-7}$ covers the positive ones. This is an observation about our certificate. We do not claim that every certificate needs an allowance in this block.
+
+\subsection{Verification}
+
+(F1)--(F3) were checked by two programs that share no code and build the matrices in different ways.
+
+\emph{Program A} (\texttt{progA.py}) uses exact rational numbers. In the unnormalised modes of \eqref{eq:row} all matrix elements are rational (Appendix~\ref{app:matrix}). The program computes $X_n$ from \eqref{eq:wick}. It constructs integer vectors that span $E_{n,D}$, by projecting the vectors $W^*_n(v^*_p\otimes e_J)$ onto $\ker a$ exactly and choosing $\dim E_{n,D}$ of them that are independent modulo a prime. The dimension comes from exact ranks: $\dim E_{n,D}=\dim I_{n,D}-\dim I_{n,D-1}$. Positivity is decided by exact $LDL^T$ elimination. The program also confirms exactly, on all blocks used, that the vectors $w^*_{n,D}$ reproduce the four-, five- and six-body parts of $(H^*)^2$. Only (F2) and (F3) use ball arithmetic, because of the factors $e^D$.
+
+\emph{Program B} (\texttt{progB.py}) uses $200$-bit ball arithmetic: each number carries a rigorous error radius \cite{Jo17}. It works with normalised modes and with explicit matrices on the spaces of three, four, five and six particles. $T_p$ is built from the recursion $T_p=[T_{p-1},\sqrt n\,a]/\sqrt{3p}$, $T_0=c_0^3/\sqrt6$. (Here $\sqrt n\,a=\sum_i\partial_{z_i}$.) $\sum F^\dagger F$ is formed as a matrix on $n$ particles, and its $n$-body part is found by subtracting the lifts of the lower parts, without any normal ordering. $C_n$ is found from $H^2$ in the same way. $\dim E_{n,D}$ comes from counting occupation patterns. Positivity is proved by a congruence that brings the matrix close to the identity, followed by Gershgorin's theorem.
+
+Each program needs less than half a minute on one processor core. The two agree on (F2) to twelve digits. In (F3) they give the upper bounds $0.0044922$ and $0.0044896$, because they bound the integral in \eqref{eq:price} in different ways.
+A third program was written separately during an internal check of this proof. It uses exact elimination on all translation-invariant symmetric polynomials, without projecting to $E_{n,D}$, and also finds all $63$ blocks non-negative. It is not part of the data.
+
+\emph{Controls.} Both programs must reject wrong input. Ten controls were run, nine with a changed certificate and one with a changed formula in the program. Both programs refused all ten (Table~\ref{tab:controls}).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{0.52\linewidth}p{0.4\linewidth}}
+\toprule
+change & reason for refusal\\
+\midrule
+only operators of shape (A) kept & (F1) fails, first at $(n,D)=(4,3)$\\
+best certificate with shape (A) only, at cut-off $10$ & (F1) holds, (F2) is $6.39>1$, (F3) is $0.048>0.02$\\
+sign of the largest coefficient changed & (F1) fails, first at $(5,3)$\\
+one coefficient changed by $10$ per cent & (F1) fails, first at $(4,0)$\\
+in the programs: factor $3/n$ in \eqref{eq:Kstar} replaced by $1$ (in program B also the Bose factors dropped) & (F1) fails\\
+$\theta=0.1$ & (F1) fails for $n=6$\\
+$\theta=0.03$ & (F1) fails for $n=6$\\
+all $a_{5,D}$ set to $0$ & (F1) fails, first at $(5,17)$\\
+all $\varepsilon_{n,D}$ set to $0$ & (F1) fails exactly at $(5,23)$ and $(6,17)$\\
+$\theta=0.004$ & (F1), (F2) hold, (F3) fails\\
+\bottomrule
+\end{tabular}
+\caption{Negative controls. Every row was refused by both programs.}
+\label{tab:controls}
+\end{table}
+
+\emph{Data.} The certificate, both programs, the controls and their logs form one folder, with a list of checksums. The programs described here have the SHA-256 checksums \texttt{af5522bf214e430d\dots} (\texttt{progA.py}) and \texttt{5b8007f7748a70a5\dots} (\texttt{progB.py}). Appendix~\ref{app:run} gives the commands. The folder is available at \PaperDataLink.
+
+\section{Comparison with exact diagonalisation}\label{sec:numerics}
+
+The results of this section are floating-point computations. They are not used in the proof.
+Table~\ref{tab:ed} gives the smallest positive energy at $Q=N-2$, computed by two separate codes that agree in all digits shown.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+$N$ even & 4 & 6 & 8 & 10 & 12 & 14\\
+smallest positive energy & 1.2000 & 0.9506 & 0.8375 & 0.7971 & 0.7604 & 0.7385\\
+\midrule
+$N$ odd & 5 & 7 & 9 & 11 & 13 & \\
+lowest energy & 0.9643 & 0.7890 & 0.7523 & 0.7155 & 0.6790 & \\
+\bottomrule
+\end{tabular}
+\caption{Sphere, $Q=N-2$, coefficient one per triple. For even $N$ there is one zero-energy state, for odd $N$ none, as in Theorem~\ref{thm:zero}. The largest space, for $N=14$ and total $S_z=0$, has dimension $194\,668$.}
+\label{tab:ed}
+\end{table}
+
+With one of the two codes $132$ pairs $(N,Q)$ were computed, including fluxes with quasiholes; the code and its log are part of the data. The number of zero-energy multiplets agreed in every case with the number that follows from the occupation patterns $n_j+n_{j+1}\le2$, and the smallest positive energy found was $0.6589$, at $(N,Q)=(6,17)$.
+In the plane the smallest positive energies found for $N=4,\dots,8$ are $0.8889$, $0.6634$, $0.6106$, $0.6017$, $0.5670$. (The scan covers all relative degrees up to $26$ or more. These are upper bounds for the lowest positive energy. The code for the plane is not part of the data.) The first number is $8/9$, as in Remark~\ref{rem:four}.
+So the proved constant $0.052$ is about ten times smaller than what the numerics suggest. It is not sharp, and we did not try to optimise it.
+
+\section{Limits of the method, and fermions}\label{sec:fermions}
+
+\emph{Where the constant is lost.} Almost all of (F2) is $\eta=0.911$. The best value of the left side of (F2) can only go down when more operators are allowed. For the Laughlin case, larger cut-offs raised the bound from $1/25$ to $1/5$ \cite{Gao26}. We expect an improvement here too, but have not computed it.
+
+\emph{What shapes \textup{(B)} and \textup{(C)} do.} With shape (A) alone we found no certificate. The best one at cut-off $10$, at the proved prices, has $6.39$ in place of a number below $1$ in (F2). The squares of shape (A) have no six-body part, so they cannot use the positive term in the blocks $n=6$ of (F1). Those of shapes (B) and (C) can. This is numerical evidence and not a proof that such shapes are necessary.
+
+\emph{Fermions.} The fermionic Moore--Read state has a parent Hamiltonian of the same form: the sum over triples of the projector onto the smallest relative degree allowed by antisymmetry, which is three. Much of the proof carries over. The square again has the form \eqref{eq:sq-intro}, with a positive six-body term, and the prices are simpler, since $\norm{c_j}\le1$. What is missing is the certificate. There are three obstacles. Here $D$ is the total degree, which is at least $10$ for five fermions.
+\begin{enumerate}[nosep]
+\item The negative part of the five-body term decays like a polynomial in $D$ times $(2/3)^D$, and not like $(2/3)^D$. In floating point its most negative eigenvalues are about $-0.20$, $-0.25$, $-0.21$ at $D=15,17,19$. So the squares must reach much higher degrees before the tail is small, and the matrices are larger.
+\item The gap itself seems smaller. Exact diagonalisation gives $0.583$ for $N=10$ at the Moore--Read flux $Q=2N-3$, and $0.308$ for $N=6$ in the plane.
+\item A certificate needs a value below $1$ for the left side of the analogue of (F2). In the planar limit, all values that we have found numerically with the blocks beyond the cut-offs included are above $1$.
+\end{enumerate}
+None of this is an obstruction in principle. We make no claim for fermions.
+
+\emph{Other models.} The algebra of Sections~\ref{sec:algebra} and \ref{sec:squares} does not use the number three in an essential way. For the $(k+1)$-body contact interactions of the Read--Rezayi sequence the square has terms with up to $2k+2$ particles, and all but the last can be indefinite. We have not studied this.
+
+\appendix
+
+\section{Matrix elements}\label{app:matrix}
+
+This appendix lists formulas from which (F1) can be recomputed with rational numbers only. Everything is planar, and stars are omitted.
+
+\paragraph{States.} Let $a_m=\sqrt{m!}\,c_m$, so $[a_i,a_j^\dagger]=i!\,\delta_{ij}$ and $a_m^\dagger$ creates the unnormalised function $z^m$. For a multiset $o$ of $n$ modes put $\ket o=\prod_{x\in o}a_x^\dagger\ket0$. These vectors are orthogonal, with
+\[
+ \ip oo=\nu(o):=\prod_{x\in o}x!\cdot\prod_x(\text{multiplicity of $x$ in $o$})! .
+\]
+A state is described by its amplitudes $\psi_o$ in $\psi=\sum_o\psi_o\ket o$.
+
+\paragraph{Triples.} With
+\[
+ \widetilde T_p=\sum_{i+j+k=p}\frac{p!}{i!\,j!\,k!}\,a_ia_ja_k,\qquad T_p=\frac{\widetilde T_p}{\sqrt{6\cdot3^p\,p!}},
+\]
+the sum being over ordered $(i,j,k)$. This is \eqref{eq:vstar}: the coefficient of $v^*_p$ on $e^*_i\otimes e^*_j\otimes e^*_k$ is $[p!/(3^p\,i!\,j!\,k!)]^{1/2}$. For a multiset $A$ of $n-3$ modes,
+\begin{equation}\label{eq:column}
+ \widetilde T_p^\dagger a_A^\dagger\ket0=\sum_{\{i,j,k\}:\,i+j+k=p}\frac6{\text{mult}(i,j,k)}\,\frac{p!}{i!\,j!\,k!}\,\ket{\{i,j,k\}\cup A},
+\end{equation}
+the sum being over unordered triples, with $\text{mult}$ the product of the factorials of the multiplicities. All entries are integers.
+
+\paragraph{Translations.} On amplitudes, $R=\sum_iz_i$ acts by $a_m^\dagger\mapsto a_{m+1}^\dagger$ and $L=\sum_i\partial_{z_i}$ by $a_m^\dagger\mapsto m\,a_{m-1}^\dagger$, summed over the particles. $a=L/\sqrt n$, $a^\dagger=R/\sqrt n$, $[a,a^\dagger]=1$. The projector onto $\ker a$ is
+\[
+ P^*=\sum_{k\ge0}\frac{(-1)^k}{k!\,n^k}R^kL^k .
+\]
+$E_{n,D}$ is spanned by the vectors $P^*\widetilde T_p^\dagger a_A^\dagger\ket0$ with $p+\sum A=D$. The space $I_{n,\bullet}=\ran H^*_n$ is invariant under $a$ and $a^\dagger$, and $a:I_{n,D}\to I_{n,D-1}$ is onto because $aa^\dagger\ge1$. So $\dim E_{n,D}=\dim I_{n,D}-\dim I_{n,D-1}$.
+
+\paragraph{The matrices $K_{n,D}$.} Write $\sum_\rho F_\rho^\dagger F_\rho$ with \eqref{eq:row}, and normal order with
+\[
+ a_Ia_{I'}^\dagger=\sum_\mu\Bigl(\prod_{(i,i')\in\mu}i!\,\delta_{ii'}\Bigr)a_{I'\setminus\mu}^\dagger a_{I\setminus\mu}.
+\]
+The $n$-body part is $\sum\hat G_n(p,A;p',A')\,\widetilde T_p^\dagger a_A^\dagger a_{A'}\widetilde T_{p'}$ with rational $\hat G_n$. For $\psi\in E_{n,D}$ and $m\ge D$ let $y^{(m)}_{p,A}=\bra0a_A\widetilde T_pR^{m-D}\psi$ for $p+\sum A=m$; it is the weighted inner product of \eqref{eq:column} with $R^{m-D}\psi$. Then
+\[
+ \ip\psi{K^*_{n,D}\psi}=\frac3n\sum_{m=D}^{D_n}\frac1{n^{m-D}(m-D)!}\,y^{(m)T}\hat G_n\,y^{(m)},\qquad\eta=\sum_p6\cdot3^pp!\;\hat G_3(p,\emptyset;p,\emptyset).
+\]
+
+\paragraph{The other terms.} For $\psi\in E_{n,D}$,
+\begin{align*}
+ \ip\psi{H^*_n\psi}&=\sum_{p+\sum A=D}\frac{\abs{\bra0a_A\widetilde T_p\psi}^2}{6\cdot3^pp!\;\nu(A)},\\
+ \abs{\ip{w^*_{4,D}}\psi}^2&=\frac{(3/4)^D}{6\,D!}\,\Bigl|\sum_p\tbinom Dp3^{-p}(-1)^{D-p}\bra0a_{D-p}\widetilde T_p\psi\Bigr|^2,\\
+ \abs{\ip{w^*_{5,D}}\psi}^2&=\frac{(6/5)^D}{12\,D!}\,\Bigl|\sum_p\tbinom Dp3^{-p}(-\tfrac12)^{D-p}\sum_i\tbinom{D-p}i\bra0a_ia_{D-p-i}\widetilde T_p\psi\Bigr|^2,\\
+ \abs{\ip{w^*_{6,D}}\psi}^2&=\frac1{36\cdot6^D\,D!}\,\Bigl|\sum_p(-1)^{D-p}\tbinom Dp\bra0\widetilde T_{D-p}\widetilde T_p\psi\Bigr|^2 .
+\end{align*}
+
+\paragraph{A hand check.} For $n=4$ all $E_{4,D}$ have dimension at most one, and $\ran H^*_4\cap\hv^*_{4,D}$ is spanned by $w^*_{4,D}$. As in Remark~\ref{rem:four}, $\norm{w^*_{4,D}}^2=1+3(-\frac13)^D$, that is $4,0,\frac43,\frac89,\frac{28}{27},\dots$ for $D=0,1,2,3,4,\dots$. So the first line of (F1) says $K^*_{4,D}\le\bigl[3(-\frac13)^D+a_{4,D}+\delta_{4,D}\bigr]\kb{w^*_{4,D}}{w^*_{4,D}}$, one scalar inequality for each $D$.
+
+\section{Allowances of the certificate}\label{app:allow}
+
+Table~\ref{tab:allow} gives rounded values. The exact dyadic numbers are in the file.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{r@{\quad}c@{\quad}c@{\qquad}r@{\quad}c@{\quad}r@{\quad}c}
+\toprule
+$D$ & $a_{4,D}$ & $a_{5,D}$ & $D$ & $\varepsilon_{5,D}$ & $D$ & $\varepsilon_{6,D}$\\
+\midrule
+9 & $2.501\cdot10^{-8}$ & & 20 & $4.907\cdot10^{-11}$ & 15 & $4.519\cdot10^{-11}$\\
+11 & $2.781\cdot10^{-8}$ & & 21 & $5.320\cdot10^{-11}$ & 16 & $4.708\cdot10^{-11}$\\
+13 & $2.654\cdot10^{-8}$ & $3.431\cdot10^{-8}$ & 22 & $7.176\cdot10^{-11}$ & 17 & $2.129\cdot10^{-7}$\\
+15 & $3.173\cdot10^{-8}$ & $2.190\cdot10^{-7}$ & 23 & $2.729\cdot10^{-7}$ & & \\
+17 & $1.282\cdot10^{-7}$ & $2.294\cdot10^{-4}$ & & & & \\
+19 & $5.851\cdot10^{-6}$ & $3.132\cdot10^{-4}$ & & & & \\
+21 & $1.750\cdot10^{-8}$ & $4.061\cdot10^{-4}$ & & & & \\
+23 & $3.338\cdot10^{-7}$ & $2.776\cdot10^{-4}$ & & & & \\
+\bottomrule
+\end{tabular}
+\caption{Allowances; $\delta_{5,D}=\varepsilon_{5,D}/0.66$, $\delta_{6,D}=\varepsilon_{6,D}/0.61$, $\delta_{4,D}=0$. All entries not listed are zero.}
+\label{tab:allow}
+\end{table}
+
+\section{How to repeat the verification}\label{app:run}
+
+Both programs are single Python files that use the library \texttt{python-flint}; program B also uses \texttt{numpy}, for approximate eigenvectors that do not enter the proof except through the rigorous test that follows.
+{\small\begin{verbatim}
+python3 -I progA.py cert_mr.json.gz                 RESULT A VERIFIED
+python3 -I progB.py cert_mr.json.gz                 RESULT B VERIFIED
+python3 -I progA.py cert_mr.json.gz --selftest 23   also C_4, C_5, C_6 against H^2
+sh verify_all.sh python3                            both programs and all controls
+\end{verbatim}}
+Each program prints the number of blocks in (F1), both sides of (F2) and (F3) with error radii, and a lower bound for $g_*$.
+The logs were made with Python 3.12.13, \texttt{python-flint} 0.9.0 (FLINT 3.6.0) and \texttt{numpy} 2.5.4, on one processor core. Each program takes less than half a minute, and the last command about six minutes.
+
+\section*{Use of AI tools}
+
+\PaperAIStatement
+
+\begin{thebibliography}{99}\small
+\bibitem{CWG01} N.~R. Cooper, N.~K. Wilkin and J.~M.~F. Gunn, Quantum phases of vortices in rotating Bose--Einstein condensates, \emph{Phys. Rev. Lett.} \textbf{87}, 120405 (2001).
+\bibitem{Co08} N.~R. Cooper, Rapidly rotating atomic gases, \emph{Adv. Phys.} \textbf{57}, 539--616 (2008).
+\bibitem{FJMM02} B. Feigin, M. Jimbo, T. Miwa and E. Mukhin, A differential ideal of symmetric polynomials spanned by Jack polynomials at $\beta=-(r-1)/(k+1)$, \emph{Int. Math. Res. Not.} \textbf{2002}, no.~23, 1223--1237.
+\bibitem{Gao26} Q. Gao, Improving the lower bound on the Laughlin gap: an SDP search, arXiv:2610.12700v1 (2026).
+\bibitem{GW26} Q. Gao and T. Wang, Solving fractional quantum Hall problems with thermodynamic-limit bootstrap, arXiv:2610.21317v2 (2026).
+\bibitem{GWW91} M. Greiter, X.-G. Wen and F. Wilczek, Paired Hall state at half filling, \emph{Phys. Rev. Lett.} \textbf{66}, 3205--3208 (1991).
+\bibitem{GWW92} M. Greiter, X.-G. Wen and F. Wilczek, Paired Hall states, \emph{Nucl. Phys. B} \textbf{374}, 567--614 (1992).
+\bibitem{Ha83} F.~D.~M. Haldane, Fractional quantization of the Hall effect: a hierarchy of incompressible quantum fluid states, \emph{Phys. Rev. Lett.} \textbf{51}, 605--608 (1983).
+\bibitem{Go26a} D. Goel, Laughlin's (1983) one-third fractional quantum Hall phase holds in disordered continua, preprint, 15 December 2026, \url{https://hexagonmath.org/2612.02446v1}.
+\bibitem{Go26b} D. Goel, Laughlin's one-third electron charge and anyon braiding proven across closed surfaces, preprint, version 1, 20 December 2026, \url{https://doi.org/10.5281/zenodo.25442593}.
+\bibitem{HLHF26} J. Herzog-Arbeitman, R.-H. Liu, J. Hu and C. Fang, Exact fractional Chern insulators from Hubbard interactions, arXiv:2611.25010v2 (2026).
+\bibitem{HR85} F.~D.~M. Haldane and E.~H. Rezayi, Finite-size studies of the incompressible state of the fractionally quantized Hall effect and its excitations, \emph{Phys. Rev. Lett.} \textbf{54}, 237--240 (1985).
+\bibitem{Jo17} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} \textbf{66}, 1281--1292 (2017).
+\bibitem{Kn88} S. Knabe, Energy gaps and elementary excitations for certain VBS-quantum antiferromagnets, \emph{J. Stat. Phys.} \textbf{52}, 627--638 (1988).
+\bibitem{La83} R.~B. Laughlin, Anomalous quantum Hall effect: an incompressible quantum fluid with fractionally charged excitations, \emph{Phys. Rev. Lett.} \textbf{50}, 1395--1398 (1983).
+\bibitem{LNSWY26} M. Lemm, B. Nachtergaele, S. Schraven, S. Warzel and A. Young, The neutral gap and topological triviality of the Laughlin state on a thin torus, arXiv:2612.19449v1 (2026).
+\bibitem{LNWY26} M. Lemm, B. Nachtergaele, S. Warzel and A. Young, Recursive spectral relations and the charge vs neutral gap in fractional quantum Hall systems, \emph{J. Math. Phys.} \textbf{67}, 011901 (2026).
+\bibitem{LZ26} Y. Liu and Z. Zhu, Evaluate Laughlin spectral gap lower bound in vortexable bands, arXiv:2611.17871v1 (2026).
+\bibitem{MR91} G. Moore and N. Read, Nonabelions in the fractional quantum Hall effect, \emph{Nucl. Phys. B} \textbf{360}, 362--396 (1991).
+\bibitem{NWY21} B. Nachtergaele, S. Warzel and A. Young, Spectral gaps and incompressibility in a $\nu=1/3$ fractional quantum Hall system, \emph{Commun. Math. Phys.} \textbf{383}, 1093--1149 (2021).
+\bibitem{OA26} OpenAI, A Fock-space inequality and the Laughlin spectral gap, preprint, dated 24 September 2026, released 6 October 2026, \url{https://github.com/openai/math}, folder \path{preprints/A-Fock-space-inequality-and-the-Laughlin-spectral-gap-September-24-2026}.
+\bibitem{Pe26} X. Peng, Fractional charge and gapped exchange of two Laughlin quasiholes on the sphere, preprint, 15 December 2026, \url{https://hexagonmath.org/2612.02462v1}.
+\bibitem{RR96} N. Read and E. Rezayi, Quasiholes and fermionic zero modes of paired fractional quantum Hall states: the mechanism for non-Abelian statistics, \emph{Phys. Rev. B} \textbf{54}, 16864--16887 (1996).
+\bibitem{RR99} N. Read and E. Rezayi, Beyond paired quantum Hall states: parafermions and incompressible states in the first excited Landau level, \emph{Phys. Rev. B} \textbf{59}, 8084--8092 (1999).
+\bibitem{RJ04} N. Regnault and T. Jolicoeur, Quantum Hall fractions for spinless bosons, \emph{Phys. Rev. B} \textbf{69}, 235309 (2004).
+\bibitem{Ro19} N. Rougerie, On the Laughlin function and its perturbations, \emph{S\'eminaire Laurent Schwartz --- EDP et applications} (2018--2019), Exp.~II, 17~pp.
+\bibitem{SK26} M.~G. Scheer and E. Khalaf, A hierarchy of exact lower bounds on the Laughlin spectral gap, arXiv:2610.18854v2 (2026).
+\bibitem{Sh26} X. Shen (curator), The bosonic Laughlin spectral gap: a candidate proof, version 0.1, 7 October 2026, \url{https://github.com/Shencongli/bosonic-laughlin-spectral-gap}.
+\bibitem{ST26} A. Seidel and X. Tang, Spectator methods for Laughlin spectral gaps: research materials, version 0.7-draft, 17 December 2026, \url{https://doi.org/10.5281/zenodo.25360643}, also at \url{https://github.com/aseidelusa/laughlin-spectator-formalism}. The file \path{RESULTS.md} lists all statements. The bosonic constants $0.5347$ and $1/2$ are in the folders \path{bosonic_v0/physical_half_gap} and \path{bosonic_v0/spherical_half_gap}, the fermionic constant in \path{fermionic_v1/computational}. ``Bosonic manuscript'' means the file \path{bosonic_v0/analytic/bosonic_laughlin_gap.pdf}, whose own constant is $0.0843$.
+\bibitem{TK85} S.~A. Trugman and S. Kivelson, Exact results for the fractional quantum Hall effect with general interactions, \emph{Phys. Rev. B} \textbf{31}, 5280--5284 (1985).
+\bibitem{WY22} S. Warzel and A. Young, The spectral gap of a fractional quantum Hall system on a thin torus, \emph{J. Math. Phys.} \textbf{63}, 041901 (2022).
+\bibitem{WY23} S. Warzel and A. Young, A bulk spectral gap in the presence of edge states for a truncated pseudopotential, \emph{Ann. Henri Poincar\'e} \textbf{24}, 133--178 (2023), arXiv:2108.10794.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,52 @@
+13fddc85b84a1d50a5e6f610f9b4ec663de7ba6a15665ace54c5de9a28ba0fc1  cert_mr.json.gz
+e1129bf7bf4eed798cbb34100053f40c1873d5451dca108da1dd146a3a8aaaef  cert_Lonly.json.gz
+af5522bf214e430d0d6ebf35bb05dd5fc5e6bcea35ab01f896c9bbab5c8c9dd4  progA.py
+5b8007f7748a70a5eaa62e3e66627ce5e4e29eee6bf3dd537a50bccdd813f9bb  progB.py
+d60cb4a656fdf3d03b95b9a535bdd2f84f7ab6b0bd167062740d2738551ffe1a  controls.py
+A: 3673 squares, eta = 0.9107726292, normal ordering 1s
+A: 63 blocks, largest 23, not positive: []  10s
+A: (F2) terms: eta 0.910773 a4 0.000188661 a5 0.0230899 tail 0.00461796 del5 0.000598990 del6 0.00868142
+A: (F3) terms: a4 4.30881e-6 a5 0.00259864 tail 0.000452548 del5 4.88152e-5 del6 0.00138784
+A: prices of eps: n=5 D=23: 2193.636, mubar 0.08149 n=6 D=17: 40760.30, mubar 0.1243
+RESULT A VERIFIED (F1) blocks 63 (F2) [0.947949601926 +/- 2.31e-13] (F3) [0.0044921525 +/- 3.28e-11] theta 1/50 g_* >= [0.052050398 +/- 7.38e-11] [] time 10s
+A selftest C4,C5,C6 formulas equal to H^2-H-lifts exactly: True 20s
+B: three-body part done [0s]
+B: 4-body parts done, largest space 150 [1s]
+B: 5-body parts done, largest space 291 [14s]
+B: 6-body parts done, largest space 163 [20s]
+B: 63 blocks, not positive or wrong: [] least Gershgorin margin 0.35 eta [0.910772629153 +/- 1.51e-13] [24s]
+B: (F2) terms: eta 0.91077263 a4 0.000188661 a5 0.0230899 tail 0.00461796 del5 0.00059899 del6 0.00868142
+B: (F3) terms: a4 4.30881e-06 a5 0.00259864 tail 0.000452548 del5 4.87431e-05 del6 0.00138531
+RESULT B VERIFIED (F1) blocks 63 (F2) [0.947949601926 +/- 2.31e-13] (F3) [0.0044895452 +/- 3.08e-11] theta 1/50 g_* >= [0.052050398 +/- 7.38e-11] [] time 24s
+CONTROL 1a Laughlin-type operators only (T, c+cT kept from the certificate):
+    RESULT A REFUSED (F1) blocks 63 (F2) [0.205583907811 +/- 1.78e-13] (F3) [0.0044921525 +/- 3.28e-11] theta 1/50 g_* >= [0.79441609 +/- 2.19e-9] ['block (4, 3) not positive', 'block (4, 14) not positive', 'block (4, 15) not positive'] time 8s
+    RESULT B REFUSED (F1) blocks 63 (F2) [0.205583907811 +/- 1.78e-13] (F3) [0.0044895452 +/- 3.08e-11] theta 1/50 g_* >= [0.79441609 +/- 2.19e-9] ['block (4, 3)', 'block (4, 14)', 'block (4, 15)'] time 17s
+CONTROL 2a largest coefficient: sign changed (family (-1, 2), operator [[], [1], 1, 3]):
+    RESULT A REFUSED (F1) blocks 63 (F2) [0.947949601926 +/- 2.31e-13] (F3) [0.0044921525 +/- 3.28e-11] theta 1/50 g_* >= [0.052050398 +/- 7.38e-11] ['block (5, 3) not positive', 'block (5, 4) not positive', 'block (5, 5) not positive'] time 8s
+    RESULT B REFUSED (F1) blocks 63 (F2) [0.947949601926 +/- 2.31e-13] (F3) [0.0044895452 +/- 3.08e-11] theta 1/50 g_* >= [0.052050398 +/- 7.38e-11] ['block (5, 3)', 'block (5, 4)', 'block (5, 5)'] time 24s
+CONTROL 2b one coefficient of family (0,3) changed by 10 per cent, operator [[], [], 3, 5]:
+    RESULT A REFUSED (F1) blocks 63 (F2) [0.950950117655 +/- 1.14e-14] (F3) [0.0044921525 +/- 3.28e-11] theta 1/50 g_* >= [0.049049882 +/- 3.46e-10] ['block (4, 0) not positive', 'block (4, 2) not positive', 'block (4, 4) not positive'] time 12s
+    RESULT B REFUSED (F1) blocks 63 (F2) [0.950950117655 +/- 1.14e-14] (F3) [0.0044895452 +/- 3.08e-11] theta 1/50 g_* >= [0.049049882 +/- 3.46e-10] ['block (4, 0)', 'block (4, 2)', 'block (4, 4)'] time 27s
+CONTROL 3 wrong statistical factor (A: average 1 instead of 3/n; B: also Bose factor sqrt(n) dropped):
+    RESULT A REFUSED (F1) blocks 63 (F2) [0.947949601926 +/- 2.31e-13] (F3) [0.0044921525 +/- 3.28e-11] theta 1/50 g_* >= [0.052050398 +/- 7.38e-11] ['block (4, 3) not positive', 'block (4, 5) not positive', 'block (4, 7) not positive'] time 12s
+    RESULT B REFUSED (F1) blocks 63 (F2) [0.0418567326707 +/- 3.23e-14] (F3) [0.0044895452 +/- 3.08e-11] theta 1/50 g_* >= [0.95814327 +/- 2.68e-9] ['C4 formula 0', 'block (4, 0)', 'C4 formula 2'] time 17s
+CONTROL 4 theta = 1/10:
+    RESULT A REFUSED (F1) blocks 63 (F2) [0.947949601926 +/- 2.31e-13] (F3) [0.0044921525 +/- 3.28e-11] theta 1/10 g_* >= [0.052050398 +/- 7.38e-11] ['block (6, 0) not positive', 'block (6, 2) not positive', 'block (6, 4) not positive'] time 8s
+    RESULT B REFUSED (F1) blocks 63 (F2) [0.947949601926 +/- 2.31e-13] (F3) [0.0044895452 +/- 3.08e-11] theta 1/10 g_* >= [0.052050398 +/- 7.38e-11] ['block (6, 0)', 'block (6, 2)', 'block (6, 4)'] time 24s
+CONTROL 4b theta = 3/100:
+    RESULT A REFUSED (F1) blocks 63 (F2) [0.947949601926 +/- 2.31e-13] (F3) [0.0044921525 +/- 3.28e-11] theta 3/100 g_* >= [0.052050398 +/- 7.38e-11] ['block (6, 0) not positive', 'block (6, 6) not positive', 'block (6, 8) not positive'] time 9s
+    RESULT B REFUSED (F1) blocks 63 (F2) [0.947949601926 +/- 2.31e-13] (F3) [0.0044895452 +/- 3.08e-11] theta 3/100 g_* >= [0.052050398 +/- 7.38e-11] ['block (6, 0)', 'block (6, 6)', 'block (6, 8)'] time 22s
+CONTROL 5 five-body allowances removed:
+    RESULT A REFUSED (F1) blocks 63 (F2) [0.924859654585 +/- 1.74e-13] (F3) [0.0018935133 +/- 2.32e-11] theta 1/50 g_* >= [0.075140345 +/- 4.16e-10] ['block (5, 17) not positive', 'block (5, 19) not positive', 'block (5, 21) not positive'] time 9s
+    RESULT B REFUSED (F1) blocks 63 (F2) [0.924859654585 +/- 1.74e-13] (F3) [0.0018909060 +/- 2.12e-11] theta 1/50 g_* >= [0.075140345 +/- 4.16e-10] ['block (5, 17)', 'block (5, 19)', 'block (5, 21)'] time 23s
+CONTROL 6 identity allowances removed:
+    RESULT A REFUSED (F1) blocks 63 (F2) [0.938669194971 +/- 2.00e-13] (F3) [0.0030554965 +/- 2.49e-11] theta 1/50 g_* >= [0.061330805 +/- 2.93e-11] ['block (5, 23) not positive', 'block (6, 17) not positive'] time 10s
+    RESULT B REFUSED (F1) blocks 63 (F2) [0.938669194971 +/- 2.00e-13] (F3) [0.0030554965 +/- 2.49e-11] theta 1/50 g_* >= [0.061330805 +/- 2.93e-11] ['block (5, 23)', 'block (6, 17)'] time 19s
+CONTROL 7 theta = 1/250: (F1) holds, (F3) must fail:
+    RESULT A REFUSED (F1) blocks 63 (F2) [0.947949601926 +/- 2.31e-13] (F3) [0.0044921525 +/- 3.28e-11] theta 1/250 g_* >= [0.052050398 +/- 7.38e-11] ['F3 not below theta'] time 9s
+    RESULT B REFUSED (F1) blocks 63 (F2) [0.947949601926 +/- 2.31e-13] (F3) [0.0044895452 +/- 3.08e-11] theta 1/250 g_* >= [0.052050398 +/- 7.38e-11] ['F3'] time 24s
+CONTROL 1b best Laughlin-type certificate at cut-off 10: (F1) holds, (F2) must fail:
+    RESULT A REFUSED (F1) blocks 34 (F2) [6.38955860577 +/- 3.43e-12] (F3) [0.047919566 +/- 4.48e-10] theta 1/50 g_* >= [-5.3895586 +/- 5.78e-9] ['F2 not below 1', 'F3 not below theta'] time 1s
+    RESULT B REFUSED (F1) blocks 34 (F2) [6.38955860577 +/- 3.43e-12] (F3) [0.047917821 +/- 1.19e-10] theta 1/50 g_* >= [-5.3895586 +/- 5.78e-9] ['F2', 'F3'] time 1s
+RESULT CONTROLS all refused by both programs: True [True, True, True, True, True, True, True, True, True, True]
+END
