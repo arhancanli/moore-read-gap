@@ -1,0 +1,16 @@
+A sha256 certificate 0a5da6dd916c661485b4c1fec257a7948255119e631c5660911266830a3a3b95 programs 53f5504cdfc4fcdf 2749193d76dbf19e python-flint 0.9.0 f2 limit 19/20
+A: nodes 13 squares [151, 357, 655, 920, 1069, 1146, 1194, 1219, 1223, 1223, 1223, 1223, 1223] [22s]
+A point Q=2 ok g>=0.99997 F3=0.00001 theta=1/50 dims 9:9:2cd984f4c522 eta 0.00003 a 0.00000 tail 0.00000 del 0.00000 | 0.00000 0.00000 0.00000 failed []
+A point Q=3 ok g>=0.95972 F3=0.00001 theta=1/50 dims 16:17:6d576f97cf3d eta 0.04027 a 0.00001 tail 0.00000 del 0.00000 | 0.00000 0.00000 0.00001 failed []
+A point Q=4 ok g>=0.87239 F3=0.00002 theta=1/50 dims 22:30:a881f1a33cc0 eta 0.12760 a 0.00000 tail 0.00000 del 0.00001 | 0.00000 0.00000 0.00001 failed []
+A point Q=5 ok g>=0.75359 F3=0.00002 theta=1/50 dims 26:45:2124ef1de70c eta 0.24638 a 0.00001 tail 0.00000 del 0.00001 | 0.00001 0.00000 0.00001 failed []
+A point Q=6 ok g>=0.63889 F3=0.00040 theta=1/50 dims 29:59:bcc18dc77bca eta 0.36088 a 0.00021 tail 0.00000 del 0.00002 | 0.00037 0.00000 0.00002 failed []
+A point Q=7 ok g>=0.54576 F3=0.00097 theta=1/50 dims 31:71:18167561d55a eta 0.45356 a 0.00065 tail 0.00000 del 0.00002 | 0.00094 0.00000 0.00003 failed []
+A point Q=8 ok g>=0.46840 F3=0.00174 theta=1/50 dims 32:80:d4e0cbf9dafe eta 0.52900 a 0.00249 tail 0.00006 del 0.00005 | 0.00157 0.00011 0.00006 failed []
+A point Q=9 ok g>=0.40254 F3=0.00359 theta=1/50 dims 33:87:be3ff06d0c4f eta 0.58982 a 0.00705 tail 0.00051 del 0.00007 | 0.00317 0.00034 0.00008 failed []
+A point Q=10 ok g>=0.33942 F3=0.00510 theta=1/50 dims 34:92:ec7a473952fb eta 0.64702 a 0.01192 tail 0.00154 del 0.00010 | 0.00426 0.00073 0.00011 failed []
+A point Q=11 ok g>=0.28392 F3=0.00803 theta=1/50 dims 35:96:0fa04a9166ae eta 0.69252 a 0.02000 tail 0.00319 del 0.00037 | 0.00636 0.00122 0.00044 failed []
+A point Q=12 ok g>=0.22246 F3=0.01197 theta=1/50 dims 36:98:cc256bb1a74b eta 0.73736 a 0.03437 tail 0.00540 del 0.00041 | 0.00971 0.00176 0.00049 failed []
+A point Q=13 ok g>=0.17546 F3=0.01423 theta=1/50 dims 37:100:92b308b433d5 eta 0.77327 a 0.04267 tail 0.00808 del 0.00052 | 0.01120 0.00240 0.00062 failed []
+A point Q=14 ok g>=0.13209 F3=0.01641 theta=1/50 dims 37:100:92b308b433d5 eta 0.80477 a 0.05138 tail 0.01112 del 0.00063 | 0.01261 0.00304 0.00075 failed []
+RESULT A q02_14.json.gz  VERIFIED blocks 377 bad [] time 25s

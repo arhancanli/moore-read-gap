@@ -1,0 +1,5 @@
+A sha256 certificate 14db0f0d06e0bcbc42f39aa5d21842209d7e4f8991412ac941cec8b4f3949403 programs 53f5504cdfc4fcdf 2749193d76dbf19e python-flint 0.9.0 f2 limit 19/20
+A: nodes 2 squares [3673, 3673] [9s]
+A: values at 49 points done [105s]
+A segment 0 u in [3/400,1/100] ok g>=0.07378 F3=0.02188 theta=1/25 dims 63:306:d275495604db Q=100..133, at Q=100: eta 0.88468 a 0.01754 tail 0.00216 del 0.01846 | 0.00220 0.00025 0.01943 failed [] [115s]
+RESULT A r133_100.json.gz  VERIFIED blocks 63 bad [] time 115s

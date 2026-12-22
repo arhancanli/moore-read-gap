@@ -1,0 +1,7 @@
+B sha256 certificate 6cd2c4d6ad6b2dd54fb040a93698335f3763da4455daf9f27db873a300669888 programs 7aec53035a95178b 70d3efdede3be6bc python-flint 0.9.0 f2 limit 19/20
+B: nodes 2 [0s]
+B: interpolation on 3/200 1/50 ellipse rho 38.774209661299736 nodes 18 [0s]
+B: node 0 interpolated, worst error bound 3.4e-16 [707s]
+B: node 1 interpolated, worst error bound 3.5e-16 [1272s]
+B segment 0 u in [3/200,1/50] ok g>=0.08058 F3=0.02977 theta=1/25 dims 63:306:d275495604db failed [] [1280s]
+RESULT B r067_050.json.gz  VERIFIED blocks 63 bad [] time 1280s

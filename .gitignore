@@ -1,3 +1,5 @@
 __pycache__/
 .DS_Store
 data/verify.log
+all-flux/*.log
+all-flux/cert/red/

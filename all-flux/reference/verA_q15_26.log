@@ -1,0 +1,15 @@
+A sha256 certificate 86879cad4024d38cd76a34950469a1a3dabd2ffd913bb828d28fbe32920badd6 programs 53f5504cdfc4fcdf 2749193d76dbf19e python-flint 0.9.0 f2 limit 19/20
+A: nodes 12 squares [1988, 1988, 1988, 1988, 1988, 1988, 1988, 1988, 1988, 1988, 1988, 1988] [64s]
+A point Q=15 ok g>=0.30827 F3=0.00260 theta=1/50 dims 45:156:4826818c71fe eta 0.68342 a 0.00719 tail 0.00057 del 0.00055 | 0.00184 0.00017 0.00059 failed []
+A point Q=16 ok g>=0.28076 F3=0.00417 theta=1/50 dims 46:158:bf6fbe0c2d1e eta 0.70675 a 0.01017 tail 0.00086 del 0.00145 | 0.00243 0.00023 0.00150 failed []
+A point Q=17 ok g>=0.25929 F3=0.00482 theta=1/50 dims 47:160:be01387691ad eta 0.72557 a 0.01227 tail 0.00120 del 0.00166 | 0.00279 0.00030 0.00171 failed []
+A point Q=18 ok g>=0.23951 F3=0.00543 theta=1/50 dims 47:160:be01387691ad eta 0.74266 a 0.01439 tail 0.00159 del 0.00186 | 0.00312 0.00038 0.00192 failed []
+A point Q=19 ok g>=0.22118 F3=0.00605 theta=1/50 dims 47:160:be01387691ad eta 0.75824 a 0.01650 tail 0.00202 del 0.00205 | 0.00346 0.00046 0.00212 failed []
+A point Q=20 ok g>=0.20415 F3=0.00664 theta=1/50 dims 47:160:be01387691ad eta 0.77252 a 0.01860 tail 0.00249 del 0.00224 | 0.00377 0.00054 0.00232 failed []
+A point Q=21 ok g>=0.18828 F3=0.00722 theta=1/50 dims 47:160:be01387691ad eta 0.78566 a 0.02066 tail 0.00298 del 0.00242 | 0.00408 0.00062 0.00252 failed []
+A point Q=22 ok g>=0.17344 F3=0.00778 theta=1/50 dims 47:160:be01387691ad eta 0.79778 a 0.02268 tail 0.00350 del 0.00259 | 0.00437 0.00070 0.00271 failed []
+A point Q=23 ok g>=0.15954 F3=0.00832 theta=1/50 dims 47:160:be01387691ad eta 0.80901 a 0.02465 tail 0.00403 del 0.00276 | 0.00465 0.00078 0.00289 failed []
+A point Q=24 ok g>=0.14649 F3=0.00885 theta=1/50 dims 47:160:be01387691ad eta 0.81944 a 0.02656 tail 0.00457 del 0.00293 | 0.00490 0.00087 0.00307 failed []
+A point Q=25 ok g>=0.13424 F3=0.00933 theta=1/50 dims 47:160:be01387691ad eta 0.82916 a 0.02841 tail 0.00512 del 0.00306 | 0.00516 0.00095 0.00321 failed []
+A point Q=26 ok g>=0.12270 F3=0.00978 theta=1/50 dims 47:160:be01387691ad eta 0.83824 a 0.03019 tail 0.00568 del 0.00318 | 0.00541 0.00102 0.00334 failed []
+RESULT A q15_26.json.gz  VERIFIED blocks 561 bad [] time 75s

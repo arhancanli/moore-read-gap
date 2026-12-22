@@ -1,0 +1,16 @@
+A sha256 certificate b6cb91be99a3d03ee0bca0143807035ebac1ea52cec1cd7cec1e36b6e3f79c3d programs 53f5504cdfc4fcdf 2749193d76dbf19e python-flint 0.9.0 f2 limit 19/20
+A: nodes 13 squares [2398, 2398, 2398, 2398, 2398, 2398, 2398, 2398, 2398, 2398, 2398, 2398, 2398] [93s]
+A point Q=27 ok g>=0.19266 F3=0.00581 theta=1/50 dims 53:215:89b0e1e7d2ff eta 0.78800 a 0.01483 tail 0.00190 del 0.00260 | 0.00262 0.00034 0.00284 failed []
+A point Q=28 ok g>=0.18402 F3=0.00613 theta=1/50 dims 53:215:89b0e1e7d2ff eta 0.79532 a 0.01580 tail 0.00212 del 0.00274 | 0.00274 0.00037 0.00301 failed []
+A point Q=29 ok g>=0.17583 F3=0.00645 theta=1/50 dims 53:215:89b0e1e7d2ff eta 0.80219 a 0.01674 tail 0.00234 del 0.00289 | 0.00287 0.00040 0.00318 failed []
+A point Q=30 ok g>=0.16806 F3=0.00677 theta=1/50 dims 53:215:89b0e1e7d2ff eta 0.80871 a 0.01762 tail 0.00256 del 0.00305 | 0.00298 0.00043 0.00336 failed []
+A point Q=31 ok g>=0.16069 F3=0.00708 theta=1/50 dims 53:215:89b0e1e7d2ff eta 0.81481 a 0.01854 tail 0.00278 del 0.00319 | 0.00310 0.00046 0.00353 failed []
+A point Q=32 ok g>=0.15371 F3=0.00734 theta=1/50 dims 53:215:89b0e1e7d2ff eta 0.82057 a 0.01943 tail 0.00300 del 0.00329 | 0.00321 0.00049 0.00363 failed []
+A point Q=33 ok g>=0.14707 F3=0.00759 theta=1/50 dims 53:215:89b0e1e7d2ff eta 0.82608 a 0.02024 tail 0.00322 del 0.00339 | 0.00331 0.00052 0.00375 failed []
+A point Q=34 ok g>=0.14071 F3=0.00785 theta=1/50 dims 53:215:89b0e1e7d2ff eta 0.83120 a 0.02114 tail 0.00344 del 0.00350 | 0.00343 0.00054 0.00388 failed []
+A point Q=35 ok g>=0.13471 F3=0.00802 theta=1/50 dims 53:215:89b0e1e7d2ff eta 0.83617 a 0.02191 tail 0.00365 del 0.00355 | 0.00352 0.00057 0.00392 failed []
+A point Q=36 ok g>=0.12898 F3=0.00819 theta=1/50 dims 53:215:89b0e1e7d2ff eta 0.84075 a 0.02281 tail 0.00387 del 0.00359 | 0.00363 0.00060 0.00396 failed []
+A point Q=37 ok g>=0.12348 F3=0.00835 theta=1/50 dims 53:215:89b0e1e7d2ff eta 0.84529 a 0.02349 tail 0.00408 del 0.00365 | 0.00370 0.00062 0.00402 failed []
+A point Q=38 ok g>=0.11826 F3=0.00850 theta=1/50 dims 53:215:89b0e1e7d2ff eta 0.84939 a 0.02439 tail 0.00429 del 0.00367 | 0.00381 0.00065 0.00403 failed []
+A point Q=39 ok g>=0.11332 F3=0.00855 theta=1/50 dims 53:215:89b0e1e7d2ff eta 0.85346 a 0.02508 tail 0.00450 del 0.00364 | 0.00390 0.00067 0.00398 failed []
+RESULT A q27_39.json.gz  VERIFIED blocks 689 bad [] time 112s

@@ -1,0 +1,8 @@
+START 2026-12-22 22:36:41
+A z_scale       expected block    got block    as expected  g>=-0.14007 F3=0.01247 [(4, 0), (4, 2), (4, 4), (4, 6), (4, 8), (4, 10), (4, 19), (5, 0)] [130s]
+A z_nodel       expected block    got block    as expected  g>=0.05865 F3=0.00309 [(4, 4), (4, 6), (5, 5), (5, 7), (5, 9), (5, 23), (6, 17)] [140s]
+B z_scale       expected block    got block    as expected  g>=-0.14044 F3=0.01245 [(4, 0), (4, 2), (4, 4), (4, 6), (4, 8), (4, 10), (4, 19), (5, 0)] [1527s]
+A z_f2          expected F2       got F2       as expected  g>=0.03687 F3=0.01297 ['F2'] [377s]
+B z_nodel       expected block    got block    as expected  g>=0.05837 F3=0.00314 [(4, 4), (4, 6), (5, 5), (5, 7), (5, 9), (5, 23), (6, 17)] [2049s]
+B z_f2          expected F2       got F2       as expected  g>=0.03650 F3=0.01293 ['F2'] [3104s]
+RESULT controls z_ as expected 6 of 6 2026-12-23 00:00:09

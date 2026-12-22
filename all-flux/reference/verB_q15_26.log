@@ -1,0 +1,15 @@
+B sha256 certificate 86879cad4024d38cd76a34950469a1a3dabd2ffd913bb828d28fbe32920badd6 programs 7aec53035a95178b 70d3efdede3be6bc python-flint 0.9.0 f2 limit 19/20
+B: nodes 12 [8s]
+B point Q=15 ok g>=0.30827 F3=0.00260 theta=1/50 dims 45:156:4826818c71fe failed [] [15s]
+B point Q=16 ok g>=0.28076 F3=0.00417 theta=1/50 dims 46:158:bf6fbe0c2d1e failed [] [24s]
+B point Q=17 ok g>=0.25930 F3=0.00482 theta=1/50 dims 47:160:be01387691ad failed [] [30s]
+B point Q=18 ok g>=0.23950 F3=0.00542 theta=1/50 dims 47:160:be01387691ad failed [] [39s]
+B point Q=19 ok g>=0.22118 F3=0.00605 theta=1/50 dims 47:160:be01387691ad failed [] [49s]
+B point Q=20 ok g>=0.20415 F3=0.00664 theta=1/50 dims 47:160:be01387691ad failed [] [58s]
+B point Q=21 ok g>=0.18828 F3=0.00722 theta=1/50 dims 47:160:be01387691ad failed [] [68s]
+B point Q=22 ok g>=0.17344 F3=0.00778 theta=1/50 dims 47:160:be01387691ad failed [] [75s]
+B point Q=23 ok g>=0.15954 F3=0.00832 theta=1/50 dims 47:160:be01387691ad failed [] [83s]
+B point Q=24 ok g>=0.14650 F3=0.00884 theta=1/50 dims 47:160:be01387691ad failed [] [89s]
+B point Q=25 ok g>=0.13423 F3=0.00932 theta=1/50 dims 47:160:be01387691ad failed [] [96s]
+B point Q=26 ok g>=0.12269 F3=0.00978 theta=1/50 dims 47:160:be01387691ad failed [] [104s]
+RESULT B q15_26.json.gz  VERIFIED blocks 561 bad [] time 104s
