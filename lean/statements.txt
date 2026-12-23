@@ -1,0 +1,74 @@
+@[reducible] def MooreReadGap.Cert.Pl : Type :=
+MvPolynomial ℕ ℝ
+def MooreReadGap.Cert.dP : ℕ → Module.End ℝ Pl :=
+fun (i : ℕ) => ↑(MvPolynomial.pderiv i)
+def MooreReadGap.Cert.aP : ℕ → Module.End ℝ Pl :=
+fun (i : ℕ) => ↑i.factorial • dP i
+def MooreReadGap.Cert.cP : ℕ → Module.End ℝ Pl :=
+fun (i : ℕ) => LinearMap.mulLeft ℝ (MvPolynomial.X i)
+def MooreReadGap.Cert.cs : ℕ → Module.End ℝ Pl :=
+fun (i : ℕ) => (1 / ↑i.factorial) • cP i
+def MooreReadGap.Cert.conv.{u_1} : {A : Type u_1} → [Ring A] → (ℕ → A) → (ℕ → A) → ℕ → A :=
+fun {A : Type u_1} [Ring A] (f g : ℕ → A) (p : ℕ) => ∑ x ∈ Finset.HasAntidiagonal.antidiagonal p, f x.1 * g x.2
+def MooreReadGap.Cert.D3.{u_1} : {A : Type u_1} → [Ring A] → (ℕ → A) → ℕ → A :=
+fun {A : Type u_1} [Ring A] (d : ℕ → A) => conv d (conv d d)
+def MooreReadGap.Cert.TP : ℕ → Module.End ℝ Pl :=
+fun (p : ℕ) => ↑p.factorial • D3 dP p
+def MooreReadGap.Cert.TPd : ℕ → Module.End ℝ Pl :=
+fun (p : ℕ) => ↑p.factorial • D3 cs p
+def MooreReadGap.Cert.cw : ℕ → ℝ → ℕ → ℝ :=
+fun (κ : ℕ) (ν : ℝ) (p : ℕ) => 1 / (ν * ↑κ ^ p * ↑p.factorial)
+def MooreReadGap.Cert.Lad.Cx : (ℕ → Module.End ℝ Pl) →
+  (ℕ → Module.End ℝ Pl) → ℕ → ℝ → Module.End ℝ Pl → ℕ → Module.End ℝ Pl :=
+fun (S Sd : ℕ → Module.End ℝ Pl) (κ : ℕ) (ν : ℝ) (X : Module.End ℝ Pl) (K : ℕ) =>
+  ∑ p ∈ Finset.range (K + 1), cw κ ν p • (LinearMap.mulLeft ℝ ((Sd p) 1) * X * S p)
+def MooreReadGap.Cert.HK : ℕ → Module.End ℝ Pl :=
+fun (K : ℕ) => Lad.Cx TP TPd 3 6 1 K
+def MooreReadGap.Cert.nrm : (ℕ →₀ ℕ) → ℝ :=
+fun (m : ℕ →₀ ℕ) => m.prod fun (i k : ℕ) => ↑i.factorial ^ k * ↑k.factorial
+def MooreReadGap.Cert.ipF : Pl → Pl → ℝ :=
+fun (f g : Pl) => ∑ m ∈ MvPolynomial.support f, f.coeff m * g.coeff m * nrm m
+def MooreReadGap.Cert.ipP : Pl →ₗ[ℝ] Pl →ₗ[ℝ] ℝ :=
+LinearMap.mk₂ ℝ ipF ipP._proof_1 ipP._proof_2 ipF_addr ipF_smulr
+@[reducible] def MooreReadGap.Cert.WtP : Pl → ℕ → Prop :=
+fun (ψ : Pl) (D : ℕ) => MvPolynomial.IsWeightedHomogeneous (fun (i : ℕ) => i) ψ D
+plane_gap : ∀ (N : ℕ) {M : ℕ} {ψ : Pl},
+  MvPolynomial.IsHomogeneous ψ N → WtP ψ M → 1 / 25 * (ipP ψ) ((HK M) ψ) ≤ (ipP ((HK M) ψ)) ((HK M) ψ)
+plane_no_eigenvalue : ∀ (N : ℕ) {M : ℕ} {ψ : Pl},
+  MvPolynomial.IsHomogeneous ψ N → WtP ψ M → ψ ≠ 0 → ∀ {E : ℝ}, (HK M) ψ = E • ψ → E = 0 ∨ 1 / 25 ≤ E
+@HK_ext : ∀ {e K : ℕ} {y : Pl}, WtP y e → e ≤ K → (HK K) y = (HK e) y
+HK_symm : ∀ (K : ℕ) (x y : Pl), (ipP x) ((HK K) y) = (ipP y) ((HK K) x)
+@F1_certificate : ∀ {n D : ℕ}, n = 4 ∨ n = 5 ∨ n = 6 → D ≤ Dmax n → F1op families n D (Dmax n - D) (tau n D) (del n D)
+squares_eq : SqF families = ∑ s ∈ Finset.range 4, Xop families s
+Sanity.HK_x3 : (HK 0) Sanity.x3 = Sanity.x3
+Sanity.HK_u43 : (HK 3) Sanity.u43 = (8 / 9) • Sanity.u43
+Sanity.HK_mr4 : (HK 4) Sanity.mr4 = 0
+Sanity.mr4_ne : Sanity.mr4 ≠ 0
+@Sanity.gap_above_eight_ninths_false : ∀ {c : ℝ},
+  8 / 9 < c →
+    ¬∀ (N M : ℕ) (ψ : Pl),
+        MvPolynomial.IsHomogeneous ψ N → WtP ψ M → c * (ipP ψ) ((HK M) ψ) ≤ (ipP ((HK M) ψ)) ((HK M) ψ)
+Sanity.gap_all : ∀ (ψ : Pl) (K : ℕ),
+  (∀ m ∈ MvPolynomial.support ψ, (Finsupp.weight fun (i : ℕ) => i) m ≤ K) →
+    1 / 25 * (ipP ψ) ((HK K) ψ) ≤ (ipP ((HK K) ψ)) ((HK K) ψ)
+Sanity.gap_complex : ∀ (u v : Pl) (K : ℕ),
+  (∀ m ∈ MvPolynomial.support u, (Finsupp.weight fun (i : ℕ) => i) m ≤ K) →
+    (∀ m ∈ MvPolynomial.support v, (Finsupp.weight fun (i : ℕ) => i) m ≤ K) →
+      (ipP u) ((HK K) v) - (ipP v) ((HK K) u) = 0 ∧
+        (ipP ((HK K) u)) ((HK K) v) - (ipP ((HK K) v)) ((HK K) u) = 0 ∧
+          1 / 25 * ((ipP u) ((HK K) u) + (ipP v) ((HK K) v)) ≤ (ipP ((HK K) u)) ((HK K) u) + (ipP ((HK K) v)) ((HK K) v)
+@Sanity.best_constant : ∀ {c : ℝ},
+  (∀ (N M : ℕ) (ψ : Pl),
+      MvPolynomial.IsHomogeneous ψ N → WtP ψ M → c * (ipP ψ) ((HK M) ψ) ≤ (ipP ((HK M) ψ)) ((HK M) ψ)) →
+    c ≤ 8 / 9
+'MooreReadGap.Cert.plane_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MooreReadGap.Cert.plane_no_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MooreReadGap.Cert.F1_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MooreReadGap.Cert.squares_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sanity.HK_x3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sanity.HK_u43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sanity.HK_mr4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sanity.mr4_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sanity.gap_above_eight_ninths_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sanity.gap_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sanity.gap_complex' depends on axioms: [propext, Classical.choice, Quot.sound]

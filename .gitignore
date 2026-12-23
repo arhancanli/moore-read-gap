@@ -3,3 +3,6 @@ __pycache__/
 data/verify.log
 all-flux/*.log
 all-flux/cert/red/
+lean/build/
+lean/.lake/
+lean/generators/new/

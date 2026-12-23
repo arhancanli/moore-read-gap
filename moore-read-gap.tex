@@ -46,7 +46,7 @@
 
 \title{A uniform spectral gap for the bosonic\\ Moore--Read parent Hamiltonian}
 \author{\PaperAuthor}
-\date{Version 2, 23 December 2026}
+\date{Version 3, 23 December 2026. Version 1: 22 December 2026}
 \hypersetup{pdftitle={A uniform spectral gap for the bosonic Moore-Read parent Hamiltonian}}
 
 \begin{document}
@@ -55,12 +55,11 @@
 \begin{abstract}
 We study bosons in the lowest Landau level on the sphere with a three-body contact interaction, with coefficient one for each triple projector.
 We prove that the Hamiltonian has no spectrum strictly between $0$ and $1/20$, for every particle number and every magnetic flux.
-At flux $N-2$, which is filling one on the sphere, and for an even number $N\ge4$ of particles, the zero-energy state is unique: it is the bosonic Moore--Read state. So this state is separated from all other states by a gap of at least $1/20$, whatever the size of the system.
-In the plane there is no spectrum strictly between $0$ and $0.05205$, for every particle number and every angular momentum.
-The proof carries the recent sum-of-squares method for the Laughlin gap over from two-body to three-body interactions: the square of the Hamiltonian is bounded from below by a positive multiple of the Hamiltonian plus a rotation average of explicit squares.
-The squares change with the flux. For each flux from $2$ to $39$ the bound follows from finitely many inequalities between small matrices and two numerical inequalities. For all larger fluxes together it follows from eight such lists, one for each of eight intervals of the inverse flux. The particle number occurs in none of them.
-The inequalities are certified by two computer programs that share no code, both with rigorous error bounds.
-Fermions (filling $1/2$ or $5/2$), the Coulomb interaction and braiding are not covered.
+At flux $N-2$ (filling one), for even $N\ge4$, the zero-energy state is unique: it is the bosonic Moore--Read state. So a gap of at least $1/20$ separates it from all other states.
+In the plane there is no spectrum strictly between $0$ and $0.05205$, for every particle number.
+The proof extends the recent sum-of-squares method for the Laughlin gap to three-body interactions. It reduces the bounds to finitely many inequalities, mostly between small matrices, certified by two programs that share no code.
+The bound in the plane is also proved in Lean~4, with the smaller constant $1/25$.
+Fermions, the Coulomb interaction and braiding are not covered.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -123,6 +122,7 @@ The documentation of \cite{ST26} mentions unpublished work on exact zero modes o
 We prove a gap of at least $1/20$ for the untruncated three-body contact interaction for bosons in the lowest Landau level, at every flux and for every particle number.
 To our knowledge this is the first uniform gap proved for the parent Hamiltonian of a non-Abelian quantum Hall state.
 The precise statement is Theorem~\ref{thm:main}.
+Part (d), the bound in the plane, has also been proved in the proof assistant Lean~4, with the smaller constant $\frac1{25}$; Section~\ref{sec:lean} says what this covers and what it does not.
 (The first version of this paper proved the bound only above a flux threshold that was not computed. The changes are listed at the end.)
 
 \emph{The method is not ours.}
@@ -187,6 +187,7 @@ Sections~\ref{sec:transfer} and \ref{sec:finite} treat the planar limit. They ar
 Section~\ref{sec:allflux} proves the bound at every flux on the sphere, from a finite list of inequalities.
 Section~\ref{sec:zero} determines the zero-energy states and completes the theorem.
 Section~\ref{sec:cert} describes the certificates and their verification, Section~\ref{sec:numerics} compares with exact diagonalisation, and Section~\ref{sec:fermions} discusses limits of the method.
+Section~\ref{sec:lean} states what has been checked in Lean.
 Appendix~\ref{app:matrix} lists matrix elements so that a reader can recompute every number.
 
 \section{Setting and main result}\label{sec:setting}
@@ -416,7 +417,7 @@ We write $H_n$ for the restriction of $H$ to $n$ particles.
 \textup{(ii)} $B(W_n(v\otimes u))=B(u)B(v)$.
 \textup{(iii)} $W_n=\binom n3^{1/2}\Sym J$, where $J:V\otimes\Sym^kU\to U^{\otimes n}$ is the inclusion.
 \end{lemma}
-\begin{proof}
+\begin{proof}\setlength{\emergencystretch}{5em}
 (i) Let $u$ run through an orthonormal basis of $\Sym^kU$. Then $W_nW_n^\dagger=\sum_{p,u}\kb{T_p^\dagger u}{T_p^\dagger u}=\sum_pT_p^\dagger T_p$ on $n$ particles.
 (ii) $B(v)^\dagger u=B(v)^\dagger B(u)^\dagger\ket0$.
 (iii) For $v=w^{\otimes3}$ and $u=w'^{\otimes k}$ this is \eqref{eq:creation}: $B(v)^\dagger B(u)^\dagger\ket0=(3!\,k!)^{-1/2}(n!)^{1/2}\Sym(w^{\otimes3}\otimes w'^{\otimes k})$. Such vectors span.
@@ -1580,6 +1581,50 @@ None of this is an obstruction in principle. We make no claim for fermions.
 
 \emph{Other models.} The algebra of Sections~\ref{sec:algebra} and \ref{sec:squares} does not use the number three in an essential way. For the $(k+1)$-body contact interactions of the Read--Rezayi sequence the square has terms with up to $2k+2$ particles, and all but the last can be indefinite. We have not studied this.
 
+\section{What has been checked in Lean}\label{sec:lean}
+
+Part (d) of Theorem~\ref{thm:main} is also proved in Lean~4 \cite{Lean} with Mathlib \cite{Mathlib}, with the smaller constant $\frac1{25}$.
+
+\emph{The statement.} For every number $N$ of bosons, every total degree $M$ and every state $\psi$ with these numbers,
+\begin{equation}\label{eq:lean}
+ \ip\psi{H^2\psi}\ge\tfrac1{25}\,\ip\psi{H\psi},\qquad H=\sum_{p\ge0}T_p^\dagger T_p,\qquad T_p=\frac1{\sqrt{6\cdot3^p\,p!}}\sum_{i+j+k=p}\frac{p!}{i!\,j!\,k!}\,a_ia_ja_k .
+\end{equation}
+In particular $H$ has no eigenvalue in $(0,\frac1{25})$. The unit of energy and of length is that of Section~\ref{sec:plane}.
+Here $H$ is written in the occupation numbers of the states $z^m$: a state is a real polynomial in variables $x_0,x_1,\dots$, where $x_m$ stands for one boson in the state $z^m$; different monomials are orthogonal, $\prod_ix_i^{k_i}$ has squared norm $\prod_i(i!)^{k_i}k_i!$, and $a_i=i!\,\partial/\partial x_i$. On states of degree $M$ the terms with $p>M$ vanish.
+A second theorem, \texttt{gap\_complex} in the folder \path{lean/Sanity}, gives the inequality for every finite superposition of such states, also with complex coefficients.
+The theorems use only the three standard axioms of Lean (propositional extensionality, choice, soundness of quotients).
+
+\emph{What is not checked in Lean.}
+\begin{itemize}[nosep]
+\item That $H$ in \eqref{eq:lean} is the sum of the projectors $P_{ijk}$ of Section~\ref{sec:plane}, and so the three-body contact interaction, is shown in the text and not in Lean.
+\item The results on the sphere, that is parts (a) to (c) of Theorem~\ref{thm:main}, the constant $\frac1{20}$ and the certificates for every flux.
+\item The constant $0.05205$ of part (d), and the inequalities (F2) and (F3).
+\item The step from polynomials to the whole space of $N$ particles. It is short: for fixed $N$ the operator $H$ is bounded and is a direct sum, over $M$, of finite matrices.
+\end{itemize}
+
+\emph{How the formal proof goes.} It uses the planar certificate of Section~\ref{sec:cert}, checked by the kernel of Lean, but averages over the centre of mass instead of rotations and geometric weights instead of Poisson weights; this gives the smaller constant. No sphere and no limit of large flux occurs. Let $Z=\sum_iz_i$ and $L=\sum_i\partial/\partial z_i$, so that $[L,Z]=N$. A state is called highest if $L\psi=0$. Let $N\ge3$; for $N\le2$, $H=0$.
+\begin{enumerate}[nosep]
+\item \emph{Density.} For a highest state $\psi$ of $N$ bosons and $n=4,5,6$ there are finitely many highest $n$-body states $\varphi_\beta$, of degree $D_\beta$, such that for all $n$-body states $u,v$ of the same degree $d$
+\[
+ \sum_{m\ge0}\frac{\ip{\partial_uZ^m\psi}{\partial_vZ^m\psi}}{N^m\,m!}=\frac Nn\sum_\beta\frac{\ip u{Z^k\varphi_\beta}\ip v{Z^k\varphi_\beta}}{n^k\,k!},\qquad k=d-D_\beta,
+\]
+where $\partial_u$, the adjoint of multiplication by $u$, annihilates $n$ bosons, and terms with $D_\beta>d$ are absent. The series converges because its terms decay like $(1-\frac nN)^m$, up to powers of $m$. This takes the place of the average over rotations and of Schur's lemma in Section~\ref{sec:blocks}.
+\item \emph{The square.} With $h=\ip\psi{H\psi}$ and $b_{n,\beta}=\ip{w^*_{n,D_\beta}}{\varphi_\beta}^2$,
+\[
+ \norm{H\psi}^2=h+3\sum_{\beta:\,n=4}(-\tfrac13)^{D_\beta}b_{4,\beta}+3\sum_{\beta:\,n=5}(-\tfrac23)^{D_\beta}b_{5,\beta}+\sum_{\beta:\,n=6}b_{6,\beta},
+\]
+each sum over the states $\varphi_\beta$ of step 1 with this $n$. This is \eqref{eq:C45} in the limit $Q\to\infty$, derived directly in the plane.
+\item \emph{The certificate.} Condition (F1), that is \eqref{eq:F1} for the $63$ blocks, is one theorem about $n=4,5,6$ bosons in the plane. The kernel computes the entries of the matrices from the $3673$ operators in integer arithmetic and checks positivity by rounded triangular factors with a diagonally dominant remainder. It also checks that the listed vectors span, that the operators have no degree beyond the cut-offs $23,23,17$, and that their three-body part contributes at most $0.91078\,h$. The certificate file is data for this check; it does not occur in the theorem.
+\item \emph{Prices.} What the certificate leaves over are the blocks $D>23$ with a negative sign and the allowances. They are bounded by small multiples of $\sum_\beta x^{D_\beta}b_{n,\beta}$ and $\sum_\beta x^{D_\beta}\ip{\varphi_\beta}{H\varphi_\beta}$ with fixed $x<1$. A Gaussian average over one point turns these sums into densities at a point. There only the last line of Lemma~\ref{lem:points}, for one point, is used. In place of its parts (i) to (iii), which concern different points, the formal proof bounds the second and third moments of $\bar n$, the Gaussian average of the number operator $n$ of a point. They come from $(n-\bar n)^2\ge0$ and $(n-\bar n)(n+2\bar n)(n-\bar n)\ge0$, as (i) and (ii) come from the same products for two points. The four prices, in units of $h$, are at most $0.00089$, $0.04$, $0.00149$ and $0.00664$. Their part in the six-body term is at most $0.00296$, below the reserve $\theta=\frac1{50}$.
+\item \emph{Sum.} $1-0.91078-0.00089-0.04-0.00149-0.00664=0.0402>\frac1{25}$. This proves \eqref{eq:lean} for highest states. Every state is $\sum_kZ^kf_k$ with highest states $f_k$; these terms are orthogonal, and $H$ commutes with $Z$ and $L$. So \eqref{eq:lean} holds for all states.
+\end{enumerate}
+
+\emph{What was done to check the formal proof.} The files are in the folder \path{lean} of the data, with instructions and a script that compiles them: $30$ files with the argument and $139$ files written by a program from the certificate. The theorem is \texttt{plane\_gap} in \path{lean/src/MRFinal.lean}. The formal proof was rebuilt from the sources and read by an AI system that had not written it. As a second pass over the compiled files, \texttt{leanchecker}, a program that comes with Lean, has the kernel check every declaration once more. So far this has been done for $33$ of the $169$ files, and all of these were accepted. The other files, among them the last steps of the argument, have been checked by the kernel once, when they were compiled. The list is in \path{lean/replayed.txt}.
+
+\emph{Tests of the statement.} Three facts are proved in Lean from the definitions, to show that the statement is neither empty nor trivial. Three bosons in the state $z^0$ have energy $1$. The inequality with any constant above $\frac89$ is false, by a state of four bosons with energy $\frac89$ (Remark~\ref{rem:four}). The Moore--Read state of four bosons is not zero and has energy zero.
+
+\emph{Earlier work.} An earlier Lean formalisation \cite{Sq26} states a uniform gap for bosons with a two-body contact interaction on the square torus. We have read its description only. According to \cite{Gao26}, the proof for fermions at filling $1/3$ has also been formalised in Lean. For non-Abelian quantum Hall states we know of no earlier machine-checked proof of a gap; our search was limited.
+
 \appendix
 
 \section{Matrix elements}\label{app:matrix}
@@ -1671,6 +1716,10 @@ sh verify_all.sh python3 8                          all files, coverage, control
 \end{verbatim}}
 The last command runs independent parts in parallel, here eight at a time, reports the coverage (\texttt{RESULT table COMPLETE: every Q >= 1}) and the controls, and ends with \texttt{RESULT verify\_all PASS}. The whole takes about five hours on one processor core.
 
+\section*{Changes in version 3}
+
+New: Section~\ref{sec:lean} on the proof in Lean of the bound in the plane with the constant $\frac1{25}$, the folder \texttt{lean}, references \cite{Lean,Mathlib,Sq26}, and short additions in the introduction and in the statement on AI tools. The abstract is shorter. The theorem, its proof, the certificates and the programs are unchanged.
+
 \section*{Changes in version 2}
 
 \begin{itemize}[nosep]
@@ -1682,7 +1731,8 @@ The last command runs independent parts in parallel, here eight at a time, repor
 
 \section*{Use of AI tools}
 
-\PaperAIStatement
+\PaperAIStatement{}
+The Lean files were also written by AI systems. Another AI system, which had not taken part in this, compared the statement in Lean with the model, read the proof and compiled the files anew. It also wrote the tests in the folder \path{lean/Sanity}, among them the theorem on superpositions. No human specialist has reviewed the Lean files.
 
 \begin{thebibliography}{99}\small
 \bibitem{CWG01} N.~R. Cooper, N.~K. Wilkin and J.~M.~F. Gunn, Quantum phases of vortices in rotating Bose--Einstein condensates, \emph{Phys. Rev. Lett.} \textbf{87}, 120405 (2001).
@@ -1699,10 +1749,12 @@ The last command runs independent parts in parallel, here eight at a time, repor
 \bibitem{HR85} F.~D.~M. Haldane and E.~H. Rezayi, Finite-size studies of the incompressible state of the fractionally quantized Hall effect and its excitations, \emph{Phys. Rev. Lett.} \textbf{54}, 237--240 (1985).
 \bibitem{Jo17} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} \textbf{66}, 1281--1292 (2017).
 \bibitem{Kn88} S. Knabe, Energy gaps and elementary excitations for certain VBS-quantum antiferromagnets, \emph{J. Stat. Phys.} \textbf{52}, 627--638 (1988).
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, \emph{Proc.\ CADE 28}, 625--635 (2021).
 \bibitem{La83} R.~B. Laughlin, Anomalous quantum Hall effect: an incompressible quantum fluid with fractionally charged excitations, \emph{Phys. Rev. Lett.} \textbf{50}, 1395--1398 (1983).
 \bibitem{LNSWY26} M. Lemm, B. Nachtergaele, S. Schraven, S. Warzel and A. Young, The neutral gap and topological triviality of the Laughlin state on a thin torus, arXiv:2612.19449v1 (2026).
 \bibitem{LNWY26} M. Lemm, B. Nachtergaele, S. Warzel and A. Young, Recursive spectral relations and the charge vs neutral gap in fractional quantum Hall systems, \emph{J. Math. Phys.} \textbf{67}, 011901 (2026).
 \bibitem{LZ26} Y. Liu and Z. Zhu, Evaluate Laughlin spectral gap lower bound in vortexable bands, arXiv:2611.17871v1 (2026).
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, \emph{Proc.\ CPP 2020}, 367--381 (2020).
 \bibitem{MR91} G. Moore and N. Read, Nonabelions in the fractional quantum Hall effect, \emph{Nucl. Phys. B} \textbf{360}, 362--396 (1991).
 \bibitem{NWY21} B. Nachtergaele, S. Warzel and A. Young, Spectral gaps and incompressibility in a $\nu=1/3$ fractional quantum Hall system, \emph{Commun. Math. Phys.} \textbf{383}, 1093--1149 (2021).
 \bibitem{OA26} OpenAI, A Fock-space inequality and the Laughlin spectral gap, preprint, dated 24 September 2026, released 6 October 2026, \url{https://github.com/openai/math}, folder \path{preprints/A-Fock-space-inequality-and-the-Laughlin-spectral-gap-September-24-2026}.
@@ -1714,6 +1766,7 @@ The last command runs independent parts in parallel, here eight at a time, repor
 \bibitem{SK26} M.~G. Scheer and E. Khalaf, A hierarchy of exact lower bounds on the Laughlin spectral gap, arXiv:2610.18854v2 (2026).
 \bibitem{Sh26} X. Shen (curator), The bosonic Laughlin spectral gap: a candidate proof, version 0.1, 7 October 2026, \url{https://github.com/Shencongli/bosonic-laughlin-spectral-gap}.
 \bibitem{ST26} A. Seidel and X. Tang, Spectator methods for Laughlin spectral gaps: research materials, version 0.7-draft, 17 December 2026, \url{https://doi.org/10.5281/zenodo.25360643}, also at \url{https://github.com/aseidelusa/laughlin-spectator-formalism}. The file \path{RESULTS.md} lists all statements. The bosonic constants $0.5347$ and $1/2$ are in the folders \path{bosonic_v0/physical_half_gap} and \path{bosonic_v0/spherical_half_gap}, the fermionic constant in \path{fermionic_v1/computational}. ``Bosonic manuscript'' means the file \path{bosonic_v0/analytic/bosonic_laughlin_gap.pdf}, whose own constant is $0.0843$.
+\bibitem{Sq26} spqlife, Square-Torus Laughlin Model Spectral Gap: Lean 4 Formalization, version 8.3, 13 December 2026, \url{https://doi.org/10.5281/zenodo.25147274}.
 \bibitem{TK85} S.~A. Trugman and S. Kivelson, Exact results for the fractional quantum Hall effect with general interactions, \emph{Phys. Rev. B} \textbf{31}, 5280--5284 (1985).
 \bibitem{WY22} S. Warzel and A. Young, The spectral gap of a fractional quantum Hall system on a thin torus, \emph{J. Math. Phys.} \textbf{63}, 041901 (2022).
 \bibitem{WY23} S. Warzel and A. Young, A bulk spectral gap in the presence of edge states for a truncated pseudopotential, \emph{Ann. Henri Poincar\'e} \textbf{24}, 133--178 (2023), arXiv:2108.10794.

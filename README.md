@@ -1,13 +1,14 @@
 # A uniform spectral gap for the bosonic Moore-Read parent Hamiltonian
 
-Version 2. New in this version: the bound holds for every flux and every particle number. Version 1 needed a flux above a threshold that was not computed.
+Version 3. New in this version: the bound in the plane is also proved in Lean 4, with the smaller constant 1/25 (folder `lean/`, Section 14 of the paper). The theorem, its proof, the certificates and the programs are those of version 2, which extended the bound on the sphere to every flux.
 
 | file | content |
 |---|---|
 | `moore-read-gap.pdf`, `moore-read-gap.tex` | the paper and its source |
-| `all-flux/` | the certificates for the sphere at every flux, two programs that check them, controls, logs and a README of its own (new) |
+| `all-flux/` | the certificates for the sphere at every flux, two programs that check them, controls, logs and a README of its own |
 | `data/` | the certificate for the plane, its two programs, controls, logs and a README of its own (as in version 1) |
-| `LICENSE` | CC BY 4.0 |
+| `lean/` | the formal proof in Lean 4 of the bound in the plane with the constant 1/25, and a README of its own (new) |
+| `LICENSE` | CC BY 4.0 for the paper, the programs and the data; the folder `lean/` is under the Apache License 2.0, see `lean/LICENSE` |
 | `SHA256SUMS` | checksums of all other files in this folder |
 
 ## What the paper proves
@@ -19,13 +20,21 @@ Version 2. New in this version: the bound holds for every flux and every particl
 
 The proof reduces these statements to finitely many inequalities between matrices with at most 23 rows and between numbers. For Q = 2 to 39 there is one list for each flux; eight more lists, each for an interval of 1/Q, cover all larger fluxes. Two programs that share no code verify them.
 
+## What has been checked in Lean
+
+Part (d) of Theorem 2.2, the bound in the plane, is also proved in Lean 4 with Mathlib, with the smaller constant 1/25: for every number N of bosons, every total degree M and every state psi with these numbers, <psi|H^2|psi> >= (1/25) <psi|H|psi>, where H = sum_p T_p^dagger T_p is written in the occupation numbers of the states z^m. In particular H has no eigenvalue in (0, 1/25). The theorem uses only the three standard axioms of Lean.
+
+Not checked in Lean: that this H is the sum of the projectors P_ijk of Section 2.3, and so the three-body contact interaction (shown in the text); the results on the sphere, that is parts (a) to (c), the constant 1/20 and the certificates for every flux; the constant 0.05205; the short step from polynomials to the whole space of N particles.
+
+As a second pass over the compiled files, `leanchecker`, a program that comes with Lean, has the kernel check every declaration once more. So far this has been done for 33 of the 169 files, and all of these were accepted; the other files, among them the last steps of the argument, have been checked by the kernel once, when they were compiled. The list is in `lean/replayed.txt`.
+
 ## Limits
 
 - Bosons only. The fermionic Moore-Read state (filling 1/2 or 5/2) is not covered.
 - The contact interaction only. The Coulomb interaction and perturbations of the contact interaction are not covered.
 - Topological order on the torus and braiding of quasiholes are not discussed.
 - The constant 1/20 is not sharp. Numerical energies of small systems are about ten times larger.
-- The proof has not been reviewed by a human specialist. The programs check the finite inequalities only; that these imply the gap is proved in the text, and this part has to be read.
+- The proof has not been reviewed by a human specialist. The programs check the finite inequalities only; that these imply the gap is proved in the text, and this part has to be read. The proof in Lean covers the plane only, with the constant 1/25.
 - The method was developed for the Laughlin state by others. Section 1.2 and Table 1 of the paper say what is taken from whom.
 
 ## How to verify
@@ -42,11 +51,13 @@ Python 3.12 or newer. In this folder:
     python3 -I code/verA.py cert/q02_14.json.gz    # about 25 seconds; last line: RESULT A ... VERIFIED
     python3 -I code/verB.py cert/q02_14.json.gz    # about 25 seconds; last line: RESULT B ... VERIFIED
 
+    cd lean && lake exe cache get && sh build.sh   # the proof in Lean: 1.4 hours of processor time or more, see lean/README.md
+
 The first script must end with `RESULT verify_all PASS`. In the second, both programs must report 63 blocks, (F2) = 0.947949601926 < 1, (F3) < 0.0044922 < 0.02 and g_* >= 0.0520503, and every control must be refused.
-`all-flux/README.md` and `data/README.md` describe the files.
+`all-flux/README.md`, `data/README.md` and `lean/README.md` describe the files.
 
 ## Author, licence, use of AI
 
-Arhan Canli, 23 December 2026 (version 1: 22 December 2026). Paper, programs and data: CC BY 4.0, see `LICENSE`.
+Arhan Canli. Version 3, 23 December 2026; version 2: 23 December 2026; version 1: 22 December 2026. Paper, programs and data: CC BY 4.0, see `LICENSE`. Lean files: Apache License 2.0, see `lean/LICENSE`.
 
-The proofs, programs and internal checks in this paper were produced by AI systems under the author's direction. No human specialist has reviewed the proof yet. Corrections are welcome: please open an issue.
+The proofs, programs, Lean files and internal checks in this paper were produced by AI systems under the author's direction. No human specialist has reviewed the proof yet. Corrections are welcome: please open an issue.

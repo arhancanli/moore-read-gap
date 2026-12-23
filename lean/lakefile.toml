@@ -1,0 +1,50 @@
+name = "MooreReadGap"
+version = "1.0.0"
+defaultTargets = ["Argument"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Argument"
+srcDir = "src"
+roots = [
+  "MREntryDefs", "MREntry", "MREntry2", "MREntry3", "MRCert", "MREntry4", "MREntry5", "MRPlane",
+  "MRSpan", "MRTarget", "MRF1", "MROsc", "MRCtr", "MRPts", "MRThermal", "MRThree",
+  "MRMom", "MRDens", "MRDens2", "MRDens3", "MRObs", "MRLoc", "MRCap", "MRSq",
+  "MRPrice", "MRInst", "MRHsq", "MRWpl", "MRHigh", "MRFinal",
+]
+
+[[lean_lib]]
+name = "Certificate"
+srcDir = "generated"
+roots = [
+  "MREData", "MRESpan4", "MRESpan5", "MRESpan6", "MREGram", "MREGramOK", "MREFams", "MREnt4_0",
+  "MREFin4_0", "MREnt4_2", "MREFin4_2", "MREnt4_3", "MREFin4_3", "MREnt4_4", "MREFin4_4", "MREnt4_5",
+  "MREFin4_5", "MREnt4_6", "MREFin4_6", "MREnt4_7", "MREFin4_7", "MREnt4_8", "MREFin4_8", "MREnt4_9",
+  "MREFin4_9", "MREnt4_10", "MREFin4_10", "MREnt4_11", "MREFin4_11", "MREnt4_12", "MREFin4_12", "MREnt4_13",
+  "MREFin4_13", "MREnt4_14", "MREFin4_14", "MREnt4_15", "MREFin4_15", "MREnt4_16", "MREFin4_16", "MREnt4_17",
+  "MREFin4_17", "MREnt4_18", "MREFin4_18", "MREnt4_19", "MREFin4_19", "MREnt4_20", "MREFin4_20", "MREnt4_21",
+  "MREFin4_21", "MREnt4_22", "MREFin4_22", "MREnt4_23", "MREFin4_23", "MREnt5_0", "MREFin5_0", "MREnt5_2",
+  "MREFin5_2", "MREnt5_3", "MREFin5_3", "MREnt5_4", "MREFin5_4", "MREnt5_5", "MREFin5_5", "MREnt5_6",
+  "MREFin5_6", "MREnt5_7", "MREFin5_7", "MREnt5_8", "MREFin5_8", "MREnt5_9", "MREFin5_9", "MREnt5_10",
+  "MREFin5_10", "MREnt5_11", "MREFin5_11", "MREnt5_12", "MREFin5_12", "MREnt5_13", "MREFin5_13", "MREnt5_14",
+  "MREFin5_14", "MREnt5_15", "MREFin5_15", "MREnt5_16", "MREFin5_16", "MREnt5_17", "MREFin5_17", "MREnt5_18",
+  "MREFin5_18", "MREnt5_19", "MREFin5_19", "MREnt5_20", "MREFin5_20", "MREnt5_21", "MREFin5_21", "MREnt5_22",
+  "MREFin5_22", "MREnt5_23", "MREFin5_23", "MREnt6_0", "MREFin6_0", "MREnt6_2", "MREFin6_2", "MREnt6_3",
+  "MREFin6_3", "MREnt6_4", "MREFin6_4", "MREnt6_5", "MREFin6_5", "MREnt6_6", "MREFin6_6", "MREnt6_7",
+  "MREFin6_7", "MREnt6_8", "MREFin6_8", "MREnt6_9", "MREFin6_9", "MREnt6_10", "MREFin6_10", "MREnt6_11",
+  "MREFin6_11", "MREnt6_12", "MREFin6_12", "MREnt6_13", "MREFin6_13", "MREnt6_14", "MREFin6_14", "MREnt6_15",
+  "MREFin6_15", "MREnt6_16", "MREFin6_16", "MREnt6_17", "MREFin6_17", "MREAll", "MRBlocks4", "MRBlocks5",
+  "MRBlocks6", "MRBlocks7", "MRCapK",
+]
+
+[[lean_lib]]
+name = "Sanity"
+srcDir = "Sanity"
+roots = [
+  "SanityA", "SanityB", "SanityC",
+]
+
