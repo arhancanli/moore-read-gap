@@ -1,4 +1,4 @@
-# leanchecker has accepted 33 of the 169 files so far. Files with a date: accepted on this date. Files with "not yet": checked by the kernel once, when compiled.
+# leanchecker has accepted all 169 files. The date is the day on which a file was accepted.
 MREntryDefs 2026-12-23
 MREntry 2026-12-23
 MREntry2 2026-12-23
@@ -11,143 +11,143 @@ MRSpan 2026-12-23
 MRTarget 2026-12-23
 MRF1 2026-12-23
 MREData 2026-12-23
-MRESpan4 not yet
-MRESpan5 not yet
-MRESpan6 not yet
+MRESpan4 2026-12-23
+MRESpan5 2026-12-23
+MRESpan6 2026-12-23
 MREGram 2026-12-23
-MREGramOK not yet
-MREFams not yet
-MREnt4_0 not yet
+MREGramOK 2026-12-23
+MREFams 2026-12-23
+MREnt4_0 2026-12-23
 MRBlocks4 2026-12-23
-MREFin4_0 not yet
-MREnt4_2 not yet
-MREFin4_2 not yet
-MREnt4_3 not yet
-MREFin4_3 not yet
-MREnt4_4 not yet
-MREFin4_4 not yet
-MREnt4_5 not yet
-MREFin4_5 not yet
-MREnt4_6 not yet
-MREFin4_6 not yet
-MREnt4_7 not yet
-MREFin4_7 not yet
-MREnt4_8 not yet
-MREFin4_8 not yet
-MREnt4_9 not yet
-MREFin4_9 not yet
-MREnt4_10 not yet
-MREFin4_10 not yet
-MREnt4_11 not yet
-MREFin4_11 not yet
-MREnt4_12 not yet
-MREFin4_12 not yet
-MREnt4_13 not yet
-MREFin4_13 not yet
-MREnt4_14 not yet
-MREFin4_14 not yet
-MREnt4_15 not yet
-MREFin4_15 not yet
-MREnt4_16 not yet
-MREFin4_16 not yet
-MREnt4_17 not yet
-MREFin4_17 not yet
-MREnt4_18 not yet
-MREFin4_18 not yet
-MREnt4_19 not yet
-MREFin4_19 not yet
-MREnt4_20 not yet
-MREFin4_20 not yet
-MREnt4_21 not yet
-MREFin4_21 not yet
-MREnt4_22 not yet
-MREFin4_22 not yet
-MREnt4_23 not yet
-MREFin4_23 not yet
-MREnt5_0 not yet
+MREFin4_0 2026-12-23
+MREnt4_2 2026-12-23
+MREFin4_2 2026-12-23
+MREnt4_3 2026-12-23
+MREFin4_3 2026-12-23
+MREnt4_4 2026-12-23
+MREFin4_4 2026-12-23
+MREnt4_5 2026-12-23
+MREFin4_5 2026-12-23
+MREnt4_6 2026-12-23
+MREFin4_6 2026-12-23
+MREnt4_7 2026-12-23
+MREFin4_7 2026-12-23
+MREnt4_8 2026-12-23
+MREFin4_8 2026-12-23
+MREnt4_9 2026-12-23
+MREFin4_9 2026-12-23
+MREnt4_10 2026-12-23
+MREFin4_10 2026-12-23
+MREnt4_11 2026-12-23
+MREFin4_11 2026-12-23
+MREnt4_12 2026-12-23
+MREFin4_12 2026-12-23
+MREnt4_13 2026-12-23
+MREFin4_13 2026-12-23
+MREnt4_14 2026-12-23
+MREFin4_14 2026-12-23
+MREnt4_15 2026-12-23
+MREFin4_15 2026-12-23
+MREnt4_16 2026-12-23
+MREFin4_16 2026-12-23
+MREnt4_17 2026-12-23
+MREFin4_17 2026-12-23
+MREnt4_18 2026-12-23
+MREFin4_18 2026-12-23
+MREnt4_19 2026-12-23
+MREFin4_19 2026-12-23
+MREnt4_20 2026-12-23
+MREFin4_20 2026-12-23
+MREnt4_21 2026-12-23
+MREFin4_21 2026-12-23
+MREnt4_22 2026-12-23
+MREFin4_22 2026-12-23
+MREnt4_23 2026-12-23
+MREFin4_23 2026-12-23
+MREnt5_0 2026-12-23
 MRBlocks5 2026-12-23
-MREFin5_0 not yet
-MREnt5_2 not yet
-MREFin5_2 not yet
-MREnt5_3 not yet
-MREFin5_3 not yet
-MREnt5_4 not yet
-MREFin5_4 not yet
-MREnt5_5 not yet
-MREFin5_5 not yet
-MREnt5_6 not yet
-MREFin5_6 not yet
-MREnt5_7 not yet
-MREFin5_7 not yet
-MREnt5_8 not yet
-MREFin5_8 not yet
-MREnt5_9 not yet
-MREFin5_9 not yet
-MREnt5_10 not yet
-MREFin5_10 not yet
-MREnt5_11 not yet
-MREFin5_11 not yet
-MREnt5_12 not yet
-MREFin5_12 not yet
-MREnt5_13 not yet
-MREFin5_13 not yet
-MREnt5_14 not yet
-MREFin5_14 not yet
-MREnt5_15 not yet
-MREFin5_15 not yet
-MREnt5_16 not yet
-MREFin5_16 not yet
-MREnt5_17 not yet
-MREFin5_17 not yet
-MREnt5_18 not yet
-MREFin5_18 not yet
-MREnt5_19 not yet
-MREFin5_19 not yet
-MREnt5_20 not yet
-MREFin5_20 not yet
-MREnt5_21 not yet
-MREFin5_21 not yet
-MREnt5_22 not yet
-MREFin5_22 not yet
-MREnt5_23 not yet
-MREFin5_23 not yet
-MREnt6_0 not yet
+MREFin5_0 2026-12-23
+MREnt5_2 2026-12-23
+MREFin5_2 2026-12-23
+MREnt5_3 2026-12-23
+MREFin5_3 2026-12-23
+MREnt5_4 2026-12-23
+MREFin5_4 2026-12-23
+MREnt5_5 2026-12-23
+MREFin5_5 2026-12-23
+MREnt5_6 2026-12-23
+MREFin5_6 2026-12-23
+MREnt5_7 2026-12-23
+MREFin5_7 2026-12-23
+MREnt5_8 2026-12-23
+MREFin5_8 2026-12-23
+MREnt5_9 2026-12-23
+MREFin5_9 2026-12-23
+MREnt5_10 2026-12-23
+MREFin5_10 2026-12-23
+MREnt5_11 2026-12-23
+MREFin5_11 2026-12-23
+MREnt5_12 2026-12-23
+MREFin5_12 2026-12-23
+MREnt5_13 2026-12-23
+MREFin5_13 2026-12-23
+MREnt5_14 2026-12-23
+MREFin5_14 2026-12-23
+MREnt5_15 2026-12-23
+MREFin5_15 2026-12-23
+MREnt5_16 2026-12-23
+MREFin5_16 2026-12-23
+MREnt5_17 2026-12-23
+MREFin5_17 2026-12-23
+MREnt5_18 2026-12-23
+MREFin5_18 2026-12-23
+MREnt5_19 2026-12-23
+MREFin5_19 2026-12-23
+MREnt5_20 2026-12-23
+MREFin5_20 2026-12-23
+MREnt5_21 2026-12-23
+MREFin5_21 2026-12-23
+MREnt5_22 2026-12-23
+MREFin5_22 2026-12-23
+MREnt5_23 2026-12-23
+MREFin5_23 2026-12-23
+MREnt6_0 2026-12-23
 MRBlocks6 2026-12-23
-MREFin6_0 not yet
-MREnt6_2 not yet
-MREFin6_2 not yet
-MREnt6_3 not yet
-MREFin6_3 not yet
-MREnt6_4 not yet
-MREFin6_4 not yet
-MREnt6_5 not yet
-MREFin6_5 not yet
-MREnt6_6 not yet
-MREFin6_6 not yet
-MREnt6_7 not yet
-MREFin6_7 not yet
-MREnt6_8 not yet
-MREFin6_8 not yet
-MREnt6_9 not yet
-MREFin6_9 not yet
-MREnt6_10 not yet
-MREFin6_10 not yet
-MREnt6_11 not yet
-MREFin6_11 not yet
-MREnt6_12 not yet
-MREFin6_12 not yet
-MREnt6_13 not yet
-MREFin6_13 not yet
-MREnt6_14 not yet
+MREFin6_0 2026-12-23
+MREnt6_2 2026-12-23
+MREFin6_2 2026-12-23
+MREnt6_3 2026-12-23
+MREFin6_3 2026-12-23
+MREnt6_4 2026-12-23
+MREFin6_4 2026-12-23
+MREnt6_5 2026-12-23
+MREFin6_5 2026-12-23
+MREnt6_6 2026-12-23
+MREFin6_6 2026-12-23
+MREnt6_7 2026-12-23
+MREFin6_7 2026-12-23
+MREnt6_8 2026-12-23
+MREFin6_8 2026-12-23
+MREnt6_9 2026-12-23
+MREFin6_9 2026-12-23
+MREnt6_10 2026-12-23
+MREFin6_10 2026-12-23
+MREnt6_11 2026-12-23
+MREFin6_11 2026-12-23
+MREnt6_12 2026-12-23
+MREFin6_12 2026-12-23
+MREnt6_13 2026-12-23
+MREFin6_13 2026-12-23
+MREnt6_14 2026-12-23
 MRBlocks7 2026-12-23
-MREFin6_14 not yet
-MREnt6_15 not yet
-MREFin6_15 not yet
-MREnt6_16 not yet
-MREFin6_16 not yet
-MREnt6_17 not yet
-MREFin6_17 not yet
-MREAll not yet
+MREFin6_14 2026-12-23
+MREnt6_15 2026-12-23
+MREFin6_15 2026-12-23
+MREnt6_16 2026-12-23
+MREFin6_16 2026-12-23
+MREnt6_17 2026-12-23
+MREFin6_17 2026-12-23
+MREAll 2026-12-23
 MROsc 2026-12-23
 MRCtr 2026-12-23
 MRPts 2026-12-23
@@ -164,7 +164,7 @@ MRCapK 2026-12-23
 MRSq 2026-12-23
 MRPrice 2026-12-23
 MRInst 2026-12-23
-MRHsq not yet
-MRWpl not yet
-MRHigh not yet
-MRFinal not yet
+MRHsq 2026-12-23
+MRWpl 2026-12-23
+MRHigh 2026-12-23
+MRFinal 2026-12-23

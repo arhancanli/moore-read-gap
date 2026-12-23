@@ -1,6 +1,6 @@
 # A uniform spectral gap for the bosonic Moore-Read parent Hamiltonian
 
-Version 3. New in this version: the bound in the plane is also proved in Lean 4, with the smaller constant 1/25 (folder `lean/`, Section 14 of the paper). The theorem, its proof, the certificates and the programs are those of version 2, which extended the bound on the sphere to every flux.
+Version 3.1. New in 3.1: the second pass over the compiled Lean files is complete for all 169 files; nothing else has changed. New in version 3: the bound in the plane is also proved in Lean 4, with the smaller constant 1/25 (folder `lean/`, Section 14 of the paper). The theorem, its proof, the certificates and the programs are those of version 2, which extended the bound on the sphere to every flux.
 
 | file | content |
 |---|---|
@@ -26,7 +26,7 @@ Part (d) of Theorem 2.2, the bound in the plane, is also proved in Lean 4 with M
 
 Not checked in Lean: that this H is the sum of the projectors P_ijk of Section 2.3, and so the three-body contact interaction (shown in the text); the results on the sphere, that is parts (a) to (c), the constant 1/20 and the certificates for every flux; the constant 0.05205; the short step from polynomials to the whole space of N particles.
 
-As a second pass over the compiled files, `leanchecker`, a program that comes with Lean, has the kernel check every declaration once more. So far this has been done for 33 of the 169 files, and all of these were accepted; the other files, among them the last steps of the argument, have been checked by the kernel once, when they were compiled. The list is in `lean/replayed.txt`.
+As a second pass over the compiled files, `leanchecker`, a program that comes with Lean, has the kernel check every declaration once more. It has accepted all 169 files.
 
 ## Limits
 
@@ -58,6 +58,6 @@ The first script must end with `RESULT verify_all PASS`. In the second, both pro
 
 ## Author, licence, use of AI
 
-Arhan Canli. Version 3, 23 December 2026; version 2: 23 December 2026; version 1: 22 December 2026. Paper, programs and data: CC BY 4.0, see `LICENSE`. Lean files: Apache License 2.0, see `lean/LICENSE`.
+Arhan Canli. Version 3.1, 23 December 2026; version 2: 23 December 2026; version 1: 22 December 2026. Paper, programs and data: CC BY 4.0, see `LICENSE`. Lean files: Apache License 2.0, see `lean/LICENSE`.
 
 The proofs, programs, Lean files and internal checks in this paper were produced by AI systems under the author's direction. No human specialist has reviewed the proof yet. Corrections are welcome: please open an issue.

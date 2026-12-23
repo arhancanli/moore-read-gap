@@ -46,7 +46,7 @@
 
 \title{A uniform spectral gap for the bosonic\\ Moore--Read parent Hamiltonian}
 \author{\PaperAuthor}
-\date{Version 3, 23 December 2026. Version 1: 22 December 2026}
+\date{Version 3.1, 23 December 2026. Version 1: 22 December 2026}
 \hypersetup{pdftitle={A uniform spectral gap for the bosonic Moore-Read parent Hamiltonian}}
 
 \begin{document}
@@ -1619,7 +1619,7 @@ each sum over the states $\varphi_\beta$ of step 1 with this $n$. This is \eqref
 \item \emph{Sum.} $1-0.91078-0.00089-0.04-0.00149-0.00664=0.0402>\frac1{25}$. This proves \eqref{eq:lean} for highest states. Every state is $\sum_kZ^kf_k$ with highest states $f_k$; these terms are orthogonal, and $H$ commutes with $Z$ and $L$. So \eqref{eq:lean} holds for all states.
 \end{enumerate}
 
-\emph{What was done to check the formal proof.} The files are in the folder \path{lean} of the data, with instructions and a script that compiles them: $30$ files with the argument and $139$ files written by a program from the certificate. The theorem is \texttt{plane\_gap} in \path{lean/src/MRFinal.lean}. The formal proof was rebuilt from the sources and read by an AI system that had not written it. As a second pass over the compiled files, \texttt{leanchecker}, a program that comes with Lean, has the kernel check every declaration once more. So far this has been done for $33$ of the $169$ files, and all of these were accepted. The other files, among them the last steps of the argument, have been checked by the kernel once, when they were compiled. The list is in \path{lean/replayed.txt}.
+\emph{What was done to check the formal proof.} The files are in the folder \path{lean} of the data, with instructions and a script that compiles them: $30$ files with the argument and $139$ files written by a program from the certificate. The theorem is \texttt{plane\_gap} in \path{lean/src/MRFinal.lean}. The formal proof was rebuilt from the sources and read by an AI system that had not written it. As a second pass over the compiled files, \texttt{leanchecker}, a program that comes with Lean, has the kernel check every declaration once more. This has been done for all $169$ files, and all were accepted.
 
 \emph{Tests of the statement.} Three facts are proved in Lean from the definitions, to show that the statement is neither empty nor trivial. Three bosons in the state $z^0$ have energy $1$. The inequality with any constant above $\frac89$ is false, by a state of four bosons with energy $\frac89$ (Remark~\ref{rem:four}). The Moore--Read state of four bosons is not zero and has energy zero.
 

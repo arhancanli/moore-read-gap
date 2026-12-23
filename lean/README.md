@@ -89,7 +89,7 @@ These are the three standard axioms of Lean and Mathlib. There is no `sorry` and
 The proof was rebuilt from the sources in an empty folder, and read, by an AI system that had not written it. The files in `generated/` are identical to
 the ones compiled there. In `src/` only comments have been changed since, and the headers with the licence have been added.
 
-As a second pass over the compiled files, `leanchecker`, a program that comes with Lean, has the kernel check every declaration once more. So far this has been done for 33 of the 169 files, and all of these were accepted; the other files, among them the last steps of the argument, have been checked by the kernel once, when they were compiled. The list is in `replayed.txt`. To do it yourself:
+As a second pass over the compiled files, `leanchecker`, a program that comes with Lean, has the kernel check every declaration once more. It has accepted all 169 files. To do it yourself:
 
     sh recheck.sh             # after build.sh; with PATH_TO_THE_PROJECT as above
 
