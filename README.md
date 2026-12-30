@@ -1,6 +1,6 @@
 # A uniform spectral gap for the bosonic Moore-Read parent Hamiltonian
 
-Version 3.1. New in 3.1: the second pass over the compiled Lean files is complete for all 169 files; nothing else has changed. New in version 3: the bound in the plane is also proved in Lean 4, with the smaller constant 1/25 (folder `lean/`, Section 14 of the paper). The theorem, its proof, the certificates and the programs are those of version 2, which extended the bound on the sphere to every flux.
+Version 3.2, 30 December 2026: references added and corrected; no change of results (see "Changes" below). New in 3.1: the second pass over the compiled Lean files is complete for all 169 files; nothing else has changed. New in version 3: the bound in the plane is also proved in Lean 4, with the smaller constant 1/25 (folder `lean/`, Section 14 of the paper). The theorem, its proof, the certificates and the programs are those of version 2, which extended the bound on the sphere to every flux.
 
 | file | content |
 |---|---|
@@ -34,8 +34,17 @@ As a second pass over the compiled files, `leanchecker`, a program that comes wi
 - The contact interaction only. The Coulomb interaction and perturbations of the contact interaction are not covered.
 - Topological order on the torus and braiding of quasiholes are not discussed.
 - The constant 1/20 is not sharp. Numerical energies of small systems are about ten times larger.
+- Larger constants exist by now. On 23 December 2026, one day after version 1 of this paper (22 December 2026, 14:10 UTC), A. Seidel and X. Tang made public a proof for the same Hamiltonian with 2/15 in the plane and on all sufficiently large spheres (the threshold is not given), and a positive constant without a value for all fluxes together (https://github.com/aseidelusa/bosonic-moore-read-gap, https://doi.org/10.5281/zenodo.25578683, arXiv:2612.41373). The explicit constant at every flux is only here. We have not checked their proof.
 - The proof has not been reviewed by a human specialist. The programs check the finite inequalities only; that these imply the gap is proved in the text, and this part has to be read. The proof in Lean covers the plane only, with the constant 1/25.
 - The method was developed for the Laughlin state by others. Section 1.2 and Table 1 of the paper say what is taken from whom.
+
+## Changes
+
+- Version 3.2, 30 December 2026: the later work of A. Seidel and X. Tang is named and compared; two sentences of the introduction now carry a date. Theorem, proof, constants, certificates, programs and Lean files are unchanged.
+- Version 3.1, 23 December 2026: the second pass over the compiled Lean files is complete.
+- Version 3, 23 December 2026: the proof in Lean of the bound in the plane.
+- Version 2, 23 December 2026: the bound on the sphere for every flux.
+- Version 1: 22 December 2026.
 
 ## How to verify
 
@@ -58,6 +67,6 @@ The first script must end with `RESULT verify_all PASS`. In the second, both pro
 
 ## Author, licence, use of AI
 
-Arhan Canli. Version 3.1, 23 December 2026; version 2: 23 December 2026; version 1: 22 December 2026. Paper, programs and data: CC BY 4.0, see `LICENSE`. Lean files: Apache License 2.0, see `lean/LICENSE`.
+Arhan Canli. Version 3.2, 30 December 2026; version 3.1: 23 December 2026; version 2: 23 December 2026; version 1: 22 December 2026. Paper, programs and data: CC BY 4.0, see `LICENSE`. Lean files: Apache License 2.0, see `lean/LICENSE`.
 
 The proofs, programs, Lean files and internal checks in this paper were produced by AI systems under the author's direction. No human specialist has reviewed the proof yet. Corrections are welcome: please open an issue.

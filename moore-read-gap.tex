@@ -46,7 +46,7 @@
 
 \title{A uniform spectral gap for the bosonic\\ Moore--Read parent Hamiltonian}
 \author{\PaperAuthor}
-\date{Version 3.1, 23 December 2026. Version 1: 22 December 2026}
+\date{Version 3.2, 30 December 2026: references added and corrected; no change of results. Version 3.1: 23 December 2026. Version 1: 22 December 2026}
 \hypersetup{pdftitle={A uniform spectral gap for the bosonic Moore-Read parent Hamiltonian}}
 
 \begin{document}
@@ -110,8 +110,13 @@ In these works the interaction is cut to the orbital terms that dominate on a th
 Lemm, Nachtergaele, Warzel and Young \cite{LNWY26} relate spectra at different particle numbers.
 
 \emph{Moore--Read.}
-We found no proof of a uniform gap for the three-body Hamiltonian, or for any other quantum Hall parent Hamiltonian that acts on more than two particles at a time.
-(Our search, on 22 December 2026, included lists of the works that cite \cite{OA26,Gao26,SK26}.)
+When version~1 of this paper was made public, on 22 December 2026 (14:10 UTC), we had found no proof of a uniform gap for the three-body Hamiltonian, or for any other quantum Hall parent Hamiltonian that acts on more than two particles at a time.
+(Our search on that day included lists of the works that cite \cite{OA26,Gao26,SK26}.)
+On 23 December 2026 (18:41 UTC) Seidel and Tang \cite{STMR} made public a proof for the same Hamiltonian in the same units, in drafts dated 12 and 13 December; a preprint \cite{STarx} followed on 24 December.
+They state the constant $2/15=0.133\ldots$ in the plane, for every particle number, and on all sufficiently large spheres, with a flux threshold that is not given. For all fluxes together they state a positive constant without a value.
+So in the plane their constant is about $2.6$ times our $0.05205$, and on large spheres about $2.7$ times our $1/20$. As far as we know, an explicit constant at every flux is only here, with larger values for $2\le Q\le39$ (Table~\ref{tab:points}).
+For the fermionic Moore--Read Hamiltonian the same authors published a proof with the constant $0.02197$ in the plane on 24 December 2026 \cite{STMRf}.
+We have read the descriptions of these works and have not checked the proofs.
 Two recent works are close in subject but prove something else.
 Gao and Wang \cite{GW26} compute rigorous lower bounds for the ground-state \emph{energy} in the thermodynamic limit, with the Moore--Read parent Hamiltonian as one of their tests; such bounds say nothing about a gap.
 Herzog-Arbeitman, Liu, Hu and Fang \cite{HLHF26} construct lattice models with on-site interactions whose exact zero-energy states include the Read--Rezayi series, and report numerical evidence for a gap in the Moore--Read case.
@@ -120,7 +125,7 @@ The documentation of \cite{ST26} mentions unpublished work on exact zero modes o
 \subsection{What is added here}
 
 We prove a gap of at least $1/20$ for the untruncated three-body contact interaction for bosons in the lowest Landau level, at every flux and for every particle number.
-To our knowledge this is the first uniform gap proved for the parent Hamiltonian of a non-Abelian quantum Hall state.
+When version~1 appeared we knew of no other uniform gap proved for the parent Hamiltonian of a non-Abelian quantum Hall state; for the work of Seidel and Tang, public since the next day, see above.
 The precise statement is Theorem~\ref{thm:main}.
 Part (d), the bound in the plane, has also been proved in the proof assistant Lean~4, with the smaller constant $\frac1{25}$; Section~\ref{sec:lean} says what this covers and what it does not.
 (The first version of this paper proved the bound only above a flux threshold that was not computed. The changes are listed at the end.)
@@ -1716,6 +1721,10 @@ sh verify_all.sh python3 8                          all files, coverage, control
 \end{verbatim}}
 The last command runs independent parts in parallel, here eight at a time, reports the coverage (\texttt{RESULT table COMPLETE: every Q >= 1}) and the controls, and ends with \texttt{RESULT verify\_all PASS}. The whole takes about five hours on one processor core.
 
+\section*{Changes in version 3.2}
+
+The later work of Seidel and Tang \cite{STMR,STarx,STMRf} is named and compared in the introduction, and two sentences of the introduction on what was known now carry a date. The theorem, its proof, the constants, the certificates, the programs and the Lean files are unchanged.
+
 \section*{Changes in version 3}
 
 New: Section~\ref{sec:lean} on the proof in Lean of the bound in the plane with the constant $\frac1{25}$, the folder \texttt{lean}, references \cite{Lean,Mathlib,Sq26}, and short additions in the introduction and in the statement on AI tools. The abstract is shorter. The theorem, its proof, the certificates and the programs are unchanged.
@@ -1766,6 +1775,9 @@ The Lean files were also written by AI systems. Another AI system, which had not
 \bibitem{SK26} M.~G. Scheer and E. Khalaf, A hierarchy of exact lower bounds on the Laughlin spectral gap, arXiv:2610.18854v2 (2026).
 \bibitem{Sh26} X. Shen (curator), The bosonic Laughlin spectral gap: a candidate proof, version 0.1, 7 October 2026, \url{https://github.com/Shencongli/bosonic-laughlin-spectral-gap}.
 \bibitem{ST26} A. Seidel and X. Tang, Spectator methods for Laughlin spectral gaps: research materials, version 0.7-draft, 17 December 2026, \url{https://doi.org/10.5281/zenodo.25360643}, also at \url{https://github.com/aseidelusa/laughlin-spectator-formalism}. The file \path{RESULTS.md} lists all statements. The bosonic constants $0.5347$ and $1/2$ are in the folders \path{bosonic_v0/physical_half_gap} and \path{bosonic_v0/spherical_half_gap}, the fermionic constant in \path{fermionic_v1/computational}. ``Bosonic manuscript'' means the file \path{bosonic_v0/analytic/bosonic_laughlin_gap.pdf}, whose own constant is $0.0843$.
+\bibitem{STMR} A. Seidel and X. Tang, The bosonic Moore--Read spectral gap, version 0.1, 23 December 2026, \url{https://doi.org/10.5281/zenodo.25578683}, also at \url{https://github.com/aseidelusa/bosonic-moore-read-gap}. The constant $2/15$ is Theorem~2 of the draft of 13 December.
+\bibitem{STarx} A. Seidel and X. Tang, A spectator-oscillator proof of a spectral gap for the bosonic Moore--Read parent Hamiltonian, arXiv:2612.41373 (24 December 2026).
+\bibitem{STMRf} A. Seidel and X. Tang, The fermionic Moore--Read spectral gap, 24 December 2026, \url{https://doi.org/10.5281/zenodo.25609556}.
 \bibitem{Sq26} spqlife, Square-Torus Laughlin Model Spectral Gap: Lean 4 Formalization, version 8.3, 13 December 2026, \url{https://doi.org/10.5281/zenodo.25147274}.
 \bibitem{TK85} S.~A. Trugman and S. Kivelson, Exact results for the fractional quantum Hall effect with general interactions, \emph{Phys. Rev. B} \textbf{31}, 5280--5284 (1985).
 \bibitem{WY22} S. Warzel and A. Young, The spectral gap of a fractional quantum Hall system on a thin torus, \emph{J. Math. Phys.} \textbf{63}, 041901 (2022).
